@@ -4,35 +4,78 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Elias Goodman</title>
+  <link rel="preload" href="fonts/fraunces-roman-opsz72-wonk0.woff" as="font" type="font/woff" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap">
   <style>
+    /* doux type, self-hosted from doux-v3/fonts: opsz 72 for display sizes,
+       opsz 24 for text, SOFT 0 and WONK 0 baked in, wght variable. */
+    @font-face { font-family:'Fraunces Mark'; src:url('fonts/fraunces-roman-opsz72-wonk0.woff') format('woff'); font-weight:100 900; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces Mark'; src:url('fonts/fraunces-italic-opsz72-wonk0.woff') format('woff'); font-weight:100 900; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Fraunces Text'; src:url('fonts/fraunces-roman-opsz24-wonk0.woff') format('woff'); font-weight:100 900; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces Text'; src:url('fonts/fraunces-italic-opsz72-wonk0.woff') format('woff'); font-weight:100 900; font-style:italic; font-display:swap; }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    /* The doux design system (doux-v3/tokens/css): paper and the maroon ink,
+       Fraunces for words, DM Mono for numbers, times and small controls. The
+       ground follows Brooklyn's sun: paper by day, night after dark. The five
+       icon hues are this site's own, not doux's. No shadows, no blur. */
     :root {
-      --bg:#f4f1ec; --bg2:#ece8e1;
-      --ink:#1c1917; --ink-mid:#6b6560;
-      --ink-light:#948d84; --ink-faint:#ddd8d0;
+      --paper:#F4F0E8; --ink-maroon:#501115; --night:#1f0a0b; --night-ink:#F4F0E8;
+      --ground:var(--paper); --ink:var(--ink-maroon);
+      --ink-2:color-mix(in srgb,var(--ink) 74%,var(--ground));
+      --groove:color-mix(in srgb,var(--ink) 14%,transparent);
+      --hl:color-mix(in srgb,var(--ink) 10%,transparent);
+      --hl-press:color-mix(in srgb,var(--ink) 16%,transparent);
+      --well:color-mix(in srgb,var(--ink) 6%,var(--ground));
+      --dim:color-mix(in srgb,var(--ink) 14%,var(--ground));
+      --listen-hover:color-mix(in srgb,var(--ink) 86%,var(--ground));
+      --live:#E0482B;
+      --cursor:#2a1215;
+      --bg2:#ebe4d8; --ink-faint:#e0d6c9; --ink-light:#7a6560;
       --writing-stroke:#4a6fa5; --writing-bg:#edf1f8; --writing-border:#c2d0e8;
       --doux-stroke:#3d7a5a;   --doux-bg:#edf5f0;    --doux-border:#b8d9c8;
       --music-stroke:#c4612a;  --music-bg:#f8f0ea;   --music-border:#e8c4a8;
       --contact-stroke:#7c5ca8;--contact-bg:#f3eff8; --contact-border:#d4c4e8;
       --built-stroke:#a6862a;  --built-bg:#f8f3e6;   --built-border:#e0cd94;
-      --serif:'Fraunces',Georgia,serif;
-      --mono:'Syne','Arial',sans-serif;
+      --font-mark:'Fraunces Mark',Georgia,serif;
+      --font-serif:'Fraunces Text',Georgia,serif;
+      --font-mono:'DM Mono',ui-monospace,monospace;
+      --rule:1.5px;
+      --gutter:56px; --top:40px;
+      --headline-top:140px;
+      --listen-size:112px;
+      --hug-y:3px; --hug-x:7px;
+      --radius-control:6px;
+      --ease-glide:cubic-bezier(.22,1,.36,1);
+      --dur-press:.09s; --press-scale:.96;
+      --grain:.06;
     }
-    html.dark {
-      --bg:#14120f; --bg2:#1e1c18;
-      --ink:#e8e4dc; --ink-mid:#9b9590;
-      --ink-light:#4a4742; --ink-faint:#2a2825;
+    html[data-sun="night"] {
+      --ground:var(--night); --ink:var(--night-ink); --live:#FF5A36; --grain:.05; --cursor:var(--night-ink);
+      --bg2:#2a1617; --ink-faint:#3d2a2c; --ink-light:#8f7d78;
+      /* hues lifted so they read on night */
+      --writing-stroke:#7f9fd0; --doux-stroke:#5fa37f; --music-stroke:#d97a45; --contact-stroke:#a38bd0; --built-stroke:#c9a646;
       --writing-bg:#1a2030; --writing-border:#2a3a55;
       --doux-bg:#182820;    --doux-border:#2a4a38;
       --music-bg:#2a1810;   --music-border:#4a2a18;
       --contact-bg:#201828; --contact-border:#3a2848;
-      --built-bg:#241f10;    --built-border:#4a3f1e;
+      --built-bg:#241f10;   --built-border:#4a3f1e;
     }
-    html,body { width:100%; height:100%; overflow:hidden; background:var(--bg); font-family:var(--serif); color:var(--ink); transition:background .6s ease,color .6s ease; }
-    body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); }
+    html,body { width:100%; height:100%; overflow:hidden; background:var(--ground); color:var(--ink); font:17px/1.45 var(--font-serif); font-optical-sizing:auto; transition:background-color .6s ease,color .6s ease; }
+    body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    a { color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; }
+    .mono { font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+    button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+    button:not(:disabled):active { transform:scale(var(--press-scale)); }
+    :focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+    /* hug: a snug box around a word; the text doesn't move, the hit area does */
+    .hug { position:relative; display:inline-block; padding:var(--hug-y) var(--hug-x); margin:calc(var(--hug-y) * -1) calc(var(--hug-x) * -1); border-radius:var(--radius-control); transition:transform var(--dur-press) ease-out,background-color .18s ease-out; }
+    .hug::after { content:''; position:absolute; inset:-9px -3px; }
+    @media (hover:hover) { .hug:hover { background:var(--hl); } .hug:active { background:var(--hl-press); } }
+    /* grain: multiply on light grounds, screen at night */
+    body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:300; opacity:var(--grain); mix-blend-mode:multiply; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+    html[data-sun="night"] body::before { mix-blend-mode:screen; }
 
     @media (hover:hover) and (pointer:fine) {
       /* The browser's own pointer cursor is set directly on <a>/<button>
@@ -41,44 +84,40 @@
          the inherited cursor:none from body regardless of source order.
          This rule re-asserts none at the same a/button specificity so only
          the custom circle ever shows. */
-      body, a, button { cursor:none; }
+      body, a, button, .icon, input, textarea { cursor:none; }
       /* left/top/width/height are driven every frame from JS (updateCursor) --
          no CSS transition on them, since the per-frame lerp is what supplies
          the easing (see updateCursor). Only color/border react instantly to
          class changes. */
-      #cursor { position:fixed; width:8px; height:8px; background:var(--ink); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:difference; }
-      #cursor.hovering { background:transparent; border:1.5px solid var(--ink-mid); }
-      #cursor.dragging { background:var(--ink-mid); }
+      #cursor { position:fixed; width:8px; height:8px; background:var(--cursor); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:difference; }
+      #cursor.hovering { background:transparent; border:var(--rule) solid var(--ink-2); }
+      #cursor.dragging { background:var(--ink-2); }
     }
     @media (hover:none) { #cursor { display:none!important; } }
 
-    /* Five icons on a regular pentagon around the drop zone. Circle centres
-       sit exactly --ring-r from (--cx, --cy); the 46px/36px offsets are the
-       circle's centre within the 92px icon block. Pure CSS so the drag
-       code's cssText='' reset always returns an icon to its home. */
-    #stage { position:fixed; inset:0; z-index:1; --cx:50%; --cy:50%; --ring-r:min(30vmin,260px); }
-    .corners { position:absolute; inset:0; pointer-events:none; opacity:0.1; }
+    /* ── top bar: wordmark · place and time · sound ── */
+    #top { position:fixed; top:var(--top); left:var(--gutter); right:var(--gutter); z-index:20; display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; opacity:0; animation:fi .65s var(--ease-glide) .05s forwards; }
+    .wordmark { font-family:var(--font-mark); font-weight:600; font-size:32px; line-height:1; letter-spacing:-.02em; user-select:none; white-space:nowrap; }
+    #place { font-size:13px; }
+    #sound-slot { justify-self:end; font-size:13px; }
+    #headphones { color:var(--ink-2); font-size:12px; }
+    #mute-btn { display:none; }
+    body.playing #headphones { display:none; }
+    body.playing #mute-btn { display:inline-block; }
 
-    #name-block { position:absolute; top:36px; left:48px; z-index:2; opacity:0; animation:fi .5s ease .05s forwards; }
-    .site-name { font-family:var(--serif); font-weight:300; font-style:italic; font-size:clamp(38px,5.5vw,72px); line-height:1; letter-spacing:-.02em; color:var(--ink); user-select:none; }
-    .site-tagline { font-family:var(--mono); font-size:10px; font-weight:400; letter-spacing:.2em; color:var(--ink-light); text-transform:uppercase; margin-top:9px; }
+    /* ── the turntable: five records on a regular pentagon around the platter.
+       Record centres sit exactly --ring-r from (--cx, --cy); 46px/36px is the
+       record's centre within its 92px block. Pure CSS so the drag code's
+       cssText='' reset always returns a record to its home. ── */
+    #stage { position:fixed; inset:0; z-index:1; --ring-r:min(30vmin,220px); --cx:calc(100% - var(--gutter) - .9511 * var(--ring-r) - 46px); --cy:52%; }
 
-    #mute-btn { position:fixed; top:50px; right:48px; z-index:20; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.2em; color:var(--ink-light); background:none; border:none; padding:4px 0; text-transform:uppercase; transition:color .2s; white-space:nowrap; opacity:0; animation:fi .5s ease .05s forwards; }
-    @media (hover:none) { #mute-btn { cursor:pointer; right:24px; } }
-    #mute-btn:hover { color:var(--ink); }
-    #mute-btn.playing { color:var(--ink-mid); }
-    #headphones-note { position:fixed; top:76px; right:48px; z-index:20; font-family:var(--mono); font-size:9px; font-weight:400; letter-spacing:.2em; line-height:1.7; color:var(--ink-light); text-transform:uppercase; text-align:right; pointer-events:none; user-select:none; opacity:0; animation:fi .5s ease .05s forwards; }
-    #mute-btn.playing::before { content:''; position:absolute; top:50%; left:-14px; transform:translateY(-50%); width:6px; height:6px; border-radius:50%; background:var(--music-stroke); animation:pulse 1.8s ease-in-out infinite; }
-    @keyframes pulse { 0%,100%{opacity:.3;transform:translateY(-50%) scale(0.8)} 50%{opacity:1;transform:translateY(-50%) scale(1.2)} }
+    #drop-zone { position:absolute; top:var(--cy); left:var(--cx); transform:translate(-50%,-50%); width:210px; height:210px; border:var(--rule) solid var(--groove); border-radius:50%; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:3; transition:border-color .25s,background-color .25s,transform .25s var(--ease-glide); opacity:0; animation:fi .65s var(--ease-glide) .2s forwards; }
+    #drop-zone.active { border-color:color-mix(in srgb,var(--ink) 40%,transparent); }
+    #drop-zone.ready  { border-color:var(--ink); background:var(--hl); transform:translate(-50%,-50%) scale(1.04); }
+    #drop-zone.locked { border-color:var(--ink); }
+    .zone-label { font-size:11px; color:var(--ink-2); text-align:center; line-height:1.6; user-select:none; transition:opacity .2s; }
 
-    #drop-zone { position:absolute; top:var(--cy); left:var(--cx); transform:translate(-50%,-50%); width:210px; height:210px; border:1.5px dashed var(--ink-light); border-radius:50%; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:3; transition:border-color .25s,background .25s,transform .25s; opacity:0; animation:fi .5s ease .2s forwards; }
-    #drop-zone.active { border-color:var(--ink-mid); background:color-mix(in srgb,var(--ink-faint) 40%,transparent); }
-    #drop-zone.ready  { border-color:var(--ink); border-style:solid; background:color-mix(in srgb,var(--ink-faint) 60%,transparent); transform:translate(-50%,-50%) scale(1.04); }
-    #drop-zone.locked { border-color:var(--ink); border-style:solid; background:color-mix(in srgb,var(--ink-faint) 40%,transparent); transform:translate(-50%,-50%); }
-    .zone-label { font-family:var(--mono); font-size:11px; font-weight:400; letter-spacing:.18em; color:var(--ink-light); text-transform:uppercase; text-align:center; line-height:1.8; user-select:none; transition:opacity .2s; }
-
-    .icon { position:absolute; width:92px; display:flex; flex-direction:column; align-items:center; gap:9px; user-select:none; z-index:5; opacity:0; animation:fi .5s ease .35s forwards; }
-    @media (hover:hover) and (pointer:fine) { .icon { cursor:none; } }
+    .icon { position:absolute; width:92px; display:flex; flex-direction:column; align-items:center; gap:10px; user-select:none; z-index:5; opacity:0; animation:fi .65s var(--ease-glide) .35s forwards; -webkit-tap-highlight-color:transparent; }
     @media (hover:none) { .icon { cursor:pointer; } }
     #icon-built    { left:calc(var(--cx) - 46px);                          top:calc(var(--cy) - var(--ring-r) - 36px); }
     #icon-doux     { left:calc(var(--cx) + 0.9511*var(--ring-r) - 46px);   top:calc(var(--cy) - 0.3090*var(--ring-r) - 36px); }
@@ -86,158 +125,166 @@
     #icon-music    { left:calc(var(--cx) - 0.5878*var(--ring-r) - 46px);   top:calc(var(--cy) + 0.8090*var(--ring-r) - 36px); }
     #icon-writing  { left:calc(var(--cx) - 0.9511*var(--ring-r) - 46px);   top:calc(var(--cy) - 0.3090*var(--ring-r) - 36px); }
     .icon.in-zone  { position:fixed!important; z-index:6!important; pointer-events:none; }
-    .icon-circle { width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--ink-faint); background:var(--bg2); transition:transform .2s cubic-bezier(0.34,1.56,0.64,1),background .2s,border-color .2s; }
+    .icon:focus-visible { outline:none; }
+    .icon:focus-visible .icon-circle { outline:2px solid var(--ink); outline-offset:4px; }
+    .icon-circle { width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:var(--rule) solid var(--ink-faint); background:var(--bg2); transition:transform .2s cubic-bezier(0.34,1.56,0.64,1),background-color .2s,border-color .2s; }
     .icon-circle svg { width:26px; height:26px; stroke:var(--ink-light); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s; }
-    .icon-label { font-family:var(--mono); font-size:11px; font-weight:400; letter-spacing:.18em; color:var(--ink-light); text-transform:uppercase; text-align:center; transition:color .2s; }
-    #icon-writing:hover .icon-circle,#icon-writing.dragging-now .icon-circle { background:var(--writing-bg);border-color:var(--writing-border);transform:scale(1.08) rotate(-2deg); }
+    .icon-label { font-family:var(--font-mark); font-style:italic; font-size:19px; line-height:1; letter-spacing:-.01em; text-align:center; color:var(--ink-2); transition:color .2s; }
+    #icon-writing:hover .icon-circle,#icon-writing.dragging-now .icon-circle { background:var(--writing-bg);border-color:var(--writing-border); }
     #icon-writing:hover .icon-circle svg,#icon-writing.dragging-now .icon-circle svg { stroke:var(--writing-stroke); }
     #icon-writing:hover .icon-label { color:var(--writing-stroke); }
-    #icon-doux:hover .icon-circle,#icon-doux.dragging-now .icon-circle { background:var(--doux-bg);border-color:var(--doux-border);transform:scale(1.08) rotate(2deg); }
+    #icon-doux:hover .icon-circle,#icon-doux.dragging-now .icon-circle { background:var(--doux-bg);border-color:var(--doux-border); }
     #icon-doux:hover .icon-circle svg,#icon-doux.dragging-now .icon-circle svg { stroke:var(--doux-stroke); }
     #icon-doux:hover .icon-label { color:var(--doux-stroke); }
-    #icon-music:hover .icon-circle,#icon-music.dragging-now .icon-circle { background:var(--music-bg);border-color:var(--music-border);transform:scale(1.08) rotate(-2deg); }
+    #icon-music:hover .icon-circle,#icon-music.dragging-now .icon-circle { background:var(--music-bg);border-color:var(--music-border); }
     #icon-music:hover .icon-circle svg,#icon-music.dragging-now .icon-circle svg { stroke:var(--music-stroke); }
     #icon-music:hover .icon-label { color:var(--music-stroke); }
-    #icon-contact:hover .icon-circle,#icon-contact.dragging-now .icon-circle { background:var(--contact-bg);border-color:var(--contact-border);transform:scale(1.08) rotate(2deg); }
+    #icon-contact:hover .icon-circle,#icon-contact.dragging-now .icon-circle { background:var(--contact-bg);border-color:var(--contact-border); }
     #icon-contact:hover .icon-circle svg,#icon-contact.dragging-now .icon-circle svg { stroke:var(--contact-stroke); }
     #icon-contact:hover .icon-label { color:var(--contact-stroke); }
-    #icon-built:hover .icon-circle,#icon-built.dragging-now .icon-circle { background:var(--built-bg);border-color:var(--built-border);transform:scale(1.08) rotate(-2deg); }
+    #icon-built:hover .icon-circle,#icon-built.dragging-now .icon-circle { background:var(--built-bg);border-color:var(--built-border); }
     #icon-built:hover .icon-circle svg,#icon-built.dragging-now .icon-circle svg { stroke:var(--built-stroke); }
     #icon-built:hover .icon-label { color:var(--built-stroke); }
     .icon.dragging-now { z-index:8; }
+    .icon.dragging-now .icon-circle { transform:scale(1.08); }
 
-    #bio-canvas-wrap { position:fixed; inset:0; z-index:4; opacity:0; animation:fi .5s ease .5s forwards; pointer-events:none; overflow:visible; }
+    #bio-canvas-wrap { position:fixed; inset:0; z-index:4; opacity:0; animation:fi .65s var(--ease-glide) .5s forwards; pointer-events:none; overflow:visible; }
     canvas#bio-canvas { display:block; }
 
-    .overlay { display:none; position:fixed; inset:0; z-index:200; align-items:center; justify-content:center; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(8px); }
-    .overlay.open { display:flex; animation:oIn .25s ease; }
+    /* ── listen + the stamp: what's happening right now, in Brooklyn ── */
+    #hero-below { position:fixed; left:var(--gutter); bottom:48px; z-index:5; display:flex; align-items:center; gap:32px; max-width:calc(100% - 2 * var(--gutter)); opacity:0; animation:fi .65s var(--ease-glide) .65s forwards; }
+    .listen { position:relative; flex:none; width:var(--listen-size); height:var(--listen-size); border-radius:50%; background:var(--ink); color:var(--ground); font-family:var(--font-mark); font-style:italic; font-size:24px; letter-spacing:-.01em; transition:transform var(--dur-press) ease-out,background-color .18s ease-out; }
+    @media (hover:hover) { .listen:hover { background:var(--listen-hover); } }
+    .listen::before { content:''; position:absolute; inset:-7px; border-radius:50%; border:3px solid var(--live); pointer-events:none; opacity:0; transition:opacity .18s ease-out; }
+    .listen[aria-pressed="true"]::before { opacity:1; animation:ring-strike .32s var(--ease-glide); }
+    .listen[aria-busy="true"] { opacity:.6; }
+    @keyframes ring-strike { from { opacity:0; transform:scale(.92); } }
+    #social-links { display:flex; align-items:center; gap:18px; }
+    .social-link { display:flex; align-items:center; justify-content:center; opacity:0.45; transition:opacity .2s; }
+    .social-link:hover { opacity:1; }
+    .social-link svg { width:17px; height:17px; fill:var(--ink); transition:fill .2s; }
+    .social-link[aria-label="LinkedIn"]:hover svg  { fill:#0a66c2; }
+    .social-link[aria-label="Instagram"]:hover svg { fill:url(#ig-grad); }
+    .social-link[aria-label="TikTok"]:hover svg    { fill:var(--ink); }
+    .social-link[aria-label="Substack"]:hover svg  { fill:#ff6719; }
+
+    /* ── the ticker: everything live, one line snaking clockwise around the
+       edge of the page, with a dot for a head ── */
+    #snake { position:fixed; inset:0; width:100%; height:100%; z-index:6; pointer-events:none; overflow:visible; opacity:0; animation:fi .65s var(--ease-glide) .8s forwards; }
+    #snake text { font-family:var(--font-mono); font-size:12px; font-variant-numeric:tabular-nums; fill:var(--ink-2); }
+    #snake-head { fill:var(--ink); }
+
+    /* ── sheets: paper over a dimmed ground ── */
+    .overlay { display:none; position:fixed; inset:0; z-index:200; align-items:center; justify-content:center; background:color-mix(in srgb,var(--dim) 92%,transparent); }
+    .overlay.open { display:flex; animation:oIn .4s var(--ease-glide); }
     @keyframes oIn { from{opacity:0} to{opacity:1} }
-    .overlay-card { background:var(--bg); border:1px solid var(--ink-faint); width:min(500px,92vw); max-height:88vh; overflow-y:auto; box-shadow:3px 4px 0 var(--ink-faint); animation:cIn .25s ease; }
-    @keyframes cIn { from{transform:translateY(10px);opacity:0} to{transform:translateY(0);opacity:1} }
-    .overlay-header { display:flex; align-items:center; justify-content:space-between; padding:18px 22px 14px; border-bottom:1px solid var(--ink-faint); position:sticky; top:0; background:var(--bg); z-index:1; }
-    .overlay-title { font-family:var(--serif); font-style:italic; font-weight:300; font-size:22px; letter-spacing:-.01em; }
-    .overlay-close { font-family:var(--mono); font-size:10px; font-weight:400; color:var(--ink-light); background:none; border:none; letter-spacing:.12em; transition:color .15s; padding:4px 6px; }
-    @media (hover:none) { .overlay-close { cursor:pointer; } }
+    .overlay-card { background:var(--ground); width:min(580px,calc(100vw - 44px)); max-height:86vh; overflow-y:auto; border-radius:var(--radius-control); animation:cIn .65s var(--ease-glide); }
+    @keyframes cIn { from{transform:translateY(14px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .overlay-header { display:flex; align-items:baseline; justify-content:space-between; padding:28px 32px 18px; position:sticky; top:0; background:var(--ground); z-index:1; }
+    .overlay-title { font-family:var(--font-mark); font-weight:500; font-size:40px; line-height:1; letter-spacing:-.025em; }
+    .overlay-close { font-family:var(--font-mono); font-size:12px; color:var(--ink-2); }
     .overlay-close:hover { color:var(--ink); }
-    .overlay-body { padding:22px; }
-    .essay-item { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:16px; padding:13px 0; border-bottom:1px solid var(--ink-faint); text-decoration:none; color:inherit; transition:all .15s; }
-    .essay-item:first-child { border-top:1px solid var(--ink-faint); }
-    .essay-title { font-family:var(--serif); font-size:16px; font-style:italic; font-weight:300; color:var(--ink-mid); transition:color .15s; letter-spacing:-.01em; }
-    .essay-item:hover .essay-title { color:var(--writing-stroke); }
-    .essay-date { font-family:var(--mono); font-size:10px; font-weight:400; color:var(--ink-light); letter-spacing:.1em; }
-    .built-item:hover .essay-title { color:var(--built-stroke); }
+    .overlay-body { padding:4px 32px 32px; }
+    .essay-item { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:16px; padding:14px 0; border-bottom:1px solid var(--groove); text-decoration:none; color:inherit; }
+    .essay-item:first-child { border-top:1px solid var(--groove); }
+    .essay-title { font-family:var(--font-serif); font-size:21px; line-height:1.25; letter-spacing:-.01em; text-decoration:underline; text-decoration-color:transparent; text-underline-offset:4px; text-decoration-thickness:1px; transition:text-decoration-color .15s; }
+    a.essay-item:hover .essay-title, .built-item .essay-title:hover { text-decoration-color:currentColor; }
+    .essay-date { font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:12px; color:var(--ink-2); white-space:nowrap; }
     .built-item .essay-title { cursor:pointer; }
     @media (hover:hover) and (pointer:fine) { .built-item .essay-title { cursor:none; } }
-    .built-desc { display:block; font-family:var(--mono); font-size:11px; font-weight:400; line-height:1.7; color:var(--ink-light); margin-top:4px; }
+    .built-desc { display:block; font-family:var(--font-serif); font-size:16px; line-height:1.45; color:var(--ink-2); margin-top:6px; }
     /* Built previews: a bezel per item that a short demo clip plays inside.
        phone = 9:19.5 portrait for a phone screen recording, screen = 16:10
        for a desktop/Ableton capture. The frame stays empty with a note until
        the file exists in /previews/. */
-    .built-preview-toggle { display:inline-block; margin-top:7px; padding:0; font-family:var(--mono); font-size:10px; font-weight:400; letter-spacing:.16em; text-transform:uppercase; color:var(--built-stroke); background:none; border:none; opacity:.7; transition:opacity .15s; }
-    @media (hover:none) { .built-preview-toggle { cursor:pointer; } }
-    .built-preview-toggle:hover { opacity:1; }
+    .built-preview-toggle, .preview-sound { margin-top:10px; font-family:var(--font-mono); font-size:12px; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+    .built-preview-toggle { display:inline-block; }
+    .preview-sound[aria-pressed="true"] { text-decoration:none; }
     /* Kitchen-drawer open/close: max-height 0->cap animates height both ways
        with the same timing. Overflow:hidden here (not just on the inner) is
        load-bearing: Safari's grid-template-rows 0fr->1fr trick fails to fully
        clip a video element's native controls UI while collapsed, leaving a
        sliver of the scrub bar visible as stray hairlines even after close --
        max-height + overflow:hidden on the same box clips reliably everywhere. */
-    .built-preview { grid-column:1 / -1; overflow:hidden; max-height:0; transition:max-height .5s cubic-bezier(0.16,1,0.3,1); }
+    .built-preview { grid-column:1 / -1; overflow:hidden; max-height:0; transition:max-height .65s var(--ease-glide); }
     /* Direct-child combinator, not descendant: a nested sub-item's own
        .built-preview must expand only when THAT item is previewing, not
        whenever some ancestor (e.g. the sports-sonified group) is open --
        a descendant selector here would cascade through every nesting level
        and force-expand every built preview box inside an open group. */
     .built-item.previewing > .built-preview { max-height:640px; }
-    .built-preview-inner { display:flex; justify-content:center; padding:0 0 6px; }
-    .sports-sub-list { width:100%; padding-left:18px; border-left:1px solid var(--ink-faint); }
-    .sports-sub-list .built-item { padding:10px 0; }
-    .sports-sub-list .built-item:first-child { border-top:none; }
-    .sports-sub-list .essay-title { font-size:14px; }
-    .sports-sub-list .built-preview-toggle { display:block; margin-top:10px; }
-    .built-divider { display:flex; align-items:center; gap:10px; margin:18px 0 4px; }
-    .built-divider::before { content:''; flex:1; height:2px; background:var(--ink); }
-    .built-divider span { font-family:var(--mono); font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-mid); white-space:nowrap; }
+    .built-preview-inner { display:flex; flex-direction:column; align-items:center; padding:4px 0 6px; }
+    .device-frame:not(.loaded) + .preview-sound { display:none; }
+    .built-sub-list { width:100%; padding-left:18px; border-left:var(--rule) solid var(--groove); }
+    .built-sub-list .built-item { padding:10px 0; border-bottom:0; }
+    .built-sub-list .built-item:first-child { border-top:none; }
+    .built-sub-list .essay-title { font-size:18px; }
+    .built-sub-list .built-preview-toggle { display:block; margin-top:6px; }
+    .built-divider { display:flex; align-items:center; gap:12px; margin:28px 0 0; }
+    .built-divider::after { content:''; flex:1; height:1px; background:var(--groove); }
+    .built-divider span { font-family:var(--font-mono); font-size:11px; color:var(--ink-2); white-space:nowrap; }
+    .built-divider + .essay-item { border-top:0; }
     /* aspect-ratio here silently collapses to ~0 height in Safari -- the box
        has no in-flow content (video/note are both position:absolute), and
        Safari (unlike Chrome/Firefox) won't size a flex item's aspect-ratio
        from width alone when it has nothing in normal flow to size against.
        The ::before padding-top hack sizes the box the old-fashioned way: a
        real in-flow block whose height is a percentage of its own width. */
-    .device-frame { position:relative; overflow:hidden; background:var(--bg2); border:1px solid var(--ink-faint); box-shadow:3px 4px 0 var(--ink-faint); }
+    .device-frame { position:relative; overflow:hidden; background:var(--well); }
     .device-frame::before { content:''; display:block; }
     .device-frame.phone { width:min(196px,58%); border-radius:22px; }
     .device-frame.phone::before { padding-top:216.67%; }  /* 19.5 / 9 */
-    .device-frame.screen { width:100%; border-radius:6px; }
+    .device-frame.screen { width:100%; border-radius:var(--radius-control); }
     .device-frame.screen::before { padding-top:62.5%; }   /* 10 / 16 */
-    .device-frame video { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:center; background:#000; }
+    .device-frame video { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:center; background:var(--night); }
     /* Knicks capture is square, cropped into a wider 16:10 frame -- shift the
        crop window down so the Ableton data rows near the bottom stay visible
        instead of getting cut off in favor of empty space up top. */
     .built-item[data-preview="previews/nba.mp4"] video { object-position:center 100%; }
     .device-frame:not(.loaded) video { visibility:hidden; }
-    .device-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:20px; text-align:center; font-family:var(--mono); font-size:8px; font-weight:400; letter-spacing:.18em; line-height:1.9; text-transform:uppercase; color:var(--ink-light); }
+    .device-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:20px; text-align:center; font-family:var(--font-mono); font-size:12px; color:var(--ink-2); }
     .device-frame.loaded .device-empty { display:none; }
-    .doux-lead { font-family:var(--serif); font-style:italic; font-weight:300; font-size:18px; letter-spacing:-.01em; color:var(--ink); line-height:1.3; }
-    .doux-desc-text + .doux-desc-text { margin-top:12px; }
-    .doux-link { font-family:var(--mono); font-size:11px; font-weight:400; color:var(--doux-stroke); text-decoration:none; display:block; margin-top:14px; }
-    .doux-desc-text { font-family:var(--mono); font-size:11px; font-weight:400; line-height:1.9; color:var(--ink-mid); margin-top:8px; }
-    .music-track-item { display:grid; grid-template-columns:18px 1fr auto; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--ink-faint); }
-    .music-track-item:first-of-type { border-top:1px solid var(--ink-faint); margin-top:16px; }
-    .music-num { font-family:var(--mono); font-size:10px; font-weight:400; color:var(--ink-light); }
-    .music-name { font-family:var(--serif); font-style:italic; font-weight:300; font-size:16px; letter-spacing:-.01em; }
-    .music-status { font-family:var(--mono); font-size:10px; font-weight:400; color:var(--ink-light); letter-spacing:.1em; }
-    .contact-intro { font-family:var(--mono); font-size:11px; font-weight:400; line-height:1.9; color:var(--ink-mid); margin-bottom:16px; }
-    .contact-field { display:flex; flex-direction:column; gap:5px; margin-bottom:14px; }
-    .contact-field label { font-family:var(--mono); font-size:9px; font-weight:400; letter-spacing:.2em; color:var(--ink-light); text-transform:uppercase; }
-    .contact-field input,.contact-field textarea { background:var(--bg2); border:1px solid var(--ink-faint); padding:9px 11px; font-family:var(--serif); font-size:15px; font-weight:300; color:var(--ink); outline:none; resize:none; transition:border-color .15s; cursor:auto; }
-    .contact-field input:focus,.contact-field textarea:focus { border-color:var(--contact-stroke); }
-    .contact-submit { font-family:var(--mono); font-size:10px; font-weight:400; letter-spacing:.2em; text-transform:uppercase; background:var(--ink); color:var(--bg); border:none; padding:11px 22px; width:100%; margin-top:6px; transition:background .15s; }
-    @media (hover:none) { .contact-submit { cursor:pointer; } }
-    .contact-submit:hover { background:var(--contact-stroke); }
-    .contact-email { font-family:var(--mono); font-size:10px; font-weight:400; color:var(--ink-light); margin-top:10px; letter-spacing:.08em; }
-    .contact-email a { color:var(--contact-stroke); text-decoration:none; }
-
-    #hero-below { position:fixed; left:48px; right:48px; bottom:26px; z-index:5; display:flex; flex-direction:column; gap:10px; opacity:0; animation:fi .5s ease .65s forwards; pointer-events:none; }
-    #hero-below > * { pointer-events:auto; }
-    #right-now { font-family:var(--mono); font-size:11px; font-weight:400; letter-spacing:.1em; line-height:1.7; color:var(--ink-light); min-height:12px; }
-    .rn-seg { display:inline-block; }
+    .doux-lead { font-family:var(--font-mark); font-weight:460; font-size:32px; letter-spacing:-.02em; line-height:1.08; }
+    .doux-desc-text { font-size:17px; line-height:1.45; margin-top:14px; }
+    .doux-link { font-family:var(--font-mono); font-size:13px; display:inline-block; margin-top:22px; }
+    .contact-intro { font-size:17px; line-height:1.45; margin-bottom:22px; }
+    .contact-field { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+    .contact-field label { font-family:var(--font-mono); font-size:11px; color:var(--ink-2); }
+    .contact-field input,.contact-field textarea { font:inherit; font-size:17px; color:inherit; background:transparent; border:var(--rule) solid currentColor; border-radius:0; padding:10px 12px; min-height:44px; outline:none; resize:none; }
+    .contact-field input::placeholder,.contact-field textarea::placeholder { color:inherit; opacity:.5; }
+    .contact-field input:focus-visible,.contact-field textarea:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+    .contact-submit { font-family:var(--font-mono); font-size:13px; background:var(--ink); color:var(--ground); border-radius:var(--radius-control); min-height:48px; width:100%; margin-top:6px; transition:background-color .15s,transform var(--dur-press) ease-out; }
+    @media (hover:hover) { .contact-submit:hover { background:var(--listen-hover); } }
+    .contact-email { font-family:var(--font-mono); font-size:12px; color:var(--ink-2); margin-top:14px; }
 
     @keyframes fi { to{opacity:1} }
+    @media (prefers-reduced-motion:reduce) {
+      .overlay.open,.overlay-card { animation-duration:.15s; } .built-preview { transition:none; }
+      .listen::before { animation:none; }
+    }
 
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
-    #social-links { display:flex; align-items:center; gap:16px; margin-top:15px; opacity:0; animation:fi .5s ease .55s forwards; }
-    .social-link { display:flex; align-items:center; justify-content:center; opacity:0.35; transition:opacity .2s; }
-    .social-link:hover { opacity:1; }
-    .social-link svg { width:15px; height:15px; fill:var(--ink); transition:fill .2s; }
-    .social-link[aria-label="LinkedIn"]:hover svg  { fill:#0a66c2; }
-    .social-link[aria-label="Instagram"]:hover svg  { fill:url(#ig-grad); }
-    .social-link[aria-label="TikTok"]:hover svg     { fill:#161823; }
-    .social-link[aria-label="Substack"]:hover svg   { fill:#ff6719; }
-    @media (hover:none) {
-      #social-links { gap:18px; margin-top:14px; }
-      .social-link { opacity:0.45; }
-      .social-link svg { width:17px; height:17px; }
+    /* ── phone: the 390 frame. Headline on top, the turntable in the middle,
+       listen and the stamp along the bottom. ── */
+    @media (max-width:760px), (hover:none) and (max-width:1024px) {
+      :root { --gutter:22px; --top:24px; --listen-size:80px; }
+      .wordmark { font-size:26px; }
+      #place { display:none; }
+      #top { grid-template-columns:1fr auto; }
+      #stage { --cx:50%; --cy:calc(50% + 24px); --ring-r:min(33vw,19svh); }
+      #drop-zone { width:104px; height:104px; }
+      .zone-label { font-size:10px; }
+      .icon-label { font-size:17px; }
+      #hero-below { bottom:34px; gap:24px; }
+      .listen { font-size:19px; }
+      #snake text { font-size:11px; }
+      .overlay-header { padding:22px 22px 14px; }
+      .overlay-title { font-size:32px; }
+      .overlay-body { padding:4px 22px 26px; }
+      .essay-title { font-size:19px; }
+      .doux-lead { font-size:26px; }
     }
-
-    @media (hover:none) {
-      #name-block { left:24px; top:28px; }
-      #mute-btn { top:28px; }
-      #headphones-note { top:54px; right:24px; }
-      #stage { --cy:45%; --ring-r:36vmin; }
-      #drop-zone { width:130px; height:130px; }
-      #hero-below { left:0; right:0; bottom:9px; gap:5px; }
-      /* Ticker tape: the line is wider than the screen, so instead of
-         wrapping or panning off-edge it scrolls in a single-file loop.
-         The track holds two identical copies of the content back to back;
-         animating exactly -50% of its own width hands off invisibly from
-         the end of copy one to the start of copy two. */
-      #right-now { overflow:hidden; white-space:nowrap; min-height:auto; padding:0 24px; -webkit-mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent); mask-image:linear-gradient(to right,transparent,#000 24px,#000 calc(100% - 24px),transparent); }
-      #right-now .rn-track { display:inline-flex; width:max-content; animation:rn-scroll 28s linear infinite; }
-      #right-now .rn-group { white-space:nowrap; padding-right:2.5em; }
-    }
-    @keyframes rn-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
   </style>
 </head>
 <body>
@@ -246,17 +293,43 @@
   <p>I'm Elias, I make music and build tools for artists and their listeners. Right now I'm building doux, a counter-format argument against the heavily commoditized and easily reproducible recorded song.</p>
 </div>
 <div id="cursor"></div>
+<header id="top">
+  <div class="wordmark">Elias Goodman</div>
+  <div id="place" class="mono">brooklyn</div>
+  <div id="sound-slot" class="mono">
+    <span id="headphones">headphones on</span>
+    <button id="mute-btn" class="hug" type="button" onclick="toggleAudio()">mute</button>
+  </div>
+</header>
 <div id="stage">
-  <svg class="corners" xmlns="http://www.w3.org/2000/svg">
-    <path d="M44 18 L20 18 L20 44" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/>
-    <path d="M44 18 L20 18 L20 44" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" transform="translate(100%,0) scale(-1,1)"/>
-    <path d="M44 18 L20 18 L20 44" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" transform="translate(0,100%) scale(1,-1)"/>
-    <path d="M44 18 L20 18 L20 44" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" transform="translate(100%,100%) scale(-1,-1)"/>
-  </svg>
-  <div id="name-block">
-    <div class="site-name">Elias Goodman</div>
-    <div class="site-tagline">Brooklyn, NY</div>
-    <div id="social-links">
+  <div id="drop-zone"><div class="zone-label mono" id="zone-label">drag here<br>to open</div></div>
+  <div class="icon" id="icon-writing" data-target="overlay-writing" role="button" tabindex="0" aria-label="writing">
+    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+    <div class="icon-label">writing</div>
+  </div>
+  <div class="icon" id="icon-doux" data-target="overlay-doux" role="button" tabindex="0" aria-label="doux">
+    <div class="icon-circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
+    <div class="icon-label">doux</div>
+  </div>
+  <div class="icon" id="icon-music" data-target="overlay-music" role="button" tabindex="0" aria-label="eegee">
+    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+    <div class="icon-label">eegee</div>
+  </div>
+  <div class="icon" id="icon-built" data-target="overlay-built" role="button" tabindex="0" aria-label="built">
+    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div class="icon-label">built</div>
+  </div>
+  <div class="icon" id="icon-contact" data-target="overlay-contact" role="button" tabindex="0" aria-label="contact">
+    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+    <div class="icon-label">contact</div>
+  </div>
+</div>
+
+<div id="bio-canvas-wrap"><canvas id="bio-canvas"></canvas></div>
+
+<div id="hero-below">
+  <button id="listen-btn" class="listen" type="button" aria-pressed="false" onclick="toggleAudio()">listen</button>
+  <nav id="social-links" aria-label="elsewhere">
       <a class="social-link" href="https://www.linkedin.com/in/eliasgoodman/" target="_blank" aria-label="LinkedIn">
         <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
       </a>
@@ -272,85 +345,64 @@
       <a class="social-link" href="https://eegee.substack.com" target="_blank" aria-label="Substack">
         <svg viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
       </a>
-    </div>
-  </div>
-  <button id="mute-btn" onclick="toggleAudio()">[ play ]</button>
-  <div id="headphones-note" aria-hidden="true">headphones<br>recommended</div>
-  <div id="drop-zone"><div class="zone-label" id="zone-label">drag here<br>to open</div></div>
-  <div class="icon" id="icon-writing" data-target="overlay-writing">
-    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
-    <div class="icon-label">writing</div>
-  </div>
-  <div class="icon" id="icon-doux" data-target="overlay-doux">
-    <div class="icon-circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
-    <div class="icon-label">doux</div>
-  </div>
-  <div class="icon" id="icon-music" data-target="overlay-music">
-    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-    <div class="icon-label">eegee</div>
-  </div>
-  <div class="icon" id="icon-built" data-target="overlay-built">
-    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-    <div class="icon-label">built</div>
-  </div>
-  <div class="icon" id="icon-contact" data-target="overlay-contact">
-    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-    <div class="icon-label">contact</div>
-  </div>
+  </nav>
 </div>
-
-<div id="bio-canvas-wrap"><canvas id="bio-canvas"></canvas></div>
-
-<div id="hero-below">
-  <div id="right-now"></div>
-</div>
+<div id="right-now" class="sr-only"></div>
+<svg id="snake" aria-hidden="true"><path id="snake-path" fill="none"/><text dy="0.35em"><textPath id="snake-text" href="#snake-path"></textPath></text><circle id="snake-head" r="3"/></svg>
 
 <div class="overlay" id="overlay-writing">
   <div class="overlay-card">
-    <div class="overlay-header"><div class="overlay-title">writing</div><button class="overlay-close" onclick="closeOverlay('overlay-writing')">close ×</button></div>
+    <div class="overlay-header"><div class="overlay-title">writing</div><button class="overlay-close hug" onclick="closeOverlay('overlay-writing')">close</button></div>
     <div class="overlay-body">
       <a class="essay-item" href="https://substack.com/home/post/p-213617458" target="_blank"><span class="essay-title">Sonifying Soccer</span><span class="essay-date">2026</span></a>
       <a class="essay-item" href="https://eegee.substack.com/p/songs-are-a-prison" target="_blank"><span class="essay-title">Songs Are a Prison</span><span class="essay-date">2026</span></a>
       <a class="essay-item" href="https://eegee.substack.com/p/02-what-the-blizzard-composed" target="_blank"><span class="essay-title">What the Blizzard Composed</span><span class="essay-date">2026</span></a>
       <a class="essay-item" href="https://eegee.substack.com/p/post-experiment-01-say-when-for-ai" target="_blank"><span class="essay-title">Say When for AI in Music</span><span class="essay-date">2025</span></a>
-      <a class="essay-item" href="https://eegee.substack.com" target="_blank"><span class="essay-title">All essays →</span><span class="essay-date">Substack</span></a>
+      <a class="essay-item" href="https://eegee.substack.com" target="_blank"><span class="essay-title">All essays →</span><span class="essay-date">substack</span></a>
     </div>
   </div>
 </div>
 <div class="overlay" id="overlay-doux">
   <div class="overlay-card">
-    <div class="overlay-header"><div class="overlay-title">doux</div><button class="overlay-close" onclick="closeOverlay('overlay-doux')">close ×</button></div>
+    <div class="overlay-header"><div class="overlay-title">doux</div><button class="overlay-close hug" onclick="closeOverlay('overlay-doux')">close</button></div>
     <div class="overlay-body">
       <p class="doux-lead">A music format that can't be played twice.</p>
       <p class="doux-desc-text">Finished stems, modulated live by whatever's actually happening around you. A blizzard over Brooklyn, the delayed L Train making you late for work, a match in progress. There's no canonical version. No master to license, nothing for a catalog fund to price as yield, nothing for a model to train on. What you just heard is gone.</p>
       <p class="doux-desc-text">Live environmental, financial, and sports data mapped onto a finished session in real time — through a Max for Live device that routes any stream to any parameter. Continuous data moves continuous parameters. Thresholds flip states. Events fire one-shots.</p>
-      <a class="doux-link" href="https://doux.studio" target="_blank">Running now at doux.studio ↗</a>
+      <a class="doux-link hug" href="https://doux.studio" target="_blank">running now at doux.studio ↗</a>
     </div>
   </div>
 </div>
 <div class="overlay" id="overlay-music">
   <div class="overlay-card">
-    <div class="overlay-header"><div class="overlay-title">eegee</div><button class="overlay-close" onclick="closeOverlay('overlay-music')">close ×</button></div>
+    <div class="overlay-header"><div class="overlay-title">eegee</div><button class="overlay-close hug" onclick="closeOverlay('overlay-music')">close</button></div>
     <div class="overlay-body">
-      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/eliasgoodman/rod-hype-vip-137bpm&color=%23c4612a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
+      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/eliasgoodman/rod-hype-vip-137bpm&color=%23501115&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
     </div>
   </div>
 </div>
 <div class="overlay" id="overlay-built">
   <div class="overlay-card">
-    <div class="overlay-header"><div class="overlay-title">built</div><button class="overlay-close" onclick="closeOverlay('overlay-built')">close ×</button></div>
+    <div class="overlay-header"><div class="overlay-title">built</div><button class="overlay-close hug" onclick="closeOverlay('overlay-built')">close</button></div>
     <div class="overlay-body">
-      <div class="essay-item built-item" data-preview="previews/biometric-beats.mp4" data-frame="screen"><span><span class="essay-title">biometric beats</span><span class="built-desc">run training data — pace, heart rate, cadence — driving musical parameters in the work. open call: if you train hard, <a href="#" onclick="event.preventDefault();closePreview(this.closest('.built-item'));openOverlay('overlay-contact');">get in touch</a> to hear what it sounds like.</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">in progress</span></div>
+      <div class="essay-item built-item" id="built-movement"><span><span class="essay-title">music from movement</span><span class="built-desc">playing around with using our own movement to compose unique musical works. today I'm working with running - pace, heart rate, cadence, and the route itself playing drums and slicing samples. gait turns a run, ride, or walk into a drum loop on your phone; biometric beats feeds the same training data into Ableton to augment your studio session. open call: if you train hard, <a href="#" onclick="event.preventDefault();closePreview(this.closest('.built-item'));openOverlay('overlay-contact');">get in touch</a> to hear what yours sounds like.</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">expand ↓</button></span><span class="essay-date">in progress</span>
+        <div class="built-preview"><div class="built-preview-inner">
+          <div class="built-sub-list">
+            <div class="essay-item built-item" data-preview="previews/gait.mp4" data-frame="phone"><span><span class="essay-title">gait</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">in progress</span></div>
+            <div class="essay-item built-item" data-preview="previews/biometric-beats.mp4" data-frame="screen"><span><span class="essay-title">biometric beats in ableton</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">in progress</span></div>
+          </div>
+        </div></div>
+      </div>
       <div class="built-divider"><span>complete</span></div>
-      <div class="essay-item built-item" data-preview="previews/doux-live.mp4" data-frame="phone"><span><span class="essay-title">doux | live</span><span class="built-desc">Max for Live device mapping arbitrary data streams to session parameters</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">august 2026</span></div>
-      <div class="essay-item built-item" data-preview="previews/doux-field.mp4" data-frame="phone"><span><span class="essay-title">doux | field</span><span class="built-desc">phone-native capture; ambient audio routed through live local conditions</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">august 2026</span></div>
-      <div class="essay-item built-item" data-preview="previews/scout.mp4" data-frame="screen"><span><span class="essay-title">doux | scout</span><span class="built-desc">desktop companion capturing Ableton session state, converting patches to Tone.js</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">june 2026</span></div>
+      <div class="essay-item built-item" data-preview="previews/doux-live.mp4" data-frame="phone"><span><span class="essay-title">doux | live</span><span class="built-desc">Max for Live device mapping arbitrary data streams to session parameters</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">aug 2026</span></div>
+      <div class="essay-item built-item" data-preview="previews/doux-field.mp4" data-frame="phone"><span><span class="essay-title">doux | field</span><span class="built-desc">phone-native capture; ambient audio routed through live local conditions</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">aug 2026</span></div>
+      <div class="essay-item built-item" data-preview="previews/scout.mp4" data-frame="screen"><span><span class="essay-title">doux | scout</span><span class="built-desc">desktop companion capturing Ableton session state, converting patches to Tone.js</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">jun 2026</span></div>
       <div class="essay-item built-item" id="built-sports"><span><span class="essay-title">sports, sonified</span><span class="built-desc">live match data turned into composition — the Knicks' run, the World Cup, the US Open — a system that hears play and lets the match compose itself</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">expand ↓</button></span><span class="essay-date">2026</span>
         <div class="built-preview"><div class="built-preview-inner">
-          <div class="sports-sub-list">
-            <div class="essay-item built-item" data-preview="previews/nba.mp4" data-frame="screen"><span><span class="essay-title">Knicks Championship</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">june 2026</span></div>
-            <div class="essay-item built-item" data-preview="previews/world-cup.mp4" data-frame="phone"><span><span class="essay-title">World Cup</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">july 2026</span></div>
-            <div class="essay-item built-item" data-preview="previews/us-open.mp4" data-frame="phone"><span><span class="essay-title">U.S. Open</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">september 2026</span></div>
+          <div class="built-sub-list">
+            <div class="essay-item built-item" data-preview="previews/nba.mp4" data-frame="screen"><span><span class="essay-title">Knicks Championship</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">jun 2026</span></div>
+            <div class="essay-item built-item" data-preview="previews/world-cup.mp4" data-frame="phone"><span><span class="essay-title">World Cup</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">jul 2026</span></div>
+            <div class="essay-item built-item" data-preview="previews/us-open.mp4" data-frame="phone"><span><span class="essay-title">U.S. Open</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">sep 2026</span></div>
           </div>
         </div></div>
       </div>
@@ -359,14 +411,14 @@
 </div>
 <div class="overlay" id="overlay-contact">
   <div class="overlay-card">
-    <div class="overlay-header"><div class="overlay-title">get in touch</div><button class="overlay-close" onclick="closeOverlay('overlay-contact')">close ×</button></div>
+    <div class="overlay-header"><div class="overlay-title">get in touch</div><button class="overlay-close hug" onclick="closeOverlay('overlay-contact')">close</button></div>
     <div class="overlay-body">
       <p class="contact-intro">Artists who want a piece built from a source. Venues and commissioners. Anyone who wants to license the system rather than buy the file.</p>
-      <div class="contact-field"><label>name</label><input type="text" id="contact-name" placeholder="—"></div>
-      <div class="contact-field"><label>email</label><input type="email" id="contact-email-input" placeholder="—"></div>
-      <div class="contact-field"><label>message</label><textarea id="contact-message" rows="5" placeholder="—"></textarea></div>
-      <button class="contact-submit" onclick="handleContact(this)">send →</button>
-      <p class="contact-email">or: <a href="mailto:esg444@gmail.com">esg444@gmail.com</a></p>
+      <div class="contact-field"><label for="contact-name">name</label><input type="text" id="contact-name"></div>
+      <div class="contact-field"><label for="contact-email-input">email</label><input type="email" id="contact-email-input"></div>
+      <div class="contact-field"><label for="contact-message">message</label><textarea id="contact-message" rows="5"></textarea></div>
+      <button class="contact-submit" onclick="handleContact(this)">send</button>
+      <p class="contact-email">or <a class="hug" href="mailto:esg444@gmail.com">esg444@gmail.com</a></p>
     </div>
   </div>
 </div>
@@ -440,12 +492,25 @@ function getSunTimes() {
   const HA=Math.acos(-Math.tan(lat*rad)*Math.tan(decl*rad))/rad;
   return {sunrise:(noon-4*HA)/60,sunset:(noon+4*HA)/60};
 }
-function checkSunTheme() {
-  const now=new Date(), h=now.getHours()+now.getMinutes()/60;
-  const {sunrise,sunset}=getSunTimes();
-  document.documentElement.classList.toggle('dark',h<sunrise||h>=sunset);
+// Two grounds on Brooklyn's sun: paper from sunrise to sunset, night between.
+// getSunTimes() answers in UTC hours, so both sides are moved onto New York's
+// clock before comparing.
+function nyHour(){
+  const p = new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'numeric',hourCycle:'h23',timeZone:'America/New_York'}).formatToParts(new Date());
+  const v = t => +p.find(x=>x.type===t).value;
+  return v('hour') + v('minute')/60;
 }
-checkSunTheme(); setInterval(checkSunTheme,300000);
+let inkColor = '#501115';
+function checkSunTheme() {
+  const now=new Date(), h=nyHour(), utc=now.getUTCHours()+now.getUTCMinutes()/60;
+  const off=Math.round(((h-utc+36)%24)-12);   // -4 or -5
+  const t=getSunTimes(), sunrise=t.sunrise+off, sunset=t.sunset+off;
+  document.documentElement.dataset.sun = (h<sunrise || h>=sunset) ? 'night' : 'day';
+  inkColor = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || inkColor;
+  const place = document.getElementById('place');
+  if (place) place.textContent = 'brooklyn · ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).toLowerCase() + ' ET';
+}
+checkSunTheme(); setInterval(checkSunTheme,30000);
 
 // ── AUDIO ──
 // One AudioContext, one master chain: everything -> analyser -> gainNode -> out.
@@ -569,15 +634,17 @@ function startTransport(){
 }
 async function toggleAudio(){
   await initAudio(); if(!audioCtx) return;
-  const btn=document.getElementById('mute-btn');
+  const btn=document.getElementById('listen-btn');
   if(!audioPlaying){
     if(audioCtx.state==='suspended') await audioCtx.resume();
     if(!transportStarted) startTransport();
-    audioPlaying=true; btn.textContent='[ mute ]'; btn.classList.add('playing');
+    audioPlaying=true;
   } else {
     await audioCtx.suspend(); audioPlaying=false;
-    btn.textContent='[ play ]'; btn.classList.remove('playing');
   }
+  btn.textContent=audioPlaying?'pause':'listen';
+  btn.setAttribute('aria-pressed',audioPlaying);
+  document.body.classList.toggle('playing',audioPlaying);
 }
 
 // ── MODULATION ──
@@ -633,20 +700,29 @@ function getAmplitude() {
 }
 
 // ── MAGNETIC BIO ──
+// The headline, set the doux way: the first beat in Fraunces Mark at clause
+// size, the second in Fraunces Text below it. Drawn on a canvas so a dragged
+// record can pull the words around.
 const BIO_PARAGRAPHS = [
-  "I'm Elias, I make music and build tools for artists and their listeners. Right now I'm building doux, a counter-format argument against the heavily commoditized and easily reproducible recorded song."
+  { text:"I'm Elias, I make music and build tools for artists and their listeners.", kind:'head' },
+  { text:"Right now I'm building doux, a counter-format argument against the heavily commoditized and easily reproducible recorded song.", kind:'sub' }
 ];
 
 const bioCanvas = document.getElementById('bio-canvas');
 const bctx = bioCanvas.getContext('2d');
+const canTrack = 'letterSpacing' in bctx;
+// The 390 layout (headline on top, turntable under it), same query as the CSS.
+const compactMQ = window.matchMedia('(max-width:760px), (hover:none) and (max-width:1024px)');
 
-// The hero is set as large as fits between its top anchor and whatever sits
-// below it, down to a readability floor. A short viewport gets smaller type
-// instead of a clipped last line.
-const FONT_MAX = 14.5, FONT_MIN = 11;
-let FONT_SIZE = FONT_MAX;
-let LINE_H = FONT_SIZE * 1.72;
-let FONT = `italic 300 ${FONT_SIZE}px "Fraunces", Georgia, serif`;
+// The hero is set as large as fits its column, down to a readability floor.
+// A short viewport gets smaller type instead of a clipped last line.
+const HEAD_MAX = 60, HEAD_MAX_COMPACT = 34, HEAD_MIN = 30, HEAD_MIN_COMPACT = 20;
+function styleFor(kind, head){
+  if (kind === 'head') return { font:`460 ${head}px "Fraunces Mark", Georgia, serif`, track:-0.025*head, lh:head*1.04, alpha:1 };
+  const s = Math.max(15, Math.min(22, head*0.46));
+  return { font:`400 ${s}px "Fraunces Text", Georgia, serif`, track:0, lh:s*1.45, alpha:0.8, size:s };
+}
+function setType(st){ bctx.font = st.font; if (canTrack) bctx.letterSpacing = st.track + 'px'; }
 
 let canvasW = 0, canvasH = 0;
 let words = [];
@@ -665,77 +741,63 @@ function setupBioCanvas() {
   layoutWords();
 }
 
-// Shift every word on one already-laid-out line so the line sits centered
-// within [margin, margin+maxW] instead of flush left. endX is the pen
-// position right after the line's last word (includes one trailing space,
-// close enough for visual centering).
-function centerLine(out, lineStart, endX, margin, maxW) {
-  const offset = (maxW - (endX - margin)) / 2;
-  if (offset <= 0) return;
-  for (let i = lineStart; i < out.length; i++) { out[i].homeX += offset; out[i].x += offset; }
-}
-
-// Lay the paragraphs out at one candidate size. Returns the words and the
-// baseline of the last line so the caller can test the fit. On mobile each
-// line is re-centered after it's known (desktop keeps the left-aligned
-// layout, which already reads fine there).
-function buildWords(size, margin, maxW, homeTop, center) {
-  FONT_SIZE = size;
-  LINE_H = size * 1.72;
-  FONT = `italic 300 ${size}px "Fraunces", Georgia, serif`;
-  bctx.font = FONT;
+// Lay the paragraphs out at one headline size. Returns the words and the
+// bottom of the last line so the caller can test the fit.
+function buildWords(head, margin, maxW, homeTop) {
   const out = [];
-  let y = homeTop + size;
-  for (let p = 0; p < BIO_PARAGRAPHS.length; p++) {
-    if (p > 0) y += LINE_H * 1.4;   // next line, plus a gap between beats
-    let x = margin, lineStart = out.length;
-    for (const word of BIO_PARAGRAPHS[p].split(' ')) {
+  let y = homeTop;
+  BIO_PARAGRAPHS.forEach((p, i) => {
+    const st = styleFor(p.kind, head);
+    setType(st);
+    if (i > 0) y += head * 0.42;   // a gap between beats
+    const measure = p.kind === 'sub' ? Math.min(maxW, st.size * 30) : maxW;
+    let x = margin;
+    y += st.lh;
+    for (const word of p.text.split(' ')) {
       const ww = bctx.measureText(word + ' ').width;
-      if (x + ww > margin + maxW && x > margin) {
-        if (center) centerLine(out, lineStart, x, margin, maxW);
-        lineStart = out.length; x = margin; y += LINE_H;
-      }
-      out.push({ text: word, homeX: x, homeY: y, x: x, y: y, vx: 0, vy: 0, hot: false });
+      if (x + ww > margin + measure && x > margin) { x = margin; y += st.lh; }
+      out.push({ text: word, homeX: x, homeY: y, x: x, y: y, vx: 0, vy: 0, hot: false, st: st });
       x += ww;
     }
-    if (center) centerLine(out, lineStart, x, margin, maxW);
-  }
+    y += st.lh * 0.25;            // descenders of the last line
+  });
   return { out: out, bottom: y };
 }
 
-// Largest size at or below FONT_MAX whose last baseline clears whatever is
-// pinned below the hero. Reports fits:false if it bottoms out at FONT_MIN.
-function fitHero(margin, maxW, homeTop, limit, center) {
-  for (let size = FONT_MAX; ; size -= 0.25) {
-    const built = buildWords(size, margin, maxW, homeTop, center);
+// Largest size at or below the max whose last line clears whatever sits
+// below the hero. Reports fits:false if it bottoms out at the floor.
+function fitHero(margin, maxW, homeTop, limit, compact) {
+  const max = compact ? HEAD_MAX_COMPACT : HEAD_MAX, min = compact ? HEAD_MIN_COMPACT : HEAD_MIN;
+  for (let size = max; ; size -= 1) {
+    const built = buildWords(size, margin, maxW, homeTop);
     if (built.bottom <= limit) { built.fits = true; return built; }
-    if (size <= FONT_MIN) { built.fits = false; return built; }
+    if (size <= min) { built.fits = false; return built; }
   }
 }
 
 function layoutWords() {
-  const margin = isMobile ? 24 : 48;
-  const maxW = canvasW - margin * 2;
-  // Anchor the hero below whatever the icon ring actually occupies, rather
-  // than at a fixed fraction -- the ring is positioned in % but each icon is
-  // a fixed 92px, so on short viewports a fraction alone lands on the labels.
-  const lower = document.getElementById('icon-music');
-  const iconsBottom = lower ? lower.getBoundingClientRect().bottom : 0;
-  const gap = isMobile ? 16 : 24;
-  const minTop = Math.max(canvasH * (isMobile ? 0.67 : 0.73), iconsBottom + gap);
-  const below = document.getElementById('hero-below');
-  const reserve = below ? canvasH - below.getBoundingClientRect().top + 12 : 40;
-  const limit = canvasH - reserve;
+  const compact = compactMQ.matches;
+  const gutter = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 56;
+  const top = document.getElementById('top').getBoundingClientRect().bottom;
+  let maxW, homeTop, limit;
+  if (compact) {
+    // Phone: full width, between the top bar and the top record.
+    maxW = canvasW - gutter * 2;
+    homeTop = top + 28;
+    const rec = document.getElementById('icon-built');
+    limit = (rec ? rec.getBoundingClientRect().top : canvasH * 0.4) - 20;
+  } else {
+    // Desktop: the left column, clear of the turntable on the right and of
+    // listen + the stamp underneath.
+    const c = dzCenter(), r = ringR || 220;
+    maxW = Math.min(720, c.x - 0.9511 * r - 46 - 48 - gutter);
+    homeTop = Math.min(140, Math.max(top + 40, canvasH * 0.16)) - 20;
+    const below = document.getElementById('hero-below');
+    limit = (below ? below.getBoundingClientRect().top : canvasH - 180) - 36;
+  }
   // Largest legible size that fits, or none -- a landscape phone has no
   // room for a hero and the copy is still in .sr-only for screen readers.
-  const built = fitHero(margin, maxW, minTop, limit, isMobile);
-  // On mobile, also center the block vertically in the blank space between
-  // the icon ring and the ticker line, instead of hugging the top of it.
-  if (built.fits && isMobile) {
-    const room = limit - minTop, used = built.bottom - minTop;
-    const shift = Math.max(0, (room - used) / 2);
-    if (shift > 0) for (const w of built.out) { w.homeY += shift; w.y += shift; }
-  }
+  const built = fitHero(gutter, maxW, homeTop, limit, compact);
   words = built.fits ? built.out : [];
 }
 
@@ -747,10 +809,9 @@ function updateWords(amp) {
   const targetStrength = magnetPos ? 1 : 0;
   magnetStrength += (targetStrength - magnetStrength) * 0.12;
 
-  const isDark = document.documentElement.classList.contains('dark');
   bctx.clearRect(0, 0, canvasW + 4, canvasH * 3);
-  bctx.font = FONT;
-  bctx.fillStyle = isDark ? 'rgba(232,228,220,0.85)' : 'rgba(28,25,23,0.82)';
+  bctx.fillStyle = inkColor;
+  let st = null;
 
   const PULL_RANGE = 220 + magnetPower * 60;
   const PULL_STRENGTH = 0.18;
@@ -791,8 +852,9 @@ function updateWords(amp) {
     const distFromHome = Math.sqrt((word.x-word.homeX)**2 + (word.y-word.homeY)**2);
     if (!word.hot && distFromHome > 14) { word.hot = true; hits++; }
     else if (word.hot && distFromHome < 5) { word.hot = false; }
-    const displaced = Math.min(1, distFromHome / 40);
-    bctx.globalAlpha = isDark ? 0.6 + displaced * 0.4 : 0.75 + displaced * 0.2;
+    if (word.st !== st) { st = word.st; setType(st); }
+    // the second beat sits back a little, and comes forward when knocked
+    bctx.globalAlpha = Math.min(1, st.alpha + Math.min(1, distFromHome / 40) * 0.2);
     bctx.fillText(word.text, word.x, word.y);
   }
   bctx.globalAlpha = 1;
@@ -807,17 +869,19 @@ function loop() {
   updateWords(smoothAmp);
   modulateStems();
   updateCursor();
+  moveSnake(performance.now());
 }
 
 window.addEventListener('load', () => {
-  const ready = () => { setupBioCanvas(); measureRing(); loop(); };
-  document.fonts && document.fonts.ready ? document.fonts.ready.then(ready) : setTimeout(ready, 400);
+  const ready = () => { measureRing(); setupBioCanvas(); layoutSnake(); loop(); };
+  // Canvas text doesn't trigger @font-face loads, so ask for the bio faces explicitly.
+  document.fonts ? Promise.all([styleFor('head',40).font, styleFor('sub',40).font, '400 12px "DM Mono"'].map(f => document.fonts.load(f).catch(() => {}))).then(() => document.fonts.ready).then(ready) : setTimeout(ready, 400);
 });
-window.addEventListener('resize', () => { setupBioCanvas(); measureRing(); });
+window.addEventListener('resize', () => { measureRing(); setupBioCanvas(); layoutSnake(); });
 
 // ── DRAG ──
-const DROP_RADIUS=isMobile?70:86;
-let dragging=null,dragOffX=0,dragOffY=0,snapLeft=0,snapTop=0,activeIcon=null,longPressTimer=null;
+const dropRadius=()=>compactMQ.matches?70:86;
+let dragStartX=0,dragStartY=0,dragging=null,dragOffX=0,dragOffY=0,snapLeft=0,snapTop=0,activeIcon=null,longPressTimer=null;
 const iconHomes={};
 
 function dzCenter(){const r=document.getElementById('drop-zone').getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};}
@@ -832,7 +896,7 @@ function startDrag(icon,cx,cy) {
   icon.classList.add('dragging-now');
   const r=icon.getBoundingClientRect(); snapLeft=r.left; snapTop=r.top;
   iconHomes[icon.id]={left:r.left,top:r.top};
-  dragOffX=cx-r.left; dragOffY=cy-r.top;
+  dragOffX=cx-r.left; dragOffY=cy-r.top; dragStartX=cx; dragStartY=cy;
   icon.style.cssText=`position:fixed!important;left:${r.left}px!important;top:${r.top}px!important;right:auto!important;bottom:auto!important;transition:none!important;z-index:100!important;`;
 }
 
@@ -841,7 +905,7 @@ function moveDrag(cx,cy) {
   dragging.style.left=(cx-dragOffX)+'px';
   dragging.style.top=(cy-dragOffY)+'px';
   const ic=iconCenter(dragging),c=dzCenter(),dz=document.getElementById('drop-zone');
-  if(dist(ic.x,ic.y,c.x,c.y)<DROP_RADIUS){dz.classList.add('ready');dz.classList.remove('active');}
+  if(dist(ic.x,ic.y,c.x,c.y)<dropRadius()){dz.classList.add('ready');dz.classList.remove('active');}
   else{dz.classList.remove('ready');dz.classList.add('active');}
   const isTopIcon = dragging.id === 'icon-writing' || dragging.id === 'icon-doux';
   magnetPower = isTopIcon ? 1.8 : 1.0;
@@ -853,10 +917,12 @@ function endDrag(cx,cy) {
   if(!isMobile&&cursor) cursor.classList.remove('dragging');
   dragging.classList.remove('dragging-now');
   document.getElementById('drop-zone').classList.remove('active','ready');
-  const ic=iconCenter(dragging),c=dzCenter(),hit=dist(ic.x,ic.y,c.x,c.y)<DROP_RADIUS;
+  const ic=iconCenter(dragging),c=dzCenter(),hit=dist(ic.x,ic.y,c.x,c.y)<dropRadius();
+  // a click that never became a drag opens the record, same as a tap
+  const clicked=dist(cx,cy,dragStartX,dragStartY)<4;
   const icon=dragging; dragging=null;
   magnetPos=null; magnetPower=1.0;
-  if(hit){lockInZone(icon);}else{snapBackIcon(icon,null);}
+  if(hit||clicked){lockInZone(icon);}else{snapBackIcon(icon,null);}
 }
 
 function lockInZone(icon) {
@@ -903,6 +969,12 @@ document.querySelectorAll('.icon').forEach(icon=>{
     }
     endDrag(t.clientX,t.clientY);
   });
+  icon.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    e.preventDefault(); if(activeIcon) return;
+    const r=icon.getBoundingClientRect(); iconHomes[icon.id]={left:r.left,top:r.top};
+    lockInZone(icon);
+  });
 });
 document.addEventListener('mousemove',e=>moveDrag(e.clientX,e.clientY),{passive:true});
 document.addEventListener('mouseup',e=>endDrag(e.clientX,e.clientY));
@@ -916,7 +988,7 @@ function closeOverlay(id){const ov=document.getElementById(id);ov.classList.remo
 // /previews/, data-frame picks the bezel (phone | screen). The frame is built
 // and the file requested only on the first click; a missing file leaves the
 // frame with its note instead of a broken player. One preview open at a time.
-// A "group" item (sports, sonified) has no data-preview -- its drawer holds
+// A "group" item (music from movement, sports, sonified) has no data-preview -- its drawer holds
 // static sub-items rather than a video, so it opens/closes but never builds
 // a device frame. Toggling only closes items that are neither an ancestor
 // nor a descendant of the one clicked, so opening a sub-preview doesn't
@@ -947,7 +1019,15 @@ function togglePreview(item){
       video.muted=true; video.loop=true; video.playsInline=true; video.controls=true; video.preload='metadata';
       video.addEventListener('loadeddata',()=>{frame.classList.add('loaded');video.play().catch(()=>{});});
       video.addEventListener('error',()=>frame.classList.remove('loaded'));
-      frame.append(video,note); inner.append(frame); box.append(inner); item.append(box);
+      // Sound toggle. Unmuting a clip pauses the site's own instrument so the
+      // two don't play over each other; volumechange keeps the label honest
+      // when the native controls are used instead.
+      const sound=document.createElement('button'); sound.type='button'; sound.className='preview-sound';
+      const syncSound=()=>{const on=!video.muted&&video.volume>0; sound.textContent=on?'sound on ♪':'sound off'; sound.setAttribute('aria-pressed',on);};
+      sound.addEventListener('click',()=>{video.muted=!video.muted; if(!video.muted){video.volume=video.volume||1; video.play().catch(()=>{});}});
+      video.addEventListener('volumechange',()=>{syncSound(); if(!video.muted&&audioPlaying) toggleAudio();});
+      syncSound();
+      frame.append(video,note); inner.append(frame,sound); box.append(inner); item.append(box);
     }
     const video=box.querySelector('video');
     if(item.dataset.preview&&!video.getAttribute('src')){
@@ -995,7 +1075,7 @@ async function weatherSegment(){
   if(!r.ok) throw new Error('weather '+r.status);
   const c = (await r.json()).current;
   const dir = COMPASS[Math.round(c.wind_direction_10m/45)%8];
-  return [Math.round(c.temperature_2m)+'°F', 'wind '+Math.round(c.wind_speed_10m)+'mph '+dir];
+  return [Math.round(c.temperature_2m)+'°F', 'wind '+Math.round(c.wind_speed_10m)+' mph '+dir];
 }
 async function subwaySegment(){
   const r = await fetch('https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/camsys%2Fsubway-alerts.json');
@@ -1061,38 +1141,47 @@ function sportsSegment(){
   const next = feed.mlb.filter(g=>g.state==='pre').sort((x,y)=>(y.ny-x.ny)||(x.when-y.when))[0];
   return next ? [mlbLine(next)] : [];
 }
-function runSegment(){ return ['last run: '+LAST_RUN.miles+' mi in '+LAST_RUN.time+', '+LAST_RUN.pace+'/mi']; }
+function runSegment(){ return ['last run '+LAST_RUN.miles+' mi in '+LAST_RUN.time+', '+LAST_RUN.pace+' /mi']; }
 
-// Builds one "right now: seg · seg · seg" run, as a fragment so the mobile
-// ticker can lay down two identical copies back to back (see the rn-track
-// CSS: the loop hands off cleanly only because both halves match exactly).
-function buildRightNowGroup(parts){
-  const g = document.createDocumentFragment();
-  g.append('right now: ');
-  parts.forEach((p,i)=>{
-    if(i) g.append(' · ');
-    const seg = document.createElement('span'); seg.className='rn-seg'; seg.textContent=p;
-    g.append(seg);
-  });
-  return g;
+// ── THE SNAKE ──
+// The readout is one line of text riding a rounded rectangle just inside the
+// page edge, clockwise, like a ticker tape or a game of snake. The path runs
+// round twice so the tail can cross the start point without being clipped:
+// the head's offset wraps at one lap, and the text trails behind it.
+const SNAKE_SPEED = 38;                     // px per second
+const snake = { path:document.getElementById('snake-path'), text:document.getElementById('snake-text'),
+                head:document.getElementById('snake-head'), lap:0, len:0, offset:0, last:0 };
+const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
+function layoutSnake(){
+  const w = innerWidth, h = innerHeight, compact = compactMQ.matches;
+  const i = compact ? 11 : 18, r = compact ? 20 : 30;
+  const x0 = i, y0 = i, x1 = w - i, y1 = h - i;
+  const lap = `H${x1-r} A${r},${r} 0 0 1 ${x1},${y0+r} V${y1-r} A${r},${r} 0 0 1 ${x1-r},${y1} `+
+              `H${x0+r} A${r},${r} 0 0 1 ${x0},${y1-r} V${y0+r} A${r},${r} 0 0 1 ${x0+r},${y0} `;
+  snake.path.setAttribute('d', `M${x0+r},${y0} ` + lap + lap);
+  snake.lap = 2*(x1-x0-2*r) + 2*(y1-y0-2*r) + 2*Math.PI*r;
+  measureSnake();
+}
+function measureSnake(){
+  snake.len = snake.text.textContent ? snake.text.parentNode.getComputedTextLength() : 0;
+}
+function moveSnake(now){
+  if (!snake.lap) return;
+  const dt = snake.last ? Math.min(0.1, (now - snake.last) / 1000) : 0;
+  snake.last = now;
+  if (!reduceMotion.matches) snake.offset = (snake.offset + SNAKE_SPEED * dt) % snake.lap;
+  // offset is where the head is; the text's start trails a body length behind
+  const tail = ((snake.offset - snake.len) % snake.lap + snake.lap) % snake.lap;
+  snake.text.setAttribute('startOffset', tail);
+  const p = snake.path.getPointAtLength(tail + snake.len + 8);
+  snake.head.setAttribute('cx', p.x); snake.head.setAttribute('cy', p.y);
 }
 function renderRightNow(){
-  const el = document.getElementById('right-now'); if(!el) return;
-  const parts = [...feed.weather, ...feed.subway, ...sportsSegment(), ...runSegment()];
-  const before = el.offsetHeight;
-  if(isMobile){
-    const track = document.createElement('div'); track.className='rn-track';
-    for(let i=0;i<2;i++){
-      const group = document.createElement('span'); group.className='rn-group';
-      group.append(buildRightNowGroup(parts));
-      track.append(group);
-    }
-    el.replaceChildren(track);
-  } else {
-    el.replaceChildren(buildRightNowGroup(parts));
-  }
-  // The hero is sized to clear this line; re-fit it if the line just wrapped.
-  if(canvasW && el.offsetHeight!==before) layoutWords();
+  const parts = [...feed.weather, ...feed.subway, ...sportsSegment(), ...runSegment()].filter(Boolean);
+  const line = 'right now in brooklyn · ' + parts.join(' · ');
+  document.getElementById('right-now').textContent = line;
+  snake.text.textContent = line;
+  measureSnake();
 }
 let rnTick = 0;
 function refreshRightNow(){
@@ -1111,20 +1200,20 @@ async function handleContact(btn){
   const nameEl=document.getElementById('contact-name'), emailEl=document.getElementById('contact-email-input'), msgEl=document.getElementById('contact-message');
   const name=nameEl.value.trim(), email=emailEl.value.trim(), message=msgEl.value.trim();
   if(!name||!email||!message){
-    btn.textContent='fill it out first →';
-    setTimeout(()=>{btn.textContent='send →';},2200);
+    btn.textContent='fill it out first';
+    setTimeout(()=>{btn.textContent='send';},2200);
     return;
   }
   btn.disabled=true; btn.textContent='sending…';
   try{
     const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message})});
     if(!r.ok) throw new Error('send failed');
-    btn.textContent='sent ✓'; btn.style.background='var(--contact-stroke)';
+    btn.textContent='sent';
     nameEl.value=''; emailEl.value=''; msgEl.value='';
   }catch(e){
     btn.textContent="couldn't send — email me directly";
   }finally{
-    setTimeout(()=>{btn.disabled=false; btn.textContent='send →'; btn.style.background='';},3200);
+    setTimeout(()=>{btn.disabled=false; btn.textContent='send';},3200);
   }
 }
 </script>
