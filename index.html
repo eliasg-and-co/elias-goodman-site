@@ -17,30 +17,32 @@
     @font-face { font-family:'Fraunces Text'; src:url('fonts/fraunces-italic-opsz72-wonk0.woff') format('woff'); font-weight:100 900; font-style:italic; font-display:swap; }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     /* The doux design system (doux-v3/tokens/css): paper and the maroon ink,
-       Fraunces for words, DM Mono for numbers, times and small controls. The
+       Fraunces Mark for headings, Fraunces Text for words, DM Mono for live numbers. The
        ground follows Brooklyn's sun: paper by day, night after dark. The five
        icon hues are this site's own, not doux's. No shadows, no blur. */
     :root {
-      --paper:#F4F0E8; --ink-maroon:#501115; --night:#1f0a0b; --night-ink:#F4F0E8;
+      --paper:#F5F2EF; --ink-maroon:#4A1013; --night:#1f0a0b; --night-ink:#F5F2EF;
       --ground:var(--paper); --ink:var(--ink-maroon);
-      --ink-2:color-mix(in srgb,var(--ink) 74%,var(--ground));
+      /* the one quiet ink (DESIGN.md in doux-v3): holds 4.5:1 by day and by night */
+      --ink-muted:color-mix(in srgb,var(--ink) 72%,var(--ground));
       --groove:color-mix(in srgb,var(--ink) 14%,transparent);
       --hl:color-mix(in srgb,var(--ink) 10%,transparent);
       --hl-press:color-mix(in srgb,var(--ink) 16%,transparent);
-      --well:color-mix(in srgb,var(--ink) 6%,var(--ground));
       --dim:color-mix(in srgb,var(--ink) 14%,var(--ground));
       --listen-hover:color-mix(in srgb,var(--ink) 86%,var(--ground));
       --live:#E0482B;
       --cursor:#2a1215;
-      --bg2:#ebe4d8; --ink-faint:#e0d6c9; --ink-light:#7a6560;
+      --ink-faint:#e0d6c9;
       --writing-stroke:#4a6fa5; --writing-bg:#edf1f8; --writing-border:#c2d0e8;
       --doux-stroke:#3d7a5a;   --doux-bg:#edf5f0;    --doux-border:#b8d9c8;
       --music-stroke:#c4612a;  --music-bg:#f8f0ea;   --music-border:#e8c4a8;
       --contact-stroke:#7c5ca8;--contact-bg:#f3eff8; --contact-border:#d4c4e8;
       --built-stroke:#a6862a;  --built-bg:#f8f3e6;   --built-border:#e0cd94;
-      --font-mark:'Fraunces Mark',Georgia,serif;
-      --font-serif:'Fraunces Text',Georgia,serif;
-      --font-mono:'DM Mono',ui-monospace,monospace;
+      /* the three type roles, as doux-v3/tokens/css/typography.css and DESIGN.md:
+         display = headings only, text = everything you read or press, data = live numbers only */
+      --font-display:'Fraunces Mark',Georgia,serif;
+      --font-text:'Fraunces Text',Georgia,serif;
+      --font-data:'DM Mono',ui-monospace,monospace;
       --rule:1.5px;
       --gutter:56px; --top:40px;
       --headline-top:140px;
@@ -53,7 +55,7 @@
     }
     html[data-sun="night"] {
       --ground:var(--night); --ink:var(--night-ink); --live:#FF5A36; --grain:.05; --cursor:var(--night-ink);
-      --bg2:#2a1617; --ink-faint:#3d2a2c; --ink-light:#8f7d78;
+      --ink-faint:#3d2a2c;
       /* hues lifted so they read on night */
       --writing-stroke:#7f9fd0; --doux-stroke:#5fa37f; --music-stroke:#d97a45; --contact-stroke:#a38bd0; --built-stroke:#c9a646;
       --writing-bg:#1a2030; --writing-border:#2a3a55;
@@ -62,10 +64,10 @@
       --contact-bg:#201828; --contact-border:#3a2848;
       --built-bg:#241f10;   --built-border:#4a3f1e;
     }
-    html,body { width:100%; height:100%; overflow:hidden; background:var(--ground); color:var(--ink); font:17px/1.45 var(--font-serif); font-optical-sizing:auto; transition:background-color .6s ease,color .6s ease; }
+    html,body { width:100%; height:100%; overflow:hidden; background:var(--ground); color:var(--ink); font:17px/1.45 var(--font-text); font-optical-sizing:auto; transition:background-color .6s ease,color .6s ease; }
     body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
     a { color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; }
-    .mono { font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
+    .mono { font-variant-numeric:tabular-nums; } /* the class predates the type roles: it marks small text, not data */
     button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
     button:not(:disabled):active { transform:scale(var(--press-scale)); }
     :focus-visible { outline:2px solid currentColor; outline-offset:3px; }
@@ -90,17 +92,17 @@
          the easing (see updateCursor). Only color/border react instantly to
          class changes. */
       #cursor { position:fixed; width:8px; height:8px; background:var(--cursor); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:difference; }
-      #cursor.hovering { background:transparent; border:var(--rule) solid var(--ink-2); }
-      #cursor.dragging { background:var(--ink-2); }
+      #cursor.hovering { background:transparent; border:var(--rule) solid var(--ink-muted); }
+      #cursor.dragging { background:var(--ink-muted); }
     }
     @media (hover:none) { #cursor { display:none!important; } }
 
     /* ── top bar: wordmark · place and time · sound ── */
     #top { position:fixed; top:var(--top); left:var(--gutter); right:var(--gutter); z-index:20; display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; opacity:0; animation:fi .65s var(--ease-glide) .05s forwards; }
-    .wordmark { font-family:var(--font-mark); font-weight:600; font-size:32px; line-height:1; letter-spacing:-.02em; user-select:none; white-space:nowrap; }
+    .wordmark { font-family:var(--font-display); font-weight:600; font-size:32px; line-height:1; letter-spacing:-.01em; user-select:none; white-space:nowrap; }
     #place { font-size:13px; }
     #sound-slot { justify-self:end; font-size:13px; }
-    #headphones { color:var(--ink-2); font-size:12px; }
+    #headphones { color:var(--ink-muted); font-size:12px; }
     #mute-btn { display:none; }
     body.playing #headphones { display:none; }
     body.playing #mute-btn { display:inline-block; }
@@ -116,7 +118,7 @@
     #drop-zone.active { border-color:color-mix(in srgb,var(--ink) 40%,transparent); }
     #drop-zone.ready  { border-color:var(--ink); background:var(--hl); transform:translate(-50%,-50%) scale(1.04); }
     #drop-zone.locked { border-color:var(--ink); }
-    .zone-label { font-size:11px; color:var(--ink-2); text-align:center; line-height:1.6; user-select:none; transition:opacity .2s; }
+    .zone-label { font-size:11px; color:var(--ink-muted); text-align:center; line-height:1.6; user-select:none; transition:opacity .2s; }
 
     .icon { position:absolute; width:92px; display:flex; flex-direction:column; align-items:center; gap:10px; user-select:none; z-index:5; opacity:0; animation:fi .65s var(--ease-glide) .35s forwards; -webkit-tap-highlight-color:transparent; }
     @media (hover:none) { .icon { cursor:pointer; } }
@@ -128,9 +130,9 @@
     .icon.in-zone  { position:fixed!important; z-index:6!important; pointer-events:none; }
     .icon:focus-visible { outline:none; }
     .icon:focus-visible .icon-circle { outline:2px solid var(--ink); outline-offset:4px; }
-    .icon-circle { width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:var(--rule) solid var(--ink-faint); background:var(--bg2); transition:transform .2s cubic-bezier(0.34,1.56,0.64,1),background-color .2s,border-color .2s; }
-    .icon-circle svg { width:26px; height:26px; stroke:var(--ink-light); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s; }
-    .icon-label { font-family:var(--font-mark); font-style:italic; font-size:19px; line-height:1; letter-spacing:-.01em; text-align:center; color:var(--ink-2); transition:color .2s; }
+    .icon-circle { width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:var(--rule) solid var(--ink-faint); background:var(--ground); transition:transform .2s cubic-bezier(0.34,1.56,0.64,1),background-color .2s,border-color .2s; }
+    .icon-circle svg { width:26px; height:26px; stroke:var(--ink-muted); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s; }
+    .icon-label { font-family:var(--font-text); font-style:italic; font-size:19px; line-height:1; letter-spacing:-.01em; text-align:center; color:var(--ink-muted); transition:color .2s; }
     #icon-writing:hover .icon-circle,#icon-writing.dragging-now .icon-circle { background:var(--writing-bg);border-color:var(--writing-border); }
     #icon-writing:hover .icon-circle svg,#icon-writing.dragging-now .icon-circle svg { stroke:var(--writing-stroke); }
     #icon-writing:hover .icon-label { color:var(--writing-stroke); }
@@ -154,7 +156,7 @@
 
     /* ── listen + the stamp: what's happening right now, in Brooklyn ── */
     #hero-below { position:fixed; left:var(--gutter); bottom:48px; z-index:5; display:flex; align-items:center; gap:32px; max-width:calc(100% - 2 * var(--gutter)); opacity:0; animation:fi .65s var(--ease-glide) .65s forwards; }
-    .listen { position:relative; flex:none; width:var(--listen-size); height:var(--listen-size); border-radius:50%; background:var(--ink); color:var(--ground); font-family:var(--font-mark); font-style:italic; font-size:24px; letter-spacing:-.01em; transition:transform var(--dur-press) ease-out,background-color .18s ease-out; }
+    .listen { position:relative; flex:none; width:var(--listen-size); height:var(--listen-size); border-radius:50%; background:var(--ink); color:var(--ground); font-family:var(--font-text); font-style:italic; font-size:24px; letter-spacing:-.01em; transition:transform var(--dur-press) ease-out,background-color .18s ease-out; }
     @media (hover:hover) { .listen:hover { background:var(--listen-hover); } }
     .listen::before { content:''; position:absolute; inset:-7px; border-radius:50%; border:3px solid var(--live); pointer-events:none; opacity:0; transition:opacity .18s ease-out; }
     .listen[aria-pressed="true"]::before { opacity:1; animation:ring-strike .32s var(--ease-glide); }
@@ -172,7 +174,7 @@
     /* ── the ticker: everything live, one line snaking clockwise around the
        edge of the page, with a dot for a head ── */
     #snake { position:fixed; inset:0; width:100%; height:100%; z-index:6; pointer-events:none; overflow:visible; opacity:0; animation:fi .65s var(--ease-glide) .8s forwards; }
-    #snake text { font-family:var(--font-mono); font-size:12px; font-variant-numeric:tabular-nums; fill:var(--ink-2); }
+    #snake text { font-family:var(--font-data); font-size:12px; font-variant-numeric:tabular-nums; fill:var(--ink-muted); }
     #snake-head { fill:var(--ink); }
 
     /* ── sheets: paper over a dimmed ground ── */
@@ -182,23 +184,23 @@
     .overlay-card { background:var(--ground); width:min(580px,calc(100vw - 44px)); max-height:86vh; overflow-y:auto; border-radius:var(--radius-control); animation:cIn .65s var(--ease-glide); }
     @keyframes cIn { from{transform:translateY(14px);opacity:0} to{transform:translateY(0);opacity:1} }
     .overlay-header { display:flex; align-items:baseline; justify-content:space-between; padding:28px 32px 18px; position:sticky; top:0; background:var(--ground); z-index:1; }
-    .overlay-title { font-family:var(--font-mark); font-weight:500; font-size:40px; line-height:1; letter-spacing:-.025em; }
-    .overlay-close { font-family:var(--font-mono); font-size:12px; color:var(--ink-2); }
+    .overlay-title { font-family:var(--font-display); font-weight:500; font-size:40px; line-height:1; letter-spacing:-.01em; }
+    .overlay-close { font-family:var(--font-text); font-size:12px; color:var(--ink-muted); }
     .overlay-close:hover { color:var(--ink); }
     .overlay-body { padding:4px 32px 32px; }
     .essay-item { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:16px; padding:14px 0; border-bottom:1px solid var(--groove); text-decoration:none; color:inherit; }
     .essay-item:first-child { border-top:1px solid var(--groove); }
-    .essay-title { font-family:var(--font-serif); font-size:21px; line-height:1.25; letter-spacing:-.01em; text-decoration:underline; text-decoration-color:transparent; text-underline-offset:4px; text-decoration-thickness:1px; transition:text-decoration-color .15s; }
+    .essay-title { font-family:var(--font-text); font-size:21px; line-height:1.25; letter-spacing:-.01em; text-decoration:underline; text-decoration-color:transparent; text-underline-offset:4px; text-decoration-thickness:1px; transition:text-decoration-color .15s; }
     a.essay-item:hover .essay-title, .built-item .essay-title:hover { text-decoration-color:currentColor; }
-    .essay-date { font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:12px; color:var(--ink-2); white-space:nowrap; }
+    .essay-date { font-family:var(--font-text); font-variant-numeric:tabular-nums; font-size:12px; color:var(--ink-muted); white-space:nowrap; }
     .built-item .essay-title { cursor:pointer; }
     @media (hover:hover) and (pointer:fine) { .built-item .essay-title { cursor:none; } }
-    .built-desc { display:block; font-family:var(--font-serif); font-size:16px; line-height:1.45; color:var(--ink-2); margin-top:6px; }
+    .built-desc { display:block; font-family:var(--font-text); font-size:16px; line-height:1.45; color:var(--ink-muted); margin-top:6px; }
     /* Built previews: a bezel per item that a short demo clip plays inside.
        phone = 9:19.5 portrait for a phone screen recording, screen = 16:10
        for a desktop/Ableton capture. The frame stays empty with a note until
        the file exists in /previews/. */
-    .built-preview-toggle, .preview-sound { margin-top:10px; font-family:var(--font-mono); font-size:12px; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+    .built-preview-toggle, .preview-sound { margin-top:10px; font-family:var(--font-text); font-size:12px; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
     .built-preview-toggle { display:inline-block; }
     .preview-sound[aria-pressed="true"] { text-decoration:none; }
     /* Kitchen-drawer open/close: max-height 0->cap animates height both ways
@@ -223,7 +225,7 @@
     .built-sub-list .built-preview-toggle { display:block; margin-top:6px; }
     .built-divider { display:flex; align-items:center; gap:12px; margin:28px 0 0; }
     .built-divider::after { content:''; flex:1; height:1px; background:var(--groove); }
-    .built-divider span { font-family:var(--font-mono); font-size:11px; color:var(--ink-2); white-space:nowrap; }
+    .built-divider span { font-family:var(--font-text); font-size:11px; color:var(--ink-muted); white-space:nowrap; }
     .built-divider + .essay-item { border-top:0; }
     /* aspect-ratio here silently collapses to ~0 height in Safari -- the box
        has no in-flow content (video/note are both position:absolute), and
@@ -231,7 +233,7 @@
        from width alone when it has nothing in normal flow to size against.
        The ::before padding-top hack sizes the box the old-fashioned way: a
        real in-flow block whose height is a percentage of its own width. */
-    .device-frame { position:relative; overflow:hidden; background:var(--well); }
+    .device-frame { position:relative; overflow:hidden; background:var(--ground); }
     .device-frame::before { content:''; display:block; }
     .device-frame.phone { width:min(196px,58%); border-radius:22px; }
     .device-frame.phone::before { padding-top:216.67%; }  /* 19.5 / 9 */
@@ -243,20 +245,20 @@
        instead of getting cut off in favor of empty space up top. */
     .built-item[data-preview="previews/nba.mp4"] video { object-position:center 100%; }
     .device-frame:not(.loaded) video { visibility:hidden; }
-    .device-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:20px; text-align:center; font-family:var(--font-mono); font-size:12px; color:var(--ink-2); }
+    .device-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:20px; text-align:center; font-family:var(--font-text); font-size:12px; color:var(--ink-muted); }
     .device-frame.loaded .device-empty { display:none; }
-    .doux-lead { font-family:var(--font-mark); font-weight:460; font-size:32px; letter-spacing:-.02em; line-height:1.08; }
+    .doux-lead { font-family:var(--font-display); font-weight:460; font-size:32px; letter-spacing:-.01em; line-height:1.08; }
     .doux-desc-text { font-size:17px; line-height:1.45; margin-top:14px; }
-    .doux-link { font-family:var(--font-mono); font-size:13px; display:inline-block; margin-top:22px; }
+    .doux-link { font-family:var(--font-text); font-size:13px; display:inline-block; margin-top:22px; }
     .contact-intro { font-size:17px; line-height:1.45; margin-bottom:22px; }
     .contact-field { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
-    .contact-field label { font-family:var(--font-mono); font-size:11px; color:var(--ink-2); }
+    .contact-field label { font-family:var(--font-text); font-size:11px; color:var(--ink-muted); }
     .contact-field input,.contact-field textarea { font:inherit; font-size:17px; color:inherit; background:transparent; border:var(--rule) solid currentColor; border-radius:0; padding:10px 12px; min-height:44px; outline:none; resize:none; }
-    .contact-field input::placeholder,.contact-field textarea::placeholder { color:inherit; opacity:.5; }
+    .contact-field input::placeholder,.contact-field textarea::placeholder { color:var(--ink-muted); opacity:1; }
     .contact-field input:focus-visible,.contact-field textarea:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
-    .contact-submit { font-family:var(--font-mono); font-size:13px; background:var(--ink); color:var(--ground); border-radius:var(--radius-control); min-height:48px; width:100%; margin-top:6px; transition:background-color .15s,transform var(--dur-press) ease-out; }
+    .contact-submit { font-family:var(--font-text); font-size:13px; background:var(--ink); color:var(--ground); border-radius:var(--radius-control); min-height:48px; width:100%; margin-top:6px; transition:background-color .15s,transform var(--dur-press) ease-out; }
     @media (hover:hover) { .contact-submit:hover { background:var(--listen-hover); } }
-    .contact-email { font-family:var(--font-mono); font-size:12px; color:var(--ink-2); margin-top:14px; }
+    .contact-email { font-family:var(--font-text); font-size:12px; color:var(--ink-muted); margin-top:14px; }
 
     @keyframes fi { to{opacity:1} }
     @media (prefers-reduced-motion:reduce) {
@@ -502,7 +504,7 @@ function nyHour(){
   const v = t => +p.find(x=>x.type===t).value;
   return v('hour') + v('minute')/60;
 }
-let inkColor = '#501115';
+let inkColor = '#4A1013';
 // The toggle overrides the sun and is remembered; storage can throw (private
 // windows, blocked site data), so the page just follows the sun without it.
 let themeOverride = null;
@@ -731,10 +733,12 @@ const compactMQ = window.matchMedia('(max-width:760px), (hover:none) and (max-wi
 // The hero is set as large as fits its column, down to a readability floor.
 // A short viewport gets smaller type instead of a clipped last line.
 const HEAD_MAX = 60, HEAD_MAX_COMPACT = 34, HEAD_MIN = 30, HEAD_MIN_COMPACT = 20;
+// canvas can't read var(): take the family from the type-role token
+const fontRole = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 function styleFor(kind, head){
-  if (kind === 'head') return { font:`460 ${head}px "Fraunces Mark", Georgia, serif`, track:-0.025*head, lh:head*1.04, alpha:1 };
+  if (kind === 'head') return { font:`460 ${head}px ${fontRole('--font-display')}`, track:-0.01*head, lh:head*1.04, alpha:1 };
   const s = Math.max(15, Math.min(22, head*0.46));
-  return { font:`400 ${s}px "Fraunces Text", Georgia, serif`, track:0, lh:s*1.45, alpha:0.8, size:s };
+  return { font:`400 ${s}px ${fontRole('--font-text')}`, track:0, lh:s*1.45, alpha:0.8, size:s };
 }
 function setType(st){ bctx.font = st.font; if (canTrack) bctx.letterSpacing = st.track + 'px'; }
 
@@ -889,7 +893,7 @@ function loop() {
 window.addEventListener('load', () => {
   const ready = () => { measureRing(); setupBioCanvas(); layoutSnake(); loop(); };
   // Canvas text doesn't trigger @font-face loads, so ask for the bio faces explicitly.
-  document.fonts ? Promise.all([styleFor('head',40).font, styleFor('sub',40).font, '400 12px "DM Mono"'].map(f => document.fonts.load(f).catch(() => {}))).then(() => document.fonts.ready).then(ready) : setTimeout(ready, 400);
+  document.fonts ? Promise.all([styleFor('head',40).font, styleFor('sub',40).font, `400 12px ${fontRole('--font-data')}`].map(f => document.fonts.load(f).catch(() => {}))).then(() => document.fonts.ready).then(ready) : setTimeout(ready, 400);
 });
 window.addEventListener('resize', () => { measureRing(); setupBioCanvas(); layoutSnake(); });
 
