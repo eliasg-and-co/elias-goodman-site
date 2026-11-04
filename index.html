@@ -104,6 +104,7 @@
     #mute-btn { display:none; }
     body.playing #headphones { display:none; }
     body.playing #mute-btn { display:inline-block; }
+    #theme-btn { margin-left:18px; }
 
     /* ── the turntable: five records on a regular pentagon around the platter.
        Record centres sit exactly --ring-r from (--cx, --cy); 46px/36px is the
@@ -299,6 +300,7 @@
   <div id="sound-slot" class="mono">
     <span id="headphones">headphones on</span>
     <button id="mute-btn" class="hug" type="button" onclick="toggleAudio()">mute</button>
+    <button id="theme-btn" class="hug" type="button" onclick="toggleTheme()">dark</button>
   </div>
 </header>
 <div id="stage">
@@ -501,11 +503,23 @@ function nyHour(){
   return v('hour') + v('minute')/60;
 }
 let inkColor = '#501115';
+// The toggle overrides the sun and is remembered; storage can throw (private
+// windows, blocked site data), so the page just follows the sun without it.
+let themeOverride = null;
+try { const s = localStorage.getItem('theme'); if (s === 'day' || s === 'night') themeOverride = s; } catch(e) {}
+function toggleTheme() {
+  themeOverride = document.documentElement.dataset.sun === 'night' ? 'day' : 'night';
+  try { localStorage.setItem('theme', themeOverride); } catch(e) {}
+  checkSunTheme();
+}
 function checkSunTheme() {
   const now=new Date(), h=nyHour(), utc=now.getUTCHours()+now.getUTCMinutes()/60;
   const off=Math.round(((h-utc+36)%24)-12);   // -4 or -5
   const t=getSunTimes(), sunrise=t.sunrise+off, sunset=t.sunset+off;
-  document.documentElement.dataset.sun = (h<sunrise || h>=sunset) ? 'night' : 'day';
+  const sun = themeOverride || ((h<sunrise || h>=sunset) ? 'night' : 'day');
+  document.documentElement.dataset.sun = sun;
+  const tb = document.getElementById('theme-btn');
+  if (tb) { tb.textContent = sun === 'night' ? 'dark' : 'light'; tb.setAttribute('aria-label', 'switch to ' + (sun === 'night' ? 'light' : 'dark') + ' mode'); }
   inkColor = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || inkColor;
   const place = document.getElementById('place');
   if (place) place.textContent = 'brooklyn · ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).toLowerCase() + ' ET';
@@ -1055,8 +1069,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 // Subway: the MTA's public service-alerts feed (JSON, CORS open, no key).
 //   Counts the routes on every Delays alert active this minute -- the feed
 //   doux-v3's /api/mta-system reads, narrowed to delays.
-// Sports: ESPN's public scoreboard feeds (CORS open, no key). A live MLB
-//   game wins, Mets/Yankees first; else a live tennis singles match; else
+// Sports: ESPN's public scoreboard feeds (CORS open, no key). Every NYC team
+//   playing today (NBA, NHL, NFL, MLB, WNBA, MLS, NWSL), live first; with
+//   none, a live MLB game, Mets/Yankees first; else a live tennis singles match; else
 //   today's most recent MLB final; else the next first pitch.
 // Run: static, typed in from the last Strava export (LAST_RUN below).
 // BTC used to hold the subway's slot; it is in git history if wanted back.
@@ -1068,7 +1083,18 @@ const NY_TEAMS = ['NYM','NYY'];
 // From test_run_one.fit / .gpx, Mon 31 Aug 2026, 6:41pm. Distance is the
 // FIT session total; time and pace are Strava's moving figures.
 const LAST_RUN = { date:'2026-08-31', miles:6.74, time:'53:37', pace:'7:57', climbFt:75 };
-const feed = { weather:[], subway:[], mlb:[], tennis:[] };
+const feed = { weather:[], subway:[], mlb:[], nyc:[], tennis:[] };
+// Every NYC team, by ESPN league path and abbreviation. ESPN files the
+// Knicks under NY, the Liberty under NY, and Red Bulls under RBNY.
+const NYC_LEAGUES = [
+  ['basketball/nba',   ['NY','BKN']],
+  ['hockey/nhl',       ['NYR','NYI']],
+  ['football/nfl',     ['NYG','NYJ']],
+  ['baseball/mlb',     ['NYM','NYY']],
+  ['basketball/wnba',  ['NY']],
+  ['soccer/usa.1',     ['NYC','RBNY']],
+  ['soccer/usa.nwsl',  ['GFC']]
+];
 
 async function weatherSegment(){
   const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.0060&current=temperature_2m,wind_speed_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph');
@@ -1103,6 +1129,24 @@ async function fetchMlb(){
              ny:NY_TEAMS.includes(home.abbr)||NY_TEAMS.includes(away.abbr) };
   });
 }
+// Today's games (New York date) for every NYC team, all leagues at once.
+// A league that fails or is out of season just contributes nothing.
+async function fetchNyc(){
+  const day = new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}).replace(/-/g,'');
+  const leagues = await Promise.all(NYC_LEAGUES.map(([path, abbrs]) =>
+    fetch('https://site.api.espn.com/apis/site/v2/sports/'+path+'/scoreboard?dates='+day)
+      .then(r=>r.ok?r.json():{}).catch(()=>({}))
+      .then(d=>(d.events||[]).map(ev=>{
+        const c = ev.competitions[0], st = c.status.type;
+        const side = h => { const t = c.competitors.find(x=>x.homeAway===h); return {abbr:t.team.abbreviation, name:t.team.shortDisplayName, score:+t.score||0}; };
+        const home = side('home'), away = side('away');
+        return { state:st.state, detail:(st.shortDetail||'').toLowerCase(), when:new Date(ev.date), home, away,
+                 mine:abbrs.includes(home.abbr)||abbrs.includes(away.abbr) };
+      }).filter(g=>g.mine))));
+  // live first, then what's coming up, then what's finished
+  const rank = { in:0, pre:1, post:2 };
+  return leagues.flat().sort((x,y)=>(rank[x.state]-rank[y.state])||(x.when-y.when));
+}
 function liveMlb(games){ return games.filter(g=>g.state==='in').sort((x,y)=>y.ny-x.ny)[0]||null; }
 function mlbLine(g){
   if(g.state==='pre'){
@@ -1134,6 +1178,7 @@ function tennisLine(m){
   return m.event+': '+m.a.name+(sets?' '+sets+' ':' vs ')+m.b.name+(m.detail?', '+m.detail:'');
 }
 function sportsSegment(){
+  if(feed.nyc.length) return feed.nyc.map(mlbLine);
   const g = liveMlb(feed.mlb); if(g) return [mlbLine(g)];
   if(feed.tennis.length) return [tennisLine(feed.tennis[0])];
   const done = feed.mlb.filter(g=>g.state==='post').sort((x,y)=>(y.ny-x.ny)||(y.when-x.when))[0];
@@ -1190,6 +1235,7 @@ function refreshRightNow(){
   const pull = (key, job) => job().then(v=>{feed[key]=v;}).catch(()=>{feed[key]=[];}).then(renderRightNow);
   pull('weather', weatherSegment);
   pull('mlb', fetchMlb);
+  if(t%3===0 || feed.nyc.some(g=>g.state==='in')) pull('nyc', fetchNyc);   // every minute while a NYC game is live
   if(t%2===0) pull('subway', subwaySegment);                       // ~85KB on the wire, every 2 min
   if(t%3===0 && !liveMlb(feed.mlb)) pull('tennis', fetchTennis);  // heaviest feed, and moot while MLB is live
 }
