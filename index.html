@@ -120,6 +120,7 @@
 
     /* ── top bar: wordmark, place and time, sound ── */
     #top { position:fixed; top:var(--top); left:var(--gutter); right:var(--gutter); z-index:20; display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; opacity:0; animation:fi .65s var(--ease-glide) .05s forwards; }
+    .wordmark span { transition:color .35s ease-out; }
     .wordmark { font-family:var(--font-display); font-weight:700; font-size:32px; line-height:1; letter-spacing:-.01em; user-select:none; white-space:nowrap; }
     #place { font-size:13px; }
     #sound-slot { justify-self:end; font-size:13px; }
@@ -550,30 +551,13 @@ function checkSunTheme() {
 checkSunTheme(); setInterval(checkSunTheme,30000);
 
 // ── AUDIO ──
-// One AudioContext, one master chain: everything -> analyser -> gainNode -> out.
-// [ play ] is the only gate; nothing sounds before it is pressed.
-let audioCtx=null,analyser=null,gainNode=null,audioPlaying=false,smoothAmp=0,transportStarted=false;
-let loopBuffer=null;                      // ambient bed, used only when no stems load
-
-// ── STEMS ──
-// The five icons are a stem player. Drop five loops into /stems/, one per
-// icon -- same length, same tempo, same start point. They start on one clock
-// and loop together. Missing files are skipped; if none load, [ play ] falls
-// back to loop.mp3 exactly as before.
-//
-// Each stem runs through one effect. Dragging its icon toward the drop zone
-// turns the effect up (home = dry, in the zone = fully wet) and its x position
-// pans it. fx: reverb | delay | filter | tremolo | drive. Options per fx:
-//   reverb  seconds, decay      delay  time, feedback      filter  low, q
-//   tremolo rate                drive  amount              any     gain
-const STEMS = {
-  writing: { file:'stems/writing.mp3', fx:'delay',   time:0.375, feedback:0.45 },
-  doux:    { file:'stems/doux.mp3',    fx:'reverb',  seconds:2.6, decay:3 },
-  music:   { file:'stems/eegee.mp3',   fx:'filter',  low:220 },
-  built:   { file:'stems/built.mp3',   fx:'drive',   amount:30 },
-  contact: { file:'stems/contact.mp3', fx:'tremolo', rate:5.5 },
-};
-const stems = {};                         // id -> {buffer, fx, pan, out, source, lastT, lastPan}
+// One AudioContext, two independent chains into the output:
+//   listen:  loop.mp3 -> analyser -> gainNode -> out   ([ listen ] gates it)
+//   records: five voices -> HRTF panners -> recordBus -> out   (dragging plays them)
+// Listen pauses by muting its own gain rather than suspending the context, so
+// pausing the song never cuts off a record you're holding.
+let audioCtx=null,analyser=null,gainNode=null,recordBus=null,audioPlaying=false,smoothAmp=0,transportStarted=false;
+let loopBuffer=null;
 
 // ── SFX ──
 // One-shots fired when a dragged icon disturbs the hero text. Drop short files
@@ -587,125 +571,153 @@ async function loadBuffer(url){
   const r=await fetch(url); if(!r.ok) throw new Error(url+' '+r.status);
   return audioCtx.decodeAudioData(await r.arrayBuffer());
 }
-function makeImpulse(seconds, decay){
-  const rate=audioCtx.sampleRate, len=Math.floor(rate*seconds), buf=audioCtx.createBuffer(2,len,rate);
-  for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay);}
-  return buf;
-}
-function makeDriveCurve(k){
-  const n=1024, c=new Float32Array(n);
-  for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=(1+k)*x/(1+k*Math.abs(x));}
-  return c;
-}
-// Every effect exposes {input, output, set(t)} with t in 0..1.
-function makeFx(name, o){
-  const A=audioCtx, input=A.createGain(), output=A.createGain();
-  const ramp=(p,v)=>p.setTargetAtTime(v,A.currentTime,0.05);
-  if(name==='reverb'){
-    const dry=A.createGain(), wet=A.createGain(), conv=A.createConvolver();
-    conv.buffer=makeImpulse(o.seconds||2.6,o.decay||3); wet.gain.value=0;
-    input.connect(dry); dry.connect(output); input.connect(conv); conv.connect(wet); wet.connect(output);
-    return {input,output,set:t=>{ramp(dry.gain,1-0.6*t);ramp(wet.gain,t);}};
-  }
-  if(name==='delay'){
-    const dry=A.createGain(), wet=A.createGain(), del=A.createDelay(2), fb=A.createGain();
-    del.delayTime.value=o.time||0.375; fb.gain.value=o.feedback||0.45; wet.gain.value=0;
-    input.connect(dry); dry.connect(output); input.connect(del); del.connect(fb); fb.connect(del); del.connect(wet); wet.connect(output);
-    return {input,output,set:t=>ramp(wet.gain,t)};
-  }
-  if(name==='filter'){
-    const f=A.createBiquadFilter(), lo=o.low||220, hi=18000;
-    f.type='lowpass'; f.Q.value=o.q||1.2; f.frequency.value=hi;
-    input.connect(f); f.connect(output);
-    return {input,output,set:t=>ramp(f.frequency,hi*Math.pow(lo/hi,t))};
-  }
-  if(name==='tremolo'){
-    const g=A.createGain(), lfo=A.createOscillator(), depth=A.createGain();
-    lfo.frequency.value=o.rate||5.5; depth.gain.value=0;
-    lfo.connect(depth); depth.connect(g.gain); lfo.start();
-    input.connect(g); g.connect(output);
-    return {input,output,set:t=>{ramp(g.gain,1-0.5*t);ramp(depth.gain,0.5*t);}};
-  }
-  if(name==='drive'){
-    const dry=A.createGain(), wet=A.createGain(), ws=A.createWaveShaper(), trim=A.createGain();
-    ws.curve=makeDriveCurve(o.amount||30); ws.oversample='2x'; trim.gain.value=0.5; wet.gain.value=0;
-    input.connect(dry); dry.connect(output); input.connect(ws); ws.connect(trim); trim.connect(wet); wet.connect(output);
-    return {input,output,set:t=>{ramp(dry.gain,1-t);ramp(wet.gain,t);}};
-  }
-  input.connect(output); return {input,output,set:()=>{}};
-}
-async function loadStems(){
-  await Promise.all(Object.entries(STEMS).map(async([id,cfg])=>{
-    try{
-      const buffer=await loadBuffer(cfg.file);
-      const fx=makeFx(cfg.fx,cfg), pan=audioCtx.createStereoPanner(), out=audioCtx.createGain();
-      out.gain.value=cfg.gain??1;
-      fx.output.connect(pan); pan.connect(out); out.connect(analyser);
-      stems[id]={buffer,fx,pan,out,source:null,lastT:-1,lastPan:-9};
-    }catch(e){ /* not dropped in yet */ }
-  }));
-}
-async function loadSfx(){
-  await Promise.all(SFX_FILES.map(async f=>{ try{ sfxBuffers.push(await loadBuffer(f)); }catch(e){} }));
-}
-async function initAudio(){
+// The context and both chains, with no downloads: a drag needs only this.
+function ensureCtx(){
   if(audioCtx) return;
   audioCtx=new(window.AudioContext||window.webkitAudioContext)();
   analyser=audioCtx.createAnalyser(); analyser.fftSize=256; analyser.smoothingTimeConstant=0.85;
-  gainNode=audioCtx.createGain(); gainNode.gain.value=0.7;
+  gainNode=audioCtx.createGain(); gainNode.gain.value=0;
   analyser.connect(gainNode); gainNode.connect(audioCtx.destination);
-  await Promise.all([loadStems(), loadSfx(), loadBuffer('./loop.mp3').then(b=>{loopBuffer=b;}).catch(()=>{})]);
+  recordBus=audioCtx.createGain(); recordBus.gain.value=0.9;
+  const comp=audioCtx.createDynamicsCompressor();   // five voices stacked near your head shouldn't clip
+  comp.threshold.value=-14; comp.ratio.value=3;
+  recordBus.connect(comp); comp.connect(audioCtx.destination);
 }
-// All stems start on the same timestamp so they stay phase-locked.
+// The song and the one-shots, fetched the first time listen is pressed.
+let audioLoad=null;
+function initAudio(){
+  ensureCtx();
+  return audioLoad ??= Promise.all([
+    Promise.all(SFX_FILES.map(async f=>{ try{ sfxBuffers.push(await loadBuffer(f)); }catch(e){} })),
+    loadBuffer('./loop.mp3').then(b=>{loopBuffer=b;}).catch(()=>{})
+  ]);
+}
 function startTransport(){
-  const t0=audioCtx.currentTime+0.08, ids=Object.keys(stems);
-  if(ids.length){
-    for(const id of ids){
-      const s=stems[id], src=audioCtx.createBufferSource();
-      src.buffer=s.buffer; src.loop=true; src.connect(s.fx.input); src.start(t0); s.source=src;
-    }
-  } else if(loopBuffer){
-    const src=audioCtx.createBufferSource(); src.buffer=loopBuffer; src.loop=true; src.connect(analyser); src.start(t0);
+  if(loopBuffer){
+    const src=audioCtx.createBufferSource(); src.buffer=loopBuffer; src.loop=true; src.connect(analyser); src.start(audioCtx.currentTime+0.08);
   }
   transportStarted=true;
 }
 async function toggleAudio(){
-  await initAudio(); if(!audioCtx) return;
   const btn=document.getElementById('listen-btn');
-  if(!audioPlaying){
-    if(audioCtx.state==='suspended') await audioCtx.resume();
-    if(!transportStarted) startTransport();
-    audioPlaying=true;
-  } else {
-    await audioCtx.suspend(); audioPlaying=false;
-  }
+  btn.setAttribute('aria-busy','true');
+  await initAudio();
+  btn.removeAttribute('aria-busy');
+  if(audioCtx.state==='suspended') await audioCtx.resume();
+  audioPlaying=!audioPlaying;
+  if(audioPlaying&&!transportStarted) startTransport();
+  gainNode.gain.setTargetAtTime(audioPlaying?0.7:0,audioCtx.currentTime,0.06);
   btn.textContent=audioPlaying?'pause':'listen';
   btn.setAttribute('aria-pressed',audioPlaying);
   document.body.classList.toggle('playing',audioPlaying);
 }
 
-// ── MODULATION ──
-// Each frame while playing: an icon's distance from the ring centre sets its
-// stem's effect amount; its x position sets the pan. Reads the icon's live
-// rect, so a drag, the snap-back transition and the locked-in-zone state all
-// modulate for free.
+// ── THE RECORDS PLAY ──
+// Each record carries a stem: four from offshore (violin, pad, synths, lead)
+// and the keys from blizzard, stretched to offshore's 140. Each is the same
+// eight bars, so they all loop in step. Pick a record up and its stem fades
+// in; let go and it rings out over a couple of seconds. No drums.
+//
+// The turntable is a map of your head. The drop zone is where you are: a
+// record's offset from it places its voice in 3D through an HRTF panner (left
+// and right are left and right, up the screen is in front of you, down is
+// behind), and the distance does the volume. Carry one into the zone and it's
+// right against your ears; fling it to a corner and it's across the room.
+// Best on headphones, which the page already asks for.
+const BAR = 4 * 60 / 140, LOOP_LEN = 8 * BAR;   // eight bars at 140
+const LOOP_PAD = 0.25;                          // each file has a quarter second either side of the loop
+// level evens the stems out (they were mastered against each other, not alone)
+const VOICES = {
+  writing: { file:'voices/offshore-violin.mp3', level:0.55 },
+  doux:    { file:'voices/blizzard-keys.mp3',   level:0.4  },
+  music:   { file:'voices/offshore-pad.mp3',    level:1.0  },
+  built:   { file:'voices/offshore-synths.mp3', level:0.24 },
+  contact: { file:'voices/offshore-lead.mp3',   level:0.25 },
+};
+const voices = {};                   // id -> { out, env, panner, presence, held, buffer }
+function voiceFor(id){
+  if(voices[id]) return voices[id];
+  const A=audioCtx, out=A.createGain(), env=A.createGain(), panner=A.createPanner();
+  panner.panningModel='HRTF'; panner.distanceModel='inverse'; panner.refDistance=1; panner.rolloffFactor=1.2; panner.maxDistance=50;
+  env.gain.value=0; out.gain.value=VOICES[id].level;
+  out.connect(env); env.connect(panner); panner.connect(recordBus);
+  return voices[id]={ out, env, panner, presence:0, held:false };
+}
+// All five stems load together on the first pick-up (about 1.4 MB).
+let stemLoad=null;
+function loadStems(){
+  return stemLoad ??= Promise.all(Object.keys(VOICES).map(id=>
+    loadBuffer(VOICES[id].file).then(b=>{ voiceFor(id).buffer=b; }).catch(()=>{})
+  ));
+}
+
+// The stems run together while any of them is audible, all started at the
+// same instant so they stay in step; each is just muted until its record is
+// up. A watcher stops them after a few silent seconds; the next pick-up
+// starts them again from bar one.
+let stemsRunning=false, stemSources=[], stemWatch=null, silentSince=0;
+function startStems(){
+  if(stemsRunning) return;
+  stemsRunning=true; silentSince=0;
+  const t=audioCtx.currentTime+0.05;
+  stemSources=Object.keys(VOICES).map(id=>{
+    const v=voiceFor(id); if(!v.buffer) return null;
+    const src=audioCtx.createBufferSource(); src.buffer=v.buffer;
+    src.loop=true; src.loopStart=LOOP_PAD; src.loopEnd=LOOP_PAD+LOOP_LEN;
+    src.connect(v.out); src.start(t, LOOP_PAD);
+    return src;
+  }).filter(Boolean);
+  stemWatch=setInterval(()=>{
+    const live=Object.values(voices).some(v=>v.held||v.presence>0.01);
+    if(live){ silentSince=0; return; }
+    if(!silentSince) silentSince=audioCtx.currentTime;
+    if(audioCtx.currentTime-silentSince>3) stopStems();
+  },250);
+}
+function stopStems(){
+  stemSources.forEach(s=>{ try{ s.stop(); }catch(e){} });
+  stemSources=[]; clearInterval(stemWatch); stemWatch=null; stemsRunning=false;
+}
+function pickUpRecord(icon){
+  try{ ensureCtx(); if(audioCtx.state==='suspended') audioCtx.resume(); }catch(e){ return; }
+  const v=voiceFor(icon.id.slice(5)); v.held=true;
+  placeVoice(icon, v, true);
+  v.env.gain.cancelScheduledValues(audioCtx.currentTime);
+  v.env.gain.setTargetAtTime(1,audioCtx.currentTime,0.08);
+  loadStems().then(()=>{ if(Object.values(voices).some(v=>v.held||v.presence>0.01)) startStems(); });
+}
+function setDownRecord(icon){
+  const v=icon&&voices[icon.id.slice(5)]; if(!v) return;
+  v.held=false;
+  v.env.gain.cancelScheduledValues(audioCtx.currentTime);
+  v.env.gain.setTargetAtTime(0,audioCtx.currentTime,0.7);   // rings out over ~2s
+}
+// screen -> head: zone centre is the listener, one ring radius is 2m, a
+// little height so a record dead centre is just above you rather than inside
+function placeVoice(icon, v, snap){
+  const c=dzCenter(), ic=iconCenter(icon), R=ringR||220;
+  const x=2*(ic.x-c.x)/R, z=2*(ic.y-c.y)/R, y=0.35, A=audioCtx, p=v.panner;
+  if(p.positionX){
+    const set=(param,val)=>snap?param.setValueAtTime(val,A.currentTime):param.setTargetAtTime(val,A.currentTime,0.04);
+    set(p.positionX,x); set(p.positionY,y); set(p.positionZ,z);
+  } else p.setPosition(x,y,z);
+}
+// Every frame: follow the held record, and keep a released one placed where
+// it lands while it rings out (it snaps home, and its tail travels with it).
+function moveVoices(){
+  if(!audioCtx) return;
+  for(const id in voices){
+    const v=voices[id]; v.presence=v.held?1:v.env.gain.value;
+    if(v.presence>0.01){ const icon=document.getElementById('icon-'+id); if(icon) placeVoice(icon,v,false); }
+  }
+}
+
+// ── RING ──
 let ringR=0;
 function measureRing(){
   const b=document.getElementById('icon-built'); if(!b) return;
   const r=b.getBoundingClientRect(), c=dzCenter();
   ringR=Math.hypot(r.left+46-c.x, r.top+36-c.y)||1;
-}
-function modulateStems(){
-  if(!audioPlaying||!transportStarted||!ringR) return;
-  const c=dzCenter();
-  for(const id in stems){
-    const icon=document.getElementById('icon-'+id); if(!icon) continue;
-    const r=icon.getBoundingClientRect(), x=r.left+46, y=r.top+36, s=stems[id];
-    const t=Math.max(0,Math.min(1,1-Math.hypot(x-c.x,y-c.y)/ringR));
-    const pan=Math.max(-1,Math.min(1,0.8*(x-c.x)/(canvasW/2)));
-    if(Math.abs(t-s.lastT)>0.003){s.fx.set(t);s.lastT=t;}
-    if(Math.abs(pan-s.lastPan)>0.003){s.pan.pan.setTargetAtTime(pan,audioCtx.currentTime,0.05);s.lastPan=pan;}
-  }
 }
 let lastSfxAt=0;
 function fireSfx(strength){
@@ -1005,12 +1017,24 @@ wordmark.textContent = ''; markLetters.forEach(s => wordmark.append(s));
 const markState = markLetters.map(() => ({ res: 0, seed: Math.random(), hold: 0 }));
 let markGeo = [];
 function measureMark(){ markGeo = markLetters.map(s => { const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); }
+// A record carried near the name breaks its letters up and stains them its
+// colour, same as the headline, but the name holds its place.
 function updateMark(now){
+  const R = 240 + magnetPower * 60;
   markLetters.forEach((s, i) => {
     const m = markState[i], g = markGeo[i]; if (!g) return;
-    let t = idleLevel(m.seed, 3, now) * (1 - attention(g.x, g.y, ATTN_R));
+    let knock = 0;
+    if (magnetPos && magnetStrength > 0.01) {
+      const d = Math.hypot(magnetPos.x - g.x, magnetPos.y - g.y);
+      if (d < R) { const inf = 1 - d / R; knock = 6 * inf * inf * magnetStrength; if (inf > 0.3 && dragTint) m.tint = dragTint; }
+    }
+    m.kres = ease(m.kres || 0, knock);
+    if (m.kres < 0.5) m.tint = null;
+    let t = Math.max(knock, idleLevel(m.seed, 3, now) * (1 - attention(g.x, g.y, ATTN_R)));
     if (now < m.hold) t = Math.max(t, m.res);
     m.res = ease(m.res, t); setRes(s, m.res);
+    const col = m.tint && m.kres >= 1.5 ? m.tint : '';
+    if (s.style.color !== col) s.style.color = col;
   });
 }
 
@@ -1055,7 +1079,7 @@ function loop() {
   updateMark(now);
   updateLabels();
   updateListen(onset);
-  modulateStems();
+  moveVoices();
   updateCursor();
   moveSnake(now);
 }
@@ -1088,6 +1112,7 @@ function startDrag(icon,cx,cy) {
   iconHomes[icon.id]={left:r.left,top:r.top};
   dragOffX=cx-r.left; dragOffY=cy-r.top; dragStartX=cx; dragStartY=cy;
   lastDragX=cx; lastDragY=cy; dragSpeed=0;
+  pickUpRecord(icon);
   dragTint=getComputedStyle(document.documentElement).getPropertyValue('--'+icon.id.slice(5)+'-stroke').trim()||null;
   icon.style.cssText=`position:fixed!important;left:${r.left}px!important;top:${r.top}px!important;right:auto!important;bottom:auto!important;transition:none!important;z-index:100!important;`;
 }
@@ -1115,6 +1140,7 @@ function endDrag(cx,cy) {
   const clicked=dist(cx,cy,dragStartX,dragStartY)<4;
   const icon=dragging; dragging=null;
   magnetPos=null; magnetPower=1.0;
+  setDownRecord(icon);
   const lbl=icon.querySelector('.icon-label'); lbl._r=0; develop([lbl],{from:lbl._res||0,step:60});
   if(hit||clicked){lockInZone(icon);}else{snapBackIcon(icon,null);}
 }
@@ -1157,7 +1183,7 @@ document.querySelectorAll('.icon').forEach(icon=>{
     if(isMobile&&moved<10&&dragging){
       dragging.classList.remove('dragging-now');dragging.style.cssText='';
       document.getElementById('drop-zone').classList.remove('active','ready');
-      const ti=dragging;dragging=null;magnetPos=null;magnetPower=1.0;
+      const ti=dragging;dragging=null;magnetPos=null;magnetPower=1.0;setDownRecord(ti);
       if(navigator.vibrate)navigator.vibrate(8);
       lockInZone(ti);return;
     }
