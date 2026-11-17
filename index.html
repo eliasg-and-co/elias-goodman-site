@@ -4,20 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Elias Goodman</title>
-  <link rel="preload" href="fonts/fraunces-roman-opsz72-wonk0.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/kuronuri/kuronuri-0-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap">
   <style>
-    /* doux type, self-hosted from doux-v3/fonts: opsz 72 for display sizes,
-       opsz 24 for text, SOFT 0 and WONK 0 baked in, wght variable. */
-    @font-face { font-family:'Fraunces Mark'; src:url('fonts/fraunces-roman-opsz72-wonk0.woff') format('woff'); font-weight:100 900; font-style:normal; font-display:swap; }
-    @font-face { font-family:'Fraunces Mark'; src:url('fonts/fraunces-italic-opsz72-wonk0.woff') format('woff'); font-weight:100 900; font-style:italic; font-display:swap; }
-    @font-face { font-family:'Fraunces Text'; src:url('fonts/fraunces-roman-opsz24-wonk0.woff') format('woff'); font-weight:100 900; font-style:normal; font-display:swap; }
-    @font-face { font-family:'Fraunces Text'; src:url('fonts/fraunces-italic-opsz72-wonk0.woff') format('woff'); font-weight:100 900; font-style:italic; font-display:swap; }
+    /* Kuronuri (lihbr, OFL; built on MCKL's Redaction): one serif drawn at
+       seven resolutions, 0 = clean, 100 = a low-res bitmap of itself. Every
+       level has the same metrics, so swapping one for another never moves a
+       line; that's what lets the page use resolution as a live channel. */
+    @font-face { font-family:'Kuronuri 0'; src:url('fonts/kuronuri/kuronuri-0-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 0'; src:url('fonts/kuronuri/kuronuri-0-latin-700-normal.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 10'; src:url('fonts/kuronuri/kuronuri-10-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 10'; src:url('fonts/kuronuri/kuronuri-10-latin-700-normal.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 20'; src:url('fonts/kuronuri/kuronuri-20-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 20'; src:url('fonts/kuronuri/kuronuri-20-latin-700-normal.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 35'; src:url('fonts/kuronuri/kuronuri-35-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 35'; src:url('fonts/kuronuri/kuronuri-35-latin-700-normal.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 50'; src:url('fonts/kuronuri/kuronuri-50-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 50'; src:url('fonts/kuronuri/kuronuri-50-latin-700-normal.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 70'; src:url('fonts/kuronuri/kuronuri-70-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 70'; src:url('fonts/kuronuri/kuronuri-70-latin-700-normal.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 100'; src:url('fonts/kuronuri/kuronuri-100-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 100'; src:url('fonts/kuronuri/kuronuri-100-latin-700-normal.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     /* The doux design system (doux-v3/tokens/css): paper and the maroon ink,
-       Fraunces Mark for headings, Fraunces Text for words, DM Mono for live numbers. The
+       Kuronuri for headings and words, DM Mono for live numbers. The
        ground follows Brooklyn's sun: paper by day, night after dark. The five
        icon hues are this site's own, not doux's. No shadows, no blur. */
     :root {
@@ -40,8 +52,8 @@
       --built-stroke:#a6862a;  --built-bg:#f8f3e6;   --built-border:#e0cd94;
       /* the three type roles, as doux-v3/tokens/css/typography.css and DESIGN.md:
          display = headings only, text = everything you read or press, data = live numbers only */
-      --font-display:'Fraunces Mark',Georgia,serif;
-      --font-text:'Fraunces Text',Georgia,serif;
+      --font-display:'Kuronuri 0',Georgia,serif;
+      --font-text:'Kuronuri 0',Georgia,serif;
       --font-data:'DM Mono',ui-monospace,monospace;
       --rule:1.5px;
       --gutter:56px; --top:40px;
@@ -64,7 +76,7 @@
       --contact-bg:#201828; --contact-border:#3a2848;
       --built-bg:#241f10;   --built-border:#4a3f1e;
     }
-    html,body { width:100%; height:100%; overflow:hidden; background:var(--ground); color:var(--ink); font:17px/1.45 var(--font-text); font-optical-sizing:auto; transition:background-color .6s ease,color .6s ease; }
+    html,body { width:100%; height:100%; overflow:hidden; background:var(--ground); color:var(--ink); font:17px/1.45 var(--font-text); transition:background-color .6s ease,color .6s ease; }
     body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
     a { color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; }
     .mono { font-variant-numeric:tabular-nums; } /* the class predates the type roles: it marks small text, not data */
@@ -75,6 +87,15 @@
     .hug { position:relative; display:inline-block; padding:var(--hug-y) var(--hug-x); margin:calc(var(--hug-y) * -1) calc(var(--hug-x) * -1); border-radius:var(--radius-control); transition:transform var(--dur-press) ease-out,background-color .18s ease-out; }
     .hug::after { content:''; position:absolute; inset:-9px -3px; }
     @media (hover:hover) { .hug:hover { background:var(--hl); } .hug:active { background:var(--hl-press); } }
+    /* resolution: any element can be re-rendered at a Kuronuri level by
+       setting data-res. html-prefixed so it beats the single-class type rules. */
+    html [data-res="0"] { font-family:'Kuronuri 0',Georgia,serif; }
+    html [data-res="10"] { font-family:'Kuronuri 10',Georgia,serif; }
+    html [data-res="20"] { font-family:'Kuronuri 20',Georgia,serif; }
+    html [data-res="35"] { font-family:'Kuronuri 35',Georgia,serif; }
+    html [data-res="50"] { font-family:'Kuronuri 50',Georgia,serif; }
+    html [data-res="70"] { font-family:'Kuronuri 70',Georgia,serif; }
+    html [data-res="100"] { font-family:'Kuronuri 100',Georgia,serif; }
     /* grain: multiply on light grounds, screen at night */
     body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:300; opacity:var(--grain); mix-blend-mode:multiply; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
     html[data-sun="night"] body::before { mix-blend-mode:screen; }
@@ -97,9 +118,9 @@
     }
     @media (hover:none) { #cursor { display:none!important; } }
 
-    /* ── top bar: wordmark · place and time · sound ── */
+    /* ── top bar: wordmark, place and time, sound ── */
     #top { position:fixed; top:var(--top); left:var(--gutter); right:var(--gutter); z-index:20; display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; opacity:0; animation:fi .65s var(--ease-glide) .05s forwards; }
-    .wordmark { font-family:var(--font-display); font-weight:600; font-size:32px; line-height:1; letter-spacing:-.01em; user-select:none; white-space:nowrap; }
+    .wordmark { font-family:var(--font-display); font-weight:700; font-size:32px; line-height:1; letter-spacing:-.01em; user-select:none; white-space:nowrap; }
     #place { font-size:13px; }
     #sound-slot { justify-self:end; font-size:13px; }
     #headphones { color:var(--ink-muted); font-size:12px; }
@@ -132,7 +153,7 @@
     .icon:focus-visible .icon-circle { outline:2px solid var(--ink); outline-offset:4px; }
     .icon-circle { width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:var(--rule) solid var(--ink-faint); background:var(--ground); transition:transform .2s cubic-bezier(0.34,1.56,0.64,1),background-color .2s,border-color .2s; }
     .icon-circle svg { width:26px; height:26px; stroke:var(--ink-muted); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s; }
-    .icon-label { font-family:var(--font-text); font-style:italic; font-size:19px; line-height:1; letter-spacing:-.01em; text-align:center; color:var(--ink-muted); transition:color .2s; }
+    .icon-label { font-family:var(--font-text); font-size:19px; line-height:1; text-align:center; color:var(--ink-muted); transition:color .2s; }
     #icon-writing:hover .icon-circle,#icon-writing.dragging-now .icon-circle { background:var(--writing-bg);border-color:var(--writing-border); }
     #icon-writing:hover .icon-circle svg,#icon-writing.dragging-now .icon-circle svg { stroke:var(--writing-stroke); }
     #icon-writing:hover .icon-label { color:var(--writing-stroke); }
@@ -156,7 +177,7 @@
 
     /* ── listen + the stamp: what's happening right now, in Brooklyn ── */
     #hero-below { position:fixed; left:var(--gutter); bottom:48px; z-index:5; display:flex; align-items:center; gap:32px; max-width:calc(100% - 2 * var(--gutter)); opacity:0; animation:fi .65s var(--ease-glide) .65s forwards; }
-    .listen { position:relative; flex:none; width:var(--listen-size); height:var(--listen-size); border-radius:50%; background:var(--ink); color:var(--ground); font-family:var(--font-text); font-style:italic; font-size:24px; letter-spacing:-.01em; transition:transform var(--dur-press) ease-out,background-color .18s ease-out; }
+    .listen { position:relative; flex:none; width:var(--listen-size); height:var(--listen-size); border-radius:50%; background:var(--ink); color:var(--ground); font-family:var(--font-text); font-size:24px; transition:transform var(--dur-press) ease-out,background-color .18s ease-out; }
     @media (hover:hover) { .listen:hover { background:var(--listen-hover); } }
     .listen::before { content:''; position:absolute; inset:-7px; border-radius:50%; border:3px solid var(--live); pointer-events:none; opacity:0; transition:opacity .18s ease-out; }
     .listen[aria-pressed="true"]::before { opacity:1; animation:ring-strike .32s var(--ease-glide); }
@@ -184,7 +205,7 @@
     .overlay-card { background:var(--ground); width:min(580px,calc(100vw - 44px)); max-height:86vh; overflow-y:auto; border-radius:var(--radius-control); animation:cIn .65s var(--ease-glide); }
     @keyframes cIn { from{transform:translateY(14px);opacity:0} to{transform:translateY(0);opacity:1} }
     .overlay-header { display:flex; align-items:baseline; justify-content:space-between; padding:28px 32px 18px; position:sticky; top:0; background:var(--ground); z-index:1; }
-    .overlay-title { font-family:var(--font-display); font-weight:500; font-size:40px; line-height:1; letter-spacing:-.01em; }
+    .overlay-title { font-family:var(--font-display); font-weight:400; font-size:40px; line-height:1; letter-spacing:-.01em; }
     .overlay-close { font-family:var(--font-text); font-size:12px; color:var(--ink-muted); }
     .overlay-close:hover { color:var(--ink); }
     .overlay-body { padding:4px 32px 32px; }
@@ -247,7 +268,7 @@
     .device-frame:not(.loaded) video { visibility:hidden; }
     .device-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:20px; text-align:center; font-family:var(--font-text); font-size:12px; color:var(--ink-muted); }
     .device-frame.loaded .device-empty { display:none; }
-    .doux-lead { font-family:var(--font-display); font-weight:460; font-size:32px; letter-spacing:-.01em; line-height:1.08; }
+    .doux-lead { font-family:var(--font-display); font-weight:400; font-size:32px; letter-spacing:-.01em; line-height:1.08; }
     .doux-desc-text { font-size:17px; line-height:1.45; margin-top:14px; }
     .doux-link { font-family:var(--font-text); font-size:13px; display:inline-block; margin-top:22px; }
     .contact-intro { font-size:17px; line-height:1.45; margin-bottom:22px; }
@@ -292,7 +313,7 @@
 </head>
 <body>
 <div class="sr-only">
-  <h1>Elias Goodman — Brooklyn, NY</h1>
+  <h1>Elias Goodman, Brooklyn, NY</h1>
   <p>I'm Elias, I make music and build tools for artists and their listeners. Right now I'm building doux, a counter-format argument against the heavily commoditized and easily reproducible recorded song.</p>
 </div>
 <div id="cursor"></div>
@@ -362,7 +383,7 @@
       <a class="essay-item" href="https://eegee.substack.com/p/songs-are-a-prison" target="_blank"><span class="essay-title">Songs Are a Prison</span><span class="essay-date">2026</span></a>
       <a class="essay-item" href="https://eegee.substack.com/p/02-what-the-blizzard-composed" target="_blank"><span class="essay-title">What the Blizzard Composed</span><span class="essay-date">2026</span></a>
       <a class="essay-item" href="https://eegee.substack.com/p/post-experiment-01-say-when-for-ai" target="_blank"><span class="essay-title">Say When for AI in Music</span><span class="essay-date">2025</span></a>
-      <a class="essay-item" href="https://eegee.substack.com" target="_blank"><span class="essay-title">All essays →</span><span class="essay-date">substack</span></a>
+      <a class="essay-item" href="https://eegee.substack.com" target="_blank"><span class="essay-title">all essays</span><span class="essay-date">substack</span></a>
     </div>
   </div>
 </div>
@@ -372,8 +393,8 @@
     <div class="overlay-body">
       <p class="doux-lead">A music format that can't be played twice.</p>
       <p class="doux-desc-text">Finished stems, modulated live by whatever's actually happening around you. A blizzard over Brooklyn, the delayed L Train making you late for work, a match in progress. There's no canonical version. No master to license, nothing for a catalog fund to price as yield, nothing for a model to train on. What you just heard is gone.</p>
-      <p class="doux-desc-text">Live environmental, financial, and sports data mapped onto a finished session in real time — through a Max for Live device that routes any stream to any parameter. Continuous data moves continuous parameters. Thresholds flip states. Events fire one-shots.</p>
-      <a class="doux-link hug" href="https://doux.studio" target="_blank">running now at doux.studio ↗</a>
+      <p class="doux-desc-text">Live environmental, financial, and sports data mapped onto a finished session in real time, through a Max for Live device that routes any stream to any parameter. Continuous data moves continuous parameters. Thresholds flip states. Events fire one-shots.</p>
+      <a class="doux-link hug" href="https://doux.studio" target="_blank">running now at doux.studio</a>
     </div>
   </div>
 </div>
@@ -389,24 +410,24 @@
   <div class="overlay-card">
     <div class="overlay-header"><div class="overlay-title">built</div><button class="overlay-close hug" onclick="closeOverlay('overlay-built')">close</button></div>
     <div class="overlay-body">
-      <div class="essay-item built-item" id="built-movement"><span><span class="essay-title">music from movement</span><span class="built-desc">playing around with using our own movement to compose unique musical works. today I'm working with running - pace, heart rate, cadence, and the route itself playing drums and slicing samples. gait turns a run, ride, or walk into a drum loop on your phone; biometric beats feeds the same training data into Ableton to augment your studio session. open call: if you train hard, <a href="#" onclick="event.preventDefault();closePreview(this.closest('.built-item'));openOverlay('overlay-contact');">get in touch</a> to hear what yours sounds like.</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">expand ↓</button></span><span class="essay-date">in progress</span>
+      <div class="essay-item built-item" id="built-movement"><span><span class="essay-title">music from movement</span><span class="built-desc">playing around with using our own movement to compose unique musical works. today I'm working with running: pace, heart rate, cadence, and the route itself playing drums and slicing samples. gait turns a run, ride, or walk into a drum loop on your phone; biometric beats feeds the same training data into Ableton to augment your studio session. open call: if you train hard, <a href="#" onclick="event.preventDefault();closePreview(this.closest('.built-item'));openOverlay('overlay-contact');">get in touch</a> to hear what yours sounds like.</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">expand</button></span><span class="essay-date">in progress</span>
         <div class="built-preview"><div class="built-preview-inner">
           <div class="built-sub-list">
-            <div class="essay-item built-item" data-preview="previews/gait.mp4" data-frame="phone"><span><span class="essay-title">gait</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">in progress</span></div>
-            <div class="essay-item built-item" data-preview="previews/biometric-beats.mp4" data-frame="screen"><span><span class="essay-title">biometric beats in ableton</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">in progress</span></div>
+            <div class="essay-item built-item" data-preview="previews/gait.mp4" data-frame="phone"><span><span class="essay-title">gait</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">in progress</span></div>
+            <div class="essay-item built-item" data-preview="previews/biometric-beats.mp4" data-frame="screen"><span><span class="essay-title">biometric beats in ableton</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">in progress</span></div>
           </div>
         </div></div>
       </div>
       <div class="built-divider"><span>complete</span></div>
-      <div class="essay-item built-item" data-preview="previews/doux-live.mp4" data-frame="phone"><span><span class="essay-title">doux | live</span><span class="built-desc">Max for Live device mapping arbitrary data streams to session parameters</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">aug 2026</span></div>
-      <div class="essay-item built-item" data-preview="previews/doux-field.mp4" data-frame="phone"><span><span class="essay-title">doux | field</span><span class="built-desc">phone-native capture; ambient audio routed through live local conditions</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">aug 2026</span></div>
-      <div class="essay-item built-item" data-preview="previews/scout.mp4" data-frame="screen"><span><span class="essay-title">doux | scout</span><span class="built-desc">desktop companion capturing Ableton session state, converting patches to Tone.js</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">jun 2026</span></div>
-      <div class="essay-item built-item" id="built-sports"><span><span class="essay-title">sports, sonified</span><span class="built-desc">live match data turned into composition — the Knicks' run, the World Cup, the US Open — a system that hears play and lets the match compose itself</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">expand ↓</button></span><span class="essay-date">2026</span>
+      <div class="essay-item built-item" data-preview="previews/doux-live.mp4" data-frame="phone"><span><span class="essay-title">doux | live</span><span class="built-desc">Max for Live device mapping arbitrary data streams to session parameters</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">aug 2026</span></div>
+      <div class="essay-item built-item" data-preview="previews/doux-field.mp4" data-frame="phone"><span><span class="essay-title">doux | field</span><span class="built-desc">phone-native capture; ambient audio routed through live local conditions</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">aug 2026</span></div>
+      <div class="essay-item built-item" data-preview="previews/scout.mp4" data-frame="screen"><span><span class="essay-title">doux | scout</span><span class="built-desc">desktop companion capturing Ableton session state, converting patches to Tone.js</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">jun 2026</span></div>
+      <div class="essay-item built-item" id="built-sports"><span><span class="essay-title">sports, sonified</span><span class="built-desc">live match data turned into composition (the Knicks' run, the World Cup, the US Open), a system that hears play and lets the match compose itself</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">expand</button></span><span class="essay-date">2026</span>
         <div class="built-preview"><div class="built-preview-inner">
           <div class="built-sub-list">
-            <div class="essay-item built-item" data-preview="previews/nba.mp4" data-frame="screen"><span><span class="essay-title">Knicks Championship</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">jun 2026</span></div>
-            <div class="essay-item built-item" data-preview="previews/world-cup.mp4" data-frame="phone"><span><span class="essay-title">World Cup</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">jul 2026</span></div>
-            <div class="essay-item built-item" data-preview="previews/us-open.mp4" data-frame="phone"><span><span class="essay-title">U.S. Open</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview ↓</button></span><span class="essay-date">sep 2026</span></div>
+            <div class="essay-item built-item" data-preview="previews/nba.mp4" data-frame="screen"><span><span class="essay-title">Knicks Championship</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">jun 2026</span></div>
+            <div class="essay-item built-item" data-preview="previews/world-cup.mp4" data-frame="phone"><span><span class="essay-title">World Cup</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">jul 2026</span></div>
+            <div class="essay-item built-item" data-preview="previews/us-open.mp4" data-frame="phone"><span><span class="essay-title">U.S. Open</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">sep 2026</span></div>
           </div>
         </div></div>
       </div>
@@ -524,7 +545,7 @@ function checkSunTheme() {
   if (tb) { tb.textContent = sun === 'night' ? 'dark' : 'light'; tb.setAttribute('aria-label', 'switch to ' + (sun === 'night' ? 'light' : 'dark') + ' mode'); }
   inkColor = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || inkColor;
   const place = document.getElementById('place');
-  if (place) place.textContent = 'brooklyn · ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).toLowerCase() + ' ET';
+  if (place) place.textContent = 'brooklyn, ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).toLowerCase();
 }
 checkSunTheme(); setInterval(checkSunTheme,30000);
 
@@ -715,18 +736,90 @@ function getAmplitude() {
   return b/(10*255);
 }
 
+// ── RESOLUTION ──
+// Kuronuri's seven levels, read as one dial: index 0 is the clean serif, 6
+// the coarsest bitmap. The page spends it on a single idea, everywhere:
+// fidelity follows attention. What the pointer is near comes into focus.
+// What a record knocks breaks up and heals back a step at a time. What
+// nobody has looked at in a while drifts toward low-res, and comes back in a
+// wave from wherever you move next. Work in progress is drawn at lower
+// resolution than finished work, and the words the bio argues against are set
+// as a copy of a copy.
+const RES = [0,10,20,35,50,70,100];
+const resIdx = v => Math.max(0, RES.indexOf(+v));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
+function setRes(el, i){
+  i = Math.max(0, Math.min(6, Math.round(i)));
+  if (el._res === i) return;
+  el._res = i; el.dataset.res = RES[i];
+}
+// The progressive-JPEG reveal: each element starts coarse and sharpens a step
+// at a time to its resting level (data-rest), staggered in reading order.
+function develop(els, o = {}){
+  const from = o.from ?? 6, stagger = o.stagger ?? 22, step = o.step ?? 55;
+  [...els].forEach((el, n) => {
+    const to = resIdx(el.dataset.rest || 0);
+    clearTimeout(el._dev);
+    if (reduceMotion.matches) { setRes(el, to); return; }
+    let i = Math.max(from, to); setRes(el, i);
+    const tick = () => { i--; setRes(el, Math.max(i, to)); if (i > to) el._dev = setTimeout(tick, step); };
+    el._dev = setTimeout(tick, n * stagger + step);
+  });
+}
+
+// Attention is the pointer: a smoothstep of how close it is, 1 on top of a
+// thing, 0 past R. On touch it lasts only while a finger is down.
+const IDLE_AFTER = 12000;
+let lastInput = performance.now(), pointer = null;
+function attention(x, y, R){
+  if (!pointer) return 0;
+  const d = Math.hypot(pointer.x - x, pointer.y - y);
+  if (d >= R) return 0;
+  const t = 1 - d / R; return t * t * (3 - 2 * t);
+}
+// After IDLE_AFTER with no input, each thing starts drifting at its own
+// moment (seed) and loses a level every ~2s, down to its cap.
+function idleLevel(seed, cap, now){
+  if (reduceMotion.matches) return 0;
+  const t = (now - lastInput - IDLE_AFTER) / 1000 - seed * 12;
+  return t > 0 ? Math.min(cap, t / 2.2) : 0;
+}
+// Coming back after idling: things hold their blur until a wave expanding
+// from the pointer reaches them, so focus returns outward from where you are.
+function noteInput(x, y){
+  const now = performance.now();
+  if (x != null) pointer = { x, y };
+  if (now - lastInput > IDLE_AFTER && pointer) {
+    const hold = (gx, gy) => now + Math.hypot(gx - pointer.x, gy - pointer.y) * 1.1;
+    for (const w of words) w.hold = hold(w.x + w.w / 2, w.y);
+    markLetters.forEach((s, i) => { const g = markGeo[i]; if (g) markState[i].hold = hold(g.x, g.y); });
+  }
+  lastInput = now;
+}
+document.addEventListener('pointermove', e => noteInput(e.clientX, e.clientY), { passive: true });
+document.addEventListener('pointerdown', e => noteInput(e.clientX, e.clientY), { passive: true });
+document.addEventListener('pointerup', e => { if (e.pointerType === 'touch') pointer = null; }, { passive: true });
+document.addEventListener('keydown', () => noteInput());
+// a step toward a higher level is quick, a step back toward focus is slow,
+// so a disturbance leaves a trail that resolves a level at a time
+const ease = (cur, target) => cur + (target - cur) * (target > cur ? 0.5 : 0.05);
+
 // ── MAGNETIC BIO ──
-// The headline, set the doux way: the first beat in Fraunces Mark at clause
-// size, the second in Fraunces Text below it. Drawn on a canvas so a dragged
-// record can pull the words around.
+// The headline, set the doux way: the first beat at clause size, the second
+// smaller below it. Drawn on a canvas so a dragged record can pull the words
+// around, and so each word can sit at its own resolution.
 const BIO_PARAGRAPHS = [
-  { text:"I'm Elias, I make music and build tools for artists and their listeners.", kind:'head' },
+  { text:"I'm Elias, I make music and build tools for artists and their listeners", kind:'head' },
   { text:"Right now I'm building doux, a counter-format argument against the heavily commoditized and easily reproducible recorded song.", kind:'sub' }
 ];
+// the reproducible recorded song, one generation lower-res per word
+const GENERATIONS = { 'easily':2, 'reproducible':3, 'recorded':5, 'song.':6 };
+// doux itself can't be copied, so it never drifts
+const KEEP = new Set(['doux,']);
+const ATTN_R = 150;
 
 const bioCanvas = document.getElementById('bio-canvas');
 const bctx = bioCanvas.getContext('2d');
-const canTrack = 'letterSpacing' in bctx;
 // The 390 layout (headline on top, turntable under it), same query as the CSS.
 const compactMQ = window.matchMedia('(max-width:760px), (hover:none) and (max-width:1024px)');
 
@@ -735,12 +828,13 @@ const compactMQ = window.matchMedia('(max-width:760px), (hover:none) and (max-wi
 const HEAD_MAX = 60, HEAD_MAX_COMPACT = 34, HEAD_MIN = 30, HEAD_MIN_COMPACT = 20;
 // canvas can't read var(): take the family from the type-role token
 const fontRole = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+// one font string per resolution level, so a word can change level per frame
+const faces = (weight, size) => RES.map(v => `${weight} ${size}px 'Kuronuri ${v}',Georgia,serif`);
 function styleFor(kind, head){
-  if (kind === 'head') return { font:`460 ${head}px ${fontRole('--font-display')}`, track:-0.01*head, lh:head*1.04, alpha:1 };
+  if (kind === 'head') return { fonts:faces(400, head), lh:head*1.04, alpha:1, size:head };
   const s = Math.max(15, Math.min(22, head*0.46));
-  return { font:`400 ${s}px ${fontRole('--font-text')}`, track:0, lh:s*1.45, alpha:0.8, size:s };
+  return { fonts:faces(400, s), lh:s*1.45, alpha:0.8, size:s };
 }
-function setType(st){ bctx.font = st.font; if (canTrack) bctx.letterSpacing = st.track + 'px'; }
 
 let canvasW = 0, canvasH = 0;
 let words = [];
@@ -760,13 +854,14 @@ function setupBioCanvas() {
 }
 
 // Lay the paragraphs out at one headline size. Returns the words and the
-// bottom of the last line so the caller can test the fit.
+// bottom of the last line so the caller can test the fit. Every level shares
+// metrics, so measuring at level 0 holds for all of them.
 function buildWords(head, margin, maxW, homeTop) {
   const out = [];
   let y = homeTop;
   BIO_PARAGRAPHS.forEach((p, i) => {
     const st = styleFor(p.kind, head);
-    setType(st);
+    bctx.font = st.fonts[0];
     if (i > 0) y += head * 0.42;   // a gap between beats
     const measure = p.kind === 'sub' ? Math.min(maxW, st.size * 30) : maxW;
     let x = margin;
@@ -774,7 +869,9 @@ function buildWords(head, margin, maxW, homeTop) {
     for (const word of p.text.split(' ')) {
       const ww = bctx.measureText(word + ' ').width;
       if (x + ww > margin + measure && x > margin) { x = margin; y += st.lh; }
-      out.push({ text: word, homeX: x, homeY: y, x: x, y: y, vx: 0, vy: 0, hot: false, st: st });
+      const base = GENERATIONS[word] || 0;
+      out.push({ text: word, homeX: x, homeY: y, x: x, y: y, vx: 0, vy: 0, hot: false, st: st,
+                 w: bctx.measureText(word).width, base, res: base, seed: Math.random(), hold: 0, tint: null, keep: KEEP.has(word) });
       x += ww;
     }
     y += st.lh * 0.25;            // descenders of the last line
@@ -822,14 +919,14 @@ function layoutWords() {
 let magnetPos = null;
 let magnetStrength = 0;
 let magnetPower = 1.0;
+let dragTint = null;              // the dragged record's hue, left on the words it knocks
 
-function updateWords(amp) {
+function updateWords(onset, now) {
   const targetStrength = magnetPos ? 1 : 0;
   magnetStrength += (targetStrength - magnetStrength) * 0.12;
 
   bctx.clearRect(0, 0, canvasW + 4, canvasH * 3);
-  bctx.fillStyle = inkColor;
-  let st = null;
+  let font = null;
 
   const PULL_RANGE = 220 + magnetPower * 60;
   const PULL_STRENGTH = 0.18;
@@ -852,6 +949,7 @@ function updateWords(amp) {
         const pull = falloff * PULL_STRENGTH * magnetStrength * magnetPower;
         word.vx += dx * pull;
         word.vy += dy * pull;
+        if (influence > 0.3 && dragTint) word.tint = dragTint;
       } else if (magnetPower > 1.2 && dist < PULL_RANGE * 2) {
         const outerInfluence = Math.max(0, 1 - dist/(PULL_RANGE*2)) * 0.015 * magnetStrength;
         word.vx += (dx/dist) * outerInfluence;
@@ -870,32 +968,106 @@ function updateWords(amp) {
     const distFromHome = Math.sqrt((word.x-word.homeX)**2 + (word.y-word.homeY)**2);
     if (!word.hot && distFromHome > 14) { word.hot = true; hits++; }
     else if (word.hot && distFromHome < 5) { word.hot = false; }
-    if (word.st !== st) { st = word.st; setType(st); }
+
+    // Resolution: its generation, cleared by attention, raised by neglect,
+    // by being knocked off its line, and by the music's transients.
+    const att = attention(word.x + word.w / 2, word.y - word.st.size * 0.35, ATTN_R);
+    let target = word.base * (1 - att);
+    if (!word.keep) target = Math.max(target, idleLevel(word.seed, word.base ? 5 : 3, now) * (1 - att));
+    const knock = Math.min(6, distFromHome / 9);
+    word.kres = ease(word.kres || 0, knock);      // the knock alone, so its tint fades with it
+    target = Math.max(target, knock);
+    if (onset > 0.02) target += (onset - 0.02) * 40 * word.seed * word.seed;
+    if (now < word.hold) target = Math.max(target, word.res);
+    word.res = ease(word.res, Math.min(6, target));
+    const lvl = Math.round(word.res);
+    if (word.kres < 0.5) word.tint = null;
+
+    const f = word.st.fonts[lvl];
+    if (f !== font) { font = f; bctx.font = f; }
+    bctx.fillStyle = word.tint && word.kres >= 1.5 ? word.tint : inkColor;
     // the second beat sits back a little, and comes forward when knocked
-    bctx.globalAlpha = Math.min(1, st.alpha + Math.min(1, distFromHome / 40) * 0.2);
+    bctx.globalAlpha = Math.min(1, word.st.alpha + Math.min(1, distFromHome / 40) * 0.2);
     bctx.fillText(word.text, word.x, word.y);
   }
   bctx.globalAlpha = 1;
   if (hits && dragging) fireSfx(Math.min(1, hits / 4));
 }
 
+// ── THE WORDMARK ──
+// Set letter by letter so each can drift and refocus on its own.
+const wordmark = document.querySelector('.wordmark');
+wordmark.setAttribute('aria-label', wordmark.textContent);
+const markLetters = [...wordmark.textContent].map(ch => {
+  const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); return s;
+});
+wordmark.textContent = ''; markLetters.forEach(s => wordmark.append(s));
+const markState = markLetters.map(() => ({ res: 0, seed: Math.random(), hold: 0 }));
+let markGeo = [];
+function measureMark(){ markGeo = markLetters.map(s => { const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); }
+function updateMark(now){
+  markLetters.forEach((s, i) => {
+    const m = markState[i], g = markGeo[i]; if (!g) return;
+    let t = idleLevel(m.seed, 3, now) * (1 - attention(g.x, g.y, ATTN_R));
+    if (now < m.hold) t = Math.max(t, m.res);
+    m.res = ease(m.res, t); setRes(s, m.res);
+  });
+}
+
+// ── RECORD LABELS ──
+// A record's label smears with how fast it's being thrown and comes into
+// focus as it nears the zone; the zone's own label does the same. Hovering a
+// record refreshes its label from coarse to clean.
+let dragSpeed = 0, lastDragX = 0, lastDragY = 0;
+const zoneLabel = document.getElementById('zone-label');
+function updateLabels(){
+  if (dragging) {
+    const lbl = dragging.querySelector('.icon-label'), ic = iconCenter(dragging), c = dzCenter();
+    const far = Math.max(0, Math.min(1, (dist(ic.x, ic.y, c.x, c.y) - dropRadius()) / (ringR || 220)));
+    dragSpeed *= 0.86;
+    lbl._r = ease(lbl._r || 0, Math.min(5, dragSpeed / 4) * far);
+    setRes(lbl, lbl._r);
+    setRes(zoneLabel, 4 * far);
+  } else if (!zoneLabel._dev) setRes(zoneLabel, 3);
+}
+document.querySelectorAll('.icon').forEach(icon => {
+  const lbl = icon.querySelector('.icon-label');
+  icon.addEventListener('mouseenter', () => { if (!dragging) develop([lbl], { from: 4, step: 45 }); });
+});
+
+// ── LISTEN ──
+// While playing, the button's own label crunches on each transient.
+const listenBtn = document.getElementById('listen-btn');
+let listenFlash = 0;
+function updateListen(onset){
+  listenFlash = audioPlaying ? Math.max(listenFlash * 0.88, (onset - 0.015) * 60) : 0;
+  setRes(listenBtn, Math.min(4, listenFlash));
+}
+
 // ── ANIMATION LOOP ──
 function loop() {
   requestAnimationFrame(loop);
+  const now = performance.now();
   const raw = getAmplitude();
+  const onset = Math.max(0, raw - smoothAmp);   // energy above the running level: a hit
   smoothAmp = smoothAmp + (raw - smoothAmp) * 0.12;
-  updateWords(smoothAmp);
+  updateWords(onset, now);
+  updateMark(now);
+  updateLabels();
+  updateListen(onset);
   modulateStems();
   updateCursor();
-  moveSnake(performance.now());
+  moveSnake(now);
 }
 
 window.addEventListener('load', () => {
-  const ready = () => { measureRing(); setupBioCanvas(); layoutSnake(); loop(); };
-  // Canvas text doesn't trigger @font-face loads, so ask for the bio faces explicitly.
-  document.fonts ? Promise.all([styleFor('head',40).font, styleFor('sub',40).font, `400 12px ${fontRole('--font-data')}`].map(f => document.fonts.load(f).catch(() => {}))).then(() => document.fonts.ready).then(ready) : setTimeout(ready, 400);
+  const ready = () => { measureRing(); setupBioCanvas(); measureMark(); layoutSnake(); loop(); openFromHash(); };
+  // Canvas text doesn't trigger @font-face loads, and a level swapped in
+  // before it has loaded would flash the fallback, so ask for all of them.
+  const want = RES.flatMap(v => [`400 20px 'Kuronuri ${v}'`, `700 20px 'Kuronuri ${v}'`]).concat(`400 12px ${fontRole('--font-data')}`);
+  document.fonts ? Promise.all(want.map(f => document.fonts.load(f).catch(() => {}))).then(() => document.fonts.ready).then(ready) : setTimeout(ready, 400);
 });
-window.addEventListener('resize', () => { measureRing(); setupBioCanvas(); layoutSnake(); });
+window.addEventListener('resize', () => { measureRing(); setupBioCanvas(); measureMark(); layoutSnake(); });
 
 // ── DRAG ──
 const dropRadius=()=>compactMQ.matches?70:86;
@@ -915,11 +1087,14 @@ function startDrag(icon,cx,cy) {
   const r=icon.getBoundingClientRect(); snapLeft=r.left; snapTop=r.top;
   iconHomes[icon.id]={left:r.left,top:r.top};
   dragOffX=cx-r.left; dragOffY=cy-r.top; dragStartX=cx; dragStartY=cy;
+  lastDragX=cx; lastDragY=cy; dragSpeed=0;
+  dragTint=getComputedStyle(document.documentElement).getPropertyValue('--'+icon.id.slice(5)+'-stroke').trim()||null;
   icon.style.cssText=`position:fixed!important;left:${r.left}px!important;top:${r.top}px!important;right:auto!important;bottom:auto!important;transition:none!important;z-index:100!important;`;
 }
 
 function moveDrag(cx,cy) {
   if(!dragging) return;
+  dragSpeed=Math.max(dragSpeed,Math.hypot(cx-lastDragX,cy-lastDragY)); lastDragX=cx; lastDragY=cy;
   dragging.style.left=(cx-dragOffX)+'px';
   dragging.style.top=(cy-dragOffY)+'px';
   const ic=iconCenter(dragging),c=dzCenter(),dz=document.getElementById('drop-zone');
@@ -940,6 +1115,7 @@ function endDrag(cx,cy) {
   const clicked=dist(cx,cy,dragStartX,dragStartY)<4;
   const icon=dragging; dragging=null;
   magnetPos=null; magnetPower=1.0;
+  const lbl=icon.querySelector('.icon-label'); lbl._r=0; develop([lbl],{from:lbl._res||0,step:60});
   if(hit||clicked){lockInZone(icon);}else{snapBackIcon(icon,null);}
 }
 
@@ -998,8 +1174,24 @@ document.addEventListener('mousemove',e=>moveDrag(e.clientX,e.clientY),{passive:
 document.addEventListener('mouseup',e=>endDrag(e.clientX,e.clientY));
 document.addEventListener('touchmove',e=>{clearTimeout(longPressTimer);moveDrag(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
 
-function openOverlay(id){const ov=document.getElementById(id);ov.classList.add('open');bindHover(ov);}
-function closeOverlay(id){const ov=document.getElementById(id);ov.classList.remove('open');ov.querySelectorAll('video').forEach(v=>v.pause());if(activeIcon&&activeIcon.dataset.target===id)releaseFromZone(activeIcon);}
+// Each sheet has a shareable address: /#writing, /#doux, /#eegee, /#built,
+// /#contact. Opening one writes it to the URL; loading one drops its icon
+// into the zone and opens the sheet, as if it had been dragged there.
+const SHEET_HASH = { 'overlay-writing':'writing', 'overlay-doux':'doux', 'overlay-music':'eegee', 'overlay-built':'built', 'overlay-contact':'contact' };
+// Every sheet loads like a progressive JPEG: coarse first, sharpening top to bottom.
+const DEVELOP_SEL='.overlay-title,.overlay-close,.doux-lead,.doux-desc-text,.doux-link,.contact-intro,.contact-field label,.contact-submit,.contact-email,.built-divider span,.essay-title,.built-desc,.built-preview-toggle,.essay-date';
+// Unfinished work rests at a lower resolution than finished work.
+document.querySelectorAll('.essay-date').forEach(d=>{ if(/in progress/i.test(d.textContent)) d.dataset.rest='100'; });
+document.querySelectorAll(DEVELOP_SEL).forEach(el=>setRes(el,resIdx(el.dataset.rest||0)));
+function openOverlay(id){const ov=document.getElementById(id);ov.classList.add('open');bindHover(ov);develop([...ov.querySelectorAll(DEVELOP_SEL)].filter(el=>el.offsetParent));if(SHEET_HASH[id])history.replaceState(null,'','#'+SHEET_HASH[id]);}
+function closeOverlay(id){const ov=document.getElementById(id);ov.classList.remove('open');ov.querySelectorAll('video').forEach(v=>v.pause());if(activeIcon&&activeIcon.dataset.target===id)releaseFromZone(activeIcon);history.replaceState(null,'',location.pathname+location.search);}
+function openFromHash(){
+  const id=Object.keys(SHEET_HASH).find(k=>'#'+SHEET_HASH[k]===location.hash);
+  const icon=id&&document.querySelector('.icon[data-target="'+id+'"]');
+  if(!icon||activeIcon) return;
+  const r=icon.getBoundingClientRect(); iconHomes[icon.id]={left:r.left,top:r.top};
+  lockInZone(icon);
+}
 
 // ── BUILT PREVIEWS ──
 // Each built item can carry a short demo. data-preview names a file in
@@ -1017,7 +1209,7 @@ function closePreview(item){
   const v=item.querySelector(':scope > .built-preview video'); if(v) v.pause();
   const b=item.querySelector(':scope > span > .built-preview-toggle');
   const isGroup=!item.dataset.preview;
-  b.textContent=isGroup?'expand ↓':'preview ↓'; b.setAttribute('aria-expanded','false');
+  b.textContent=isGroup?'expand':'preview'; b.setAttribute('aria-expanded','false');
 }
 function togglePreview(item){
   const wasOpen=item.classList.contains('previewing');
@@ -1032,7 +1224,7 @@ function togglePreview(item){
       box=document.createElement('div'); box.className='built-preview';
       const inner=document.createElement('div'); inner.className='built-preview-inner';
       const frame=document.createElement('div'); frame.className='device-frame '+(item.dataset.frame||'screen');
-      const note=document.createElement('div'); note.className='device-empty'; note.textContent='demo coming';
+      const note=document.createElement('div'); note.className='device-empty'; note.textContent='demo coming'; note.dataset.rest='70';
       const video=document.createElement('video');
       video.muted=true; video.loop=true; video.playsInline=true; video.controls=true; video.preload='metadata';
       video.addEventListener('loadeddata',()=>{frame.classList.add('loaded');video.play().catch(()=>{});});
@@ -1041,7 +1233,7 @@ function togglePreview(item){
       // two don't play over each other; volumechange keeps the label honest
       // when the native controls are used instead.
       const sound=document.createElement('button'); sound.type='button'; sound.className='preview-sound';
-      const syncSound=()=>{const on=!video.muted&&video.volume>0; sound.textContent=on?'sound on ♪':'sound off'; sound.setAttribute('aria-pressed',on);};
+      const syncSound=()=>{const on=!video.muted&&video.volume>0; sound.textContent=on?'sound on':'sound off'; sound.setAttribute('aria-pressed',on);};
       sound.addEventListener('click',()=>{video.muted=!video.muted; if(!video.muted){video.volume=video.volume||1; video.play().catch(()=>{});}});
       video.addEventListener('volumechange',()=>{syncSound(); if(!video.muted&&audioPlaying) toggleAudio();});
       syncSound();
@@ -1054,7 +1246,8 @@ function togglePreview(item){
     } else if(box.querySelector('.loaded')) video.play().catch(()=>{});
   }
   item.classList.add('previewing');
-  const b=item.querySelector(':scope > span > .built-preview-toggle'); b.textContent=isGroup?'collapse ↑':'hide ↑'; b.setAttribute('aria-expanded','true');
+  const b=item.querySelector(':scope > span > .built-preview-toggle'); b.textContent=isGroup?'collapse':'hide'; b.setAttribute('aria-expanded','true');
+  develop(item.querySelectorAll(':scope > .built-preview :is(.essay-title,.essay-date,.built-preview-toggle,.device-empty,.preview-sound)'),{stagger:40});
 }
 document.querySelectorAll('.overlay').forEach(ov=>{ov.addEventListener('click',e=>{if(e.target===ov)closeOverlay(ov.id);});});
 // Clicking a built item's title opens/closes its preview drawer, same as
@@ -1079,10 +1272,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 //   today's most recent MLB final; else the next first pitch.
 // Run: static, typed in from the last Strava export (LAST_RUN below).
 // BTC used to hold the subway's slot; it is in git history if wanted back.
-// Each source refreshes on its own cadence and drops its own segment when it
-// fails; the line never shows an error. Nothing fetches while the tab is
+// Segments are joined with semicolons. Each source refreshes on its own
+// cadence and drops its own segment when it fails; the line never shows an error. Nothing fetches while the tab is
 // hidden.
-const COMPASS = ['N','NE','E','SE','S','SW','W','NW'];
+const COMPASS = ['north','northeast','east','southeast','south','southwest','west','northwest'];
 const NY_TEAMS = ['NYM','NYY'];
 // From test_run_one.fit / .gpx, Mon 31 Aug 2026, 6:41pm. Distance is the
 // FIT session total; time and pace are Strava's moving figures.
@@ -1105,7 +1298,7 @@ async function weatherSegment(){
   if(!r.ok) throw new Error('weather '+r.status);
   const c = (await r.json()).current;
   const dir = COMPASS[Math.round(c.wind_direction_10m/45)%8];
-  return [Math.round(c.temperature_2m)+'°F', 'wind '+Math.round(c.wind_speed_10m)+' mph '+dir];
+  return [Math.round(c.temperature_2m)+'°F, wind '+Math.round(c.wind_speed_10m)+' mph from the '+dir];
 }
 async function subwaySegment(){
   const r = await fetch('https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/camsys%2Fsubway-alerts.json');
@@ -1120,7 +1313,8 @@ async function subwaySegment(){
     for(const ie of a.informed_entity||[]) if(ie.route_id) routes.add(ie.route_id);
   }
   const lines = [...routes].sort();
-  return [lines.length ? 'subway delays: '+lines.join(' ') : 'subway delays: none'];
+  const list = lines.length < 2 ? lines.join('') : lines.slice(0,-1).join(', ')+' and '+lines[lines.length-1];
+  return [lines.length ? 'delays on the '+list : 'no subway delays'];
 }
 async function fetchMlb(){
   const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard');
@@ -1190,7 +1384,7 @@ function sportsSegment(){
   const next = feed.mlb.filter(g=>g.state==='pre').sort((x,y)=>(y.ny-x.ny)||(x.when-y.when))[0];
   return next ? [mlbLine(next)] : [];
 }
-function runSegment(){ return ['last run '+LAST_RUN.miles+' mi in '+LAST_RUN.time+', '+LAST_RUN.pace+' /mi']; }
+function runSegment(){ return ['last run '+LAST_RUN.miles+' miles in '+LAST_RUN.time+', '+LAST_RUN.pace+' a mile']; }
 
 // ── THE SNAKE ──
 // The readout is one line of text riding a rounded rectangle just inside the
@@ -1200,7 +1394,6 @@ function runSegment(){ return ['last run '+LAST_RUN.miles+' mi in '+LAST_RUN.tim
 const SNAKE_SPEED = 38;                     // px per second
 const snake = { path:document.getElementById('snake-path'), text:document.getElementById('snake-text'),
                 head:document.getElementById('snake-head'), lap:0, len:0, offset:0, last:0 };
-const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
 function layoutSnake(){
   const w = innerWidth, h = innerHeight, compact = compactMQ.matches;
   const i = compact ? 11 : 18, r = compact ? 20 : 30;
@@ -1227,7 +1420,7 @@ function moveSnake(now){
 }
 function renderRightNow(){
   const parts = [...feed.weather, ...feed.subway, ...sportsSegment(), ...runSegment()].filter(Boolean);
-  const line = 'right now in brooklyn · ' + parts.join(' · ');
+  const line = 'right now in brooklyn: ' + parts.join('; ');
   document.getElementById('right-now').textContent = line;
   snake.text.textContent = line;
   measureSnake();
@@ -1255,14 +1448,16 @@ async function handleContact(btn){
     return;
   }
   btn.disabled=true; btn.textContent='sending…';
+  let k=0; const shimmer=reduceMotion.matches?0:setInterval(()=>setRes(btn,[0,1,2,4,6,4,2,1][k++%8]),70);
   try{
     const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message})});
     if(!r.ok) throw new Error('send failed');
     btn.textContent='sent';
     nameEl.value=''; emailEl.value=''; msgEl.value='';
   }catch(e){
-    btn.textContent="couldn't send — email me directly";
+    btn.textContent="couldn't send, email me directly";
   }finally{
+    clearInterval(shimmer); develop([btn],{from:5,step:45});
     setTimeout(()=>{btn.disabled=false; btn.textContent='send';},3200);
   }
 }
