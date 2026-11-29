@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Elias Goodman</title>
   <link rel="preload" href="fonts/kuronuri/kuronuri-0-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap">
   <style>
     /* Kuronuri (lihbr, OFL; built on MCKL's Redaction): one serif drawn at
        seven resolutions, 0 = clean, 100 = a low-res bitmap of itself. Every
@@ -29,7 +26,7 @@
     @font-face { font-family:'Kuronuri 100'; src:url('fonts/kuronuri/kuronuri-100-latin-700-normal.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     /* The doux design system (doux-v3/tokens/css): paper and the maroon ink,
-       Kuronuri for headings and words, DM Mono for live numbers. The
+       Kuronuri for everything, live numbers included. The
        ground follows Brooklyn's sun: paper by day, night after dark. The five
        icon hues are this site's own, not doux's. No shadows, no blur. */
     :root {
@@ -54,7 +51,7 @@
          display = headings only, text = everything you read or press, data = live numbers only */
       --font-display:'Kuronuri 0',Georgia,serif;
       --font-text:'Kuronuri 0',Georgia,serif;
-      --font-data:'DM Mono',ui-monospace,monospace;
+      --font-data:'Kuronuri 0',Georgia,serif;
       --rule:1.5px;
       --gutter:56px; --top:40px;
       --headline-top:140px;
@@ -272,6 +269,8 @@
     .doux-lead { font-family:var(--font-display); font-weight:400; font-size:32px; letter-spacing:-.01em; line-height:1.08; }
     .doux-desc-text { font-size:17px; line-height:1.45; margin-top:14px; }
     .doux-link { font-family:var(--font-text); font-size:13px; display:inline-block; margin-top:22px; }
+    .doux-link + .doux-link { margin-left:18px; }
+    .eegee-intro { margin:0 0 18px; }
     .contact-intro { font-size:17px; line-height:1.45; margin-bottom:22px; }
     .contact-field { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
     .contact-field label { font-family:var(--font-text); font-size:11px; color:var(--ink-muted); }
@@ -396,6 +395,7 @@
       <p class="doux-desc-text">Finished stems, modulated live by whatever's actually happening around you. A blizzard over Brooklyn, the delayed L Train making you late for work, a match in progress. There's no canonical version. No master to license, nothing for a catalog fund to price as yield, nothing for a model to train on. What you just heard is gone.</p>
       <p class="doux-desc-text">Live environmental, financial, and sports data mapped onto a finished session in real time, through a Max for Live device that routes any stream to any parameter. Continuous data moves continuous parameters. Thresholds flip states. Events fire one-shots.</p>
       <a class="doux-link hug" href="https://doux.studio" target="_blank">running now at doux.studio</a>
+      <a class="doux-link hug" href="#built" onclick="event.preventDefault();closeOverlay('overlay-doux');openOverlay('overlay-built');">the tools behind it</a>
     </div>
   </div>
 </div>
@@ -403,6 +403,7 @@
   <div class="overlay-card">
     <div class="overlay-header"><div class="overlay-title">eegee</div><button class="overlay-close hug" onclick="closeOverlay('overlay-music')">close</button></div>
     <div class="overlay-body">
+      <p class="doux-desc-text eegee-intro">eegee is the name I produce under: garage, house, and jungle out of Brooklyn. The tracks doux plays live start here, as finished stems.</p>
       <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/eliasgoodman/rod-hype-vip-137bpm&color=%23501115&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
     </div>
   </div>
@@ -411,18 +412,8 @@
   <div class="overlay-card">
     <div class="overlay-header"><div class="overlay-title">built</div><button class="overlay-close hug" onclick="closeOverlay('overlay-built')">close</button></div>
     <div class="overlay-body">
-      <div class="essay-item built-item" id="built-movement"><span><span class="essay-title">music from movement</span><span class="built-desc">playing around with using our own movement to compose unique musical works. today I'm working with running: pace, heart rate, cadence, and the route itself playing drums and slicing samples. gait turns a run, ride, or walk into a drum loop on your phone; biometric beats feeds the same training data into Ableton to augment your studio session. open call: if you train hard, <a href="#" onclick="event.preventDefault();closePreview(this.closest('.built-item'));openOverlay('overlay-contact');">get in touch</a> to hear what yours sounds like.</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">expand</button></span><span class="essay-date">in progress</span>
-        <div class="built-preview"><div class="built-preview-inner">
-          <div class="built-sub-list">
-            <div class="essay-item built-item" data-preview="previews/gait.mp4" data-frame="phone"><span><span class="essay-title">gait</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">in progress</span></div>
-            <div class="essay-item built-item" data-preview="previews/biometric-beats.mp4" data-frame="screen"><span><span class="essay-title">biometric beats in ableton</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">in progress</span></div>
-          </div>
-        </div></div>
-      </div>
-      <div class="built-divider"><span>complete</span></div>
-      <div class="essay-item built-item" data-preview="previews/doux-live.mp4" data-frame="phone"><span><span class="essay-title">doux | live</span><span class="built-desc">Max for Live device mapping arbitrary data streams to session parameters</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">aug 2026</span></div>
-      <div class="essay-item built-item" data-preview="previews/doux-field.mp4" data-frame="phone"><span><span class="essay-title">doux | field</span><span class="built-desc">phone-native capture; ambient audio routed through live local conditions</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">aug 2026</span></div>
-      <div class="essay-item built-item" data-preview="previews/scout.mp4" data-frame="screen"><span><span class="essay-title">doux | scout</span><span class="built-desc">desktop companion capturing Ableton session state, converting patches to Tone.js</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">jun 2026</span></div>
+      <div class="essay-item built-item" id="built-gait" data-preview="previews/gait.mp4" data-frame="phone"><span><span class="essay-title">gait</span><span class="built-desc">turn a run, ride, or walk into a beat at your pace. connect Strava or drop in a GPX or FIT file, and the streets you went through play the drums and slice the samples. live at <a href="https://doux.studio/gait" target="_blank">doux.studio/gait</a></span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">nov 2026</span></div>
+      <div class="essay-item built-item" data-preview="previews/doux-live.mp4" data-frame="phone"><span><span class="essay-title">doux | live</span><span class="built-desc">the Max for Live device under doux: any data stream mapped to any parameter in a finished session</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">aug 2026</span></div>
       <div class="essay-item built-item" id="built-sports"><span><span class="essay-title">sports, sonified</span><span class="built-desc">live match data turned into composition (the Knicks' run, the World Cup, the US Open), a system that hears play and lets the match compose itself</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">expand</button></span><span class="essay-date">2026</span>
         <div class="built-preview"><div class="built-preview-inner">
           <div class="built-sub-list">
@@ -432,6 +423,18 @@
           </div>
         </div></div>
       </div>
+      <div class="built-divider"><span>in progress</span></div>
+      <div class="essay-item built-item" id="built-movement"><span><span class="essay-title">music from movement</span><span class="built-desc">what gait does for a run, pointed at the studio and the court: your training data playing your Ableton session, and player movement lifted from a basketball broadcast and played as modulation. open call: if you train hard, <a href="#" onclick="event.preventDefault();closePreview(this.closest('.built-item'));openOverlay('overlay-contact');">get in touch</a> to hear what yours sounds like.</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">expand</button></span><span class="essay-date">in progress</span>
+        <div class="built-preview"><div class="built-preview-inner">
+          <div class="built-sub-list">
+            <div class="essay-item built-item" data-preview="previews/biometric-beats.mp4" data-frame="screen"><span><span class="essay-title">biometric beats in ableton</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">in progress</span></div>
+            <div class="essay-item built-item"><span><span class="essay-title">doux | motion</span></span><span class="essay-date">in progress</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="built-divider"><span>earlier</span></div>
+      <div class="essay-item built-item" data-preview="previews/doux-field.mp4" data-frame="phone"><span><span class="essay-title">doux | field</span><span class="built-desc">phone-native capture; ambient audio routed through live local conditions</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">aug 2026</span></div>
+      <div class="essay-item built-item" data-preview="previews/scout.mp4" data-frame="screen"><span><span class="essay-title">doux | scout</span><span class="built-desc">desktop companion capturing Ableton session state, converting patches to Tone.js</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">jun 2026</span></div>
     </div>
   </div>
 </div>
@@ -439,7 +442,7 @@
   <div class="overlay-card">
     <div class="overlay-header"><div class="overlay-title">get in touch</div><button class="overlay-close hug" onclick="closeOverlay('overlay-contact')">close</button></div>
     <div class="overlay-body">
-      <p class="contact-intro">Artists who want a piece built from a source. Venues and commissioners. Anyone who wants to license the system rather than buy the file.</p>
+      <p class="contact-intro">Artists who want a piece built from a source. Venues and commissioners. Anyone who wants to license the system rather than buy the file. Runners who want to hear their training.</p>
       <div class="contact-field"><label for="contact-name">name</label><input type="text" id="contact-name"></div>
       <div class="contact-field"><label for="contact-email-input">email</label><input type="email" id="contact-email-input"></div>
       <div class="contact-field"><label for="contact-message">message</label><textarea id="contact-message" rows="5"></textarea></div>
@@ -760,8 +763,15 @@ function getAmplitude() {
 const RES = [0,10,20,35,50,70,100];
 const resIdx = v => Math.max(0, RES.indexOf(+v));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
+// How far a piece of text may break up depends on its size: small print
+// (labels, dates, the numbers) is never pixelated, so it always reads; medium
+// text (titles, descriptions, the second beat) only ever goes a step or two;
+// large display type gets the whole range.
+const RES_SMALL = 14, RES_MEDIUM = 23, MEDIUM_CAP = 2;
+const capForSize = px => px <= RES_SMALL ? 0 : px <= RES_MEDIUM ? MEDIUM_CAP : 6;
 function setRes(el, i){
-  i = Math.max(0, Math.min(6, Math.round(i)));
+  if (el._cap == null) el._cap = capForSize(parseFloat(getComputedStyle(el).fontSize) || 17);
+  i = Math.max(0, Math.min(el._cap, Math.round(i)));
   if (el._res === i) return;
   el._res = i; el.dataset.res = RES[i];
 }
@@ -881,9 +891,11 @@ function buildWords(head, margin, maxW, homeTop) {
     for (const word of p.text.split(' ')) {
       const ww = bctx.measureText(word + ' ').width;
       if (x + ww > margin + measure && x > margin) { x = margin; y += st.lh; }
-      const base = GENERATIONS[word] || 0;
+      const cap = capForSize(st.size) || 0;
+      const gen = GENERATIONS[word] || 0;   // scaled into the cap, so the generations still step
+      const base = gen && Math.max(1, Math.round(gen * cap / 6));
       out.push({ text: word, homeX: x, homeY: y, x: x, y: y, vx: 0, vy: 0, hot: false, st: st,
-                 w: bctx.measureText(word).width, base, res: base, seed: Math.random(), hold: 0, tint: null, keep: KEEP.has(word) });
+                 w: bctx.measureText(word).width, base, res: base, cap, seed: Math.random(), hold: 0, tint: null, keep: KEEP.has(word) });
       x += ww;
     }
     y += st.lh * 0.25;            // descenders of the last line
@@ -985,13 +997,13 @@ function updateWords(onset, now) {
     // by being knocked off its line, and by the music's transients.
     const att = attention(word.x + word.w / 2, word.y - word.st.size * 0.35, ATTN_R);
     let target = word.base * (1 - att);
-    if (!word.keep) target = Math.max(target, idleLevel(word.seed, word.base ? 5 : 3, now) * (1 - att));
-    const knock = Math.min(6, distFromHome / 9);
+    if (!word.keep) target = Math.max(target, idleLevel(word.seed, Math.min(word.cap, word.base ? 5 : 3), now) * (1 - att));
+    const knock = Math.min(word.cap, distFromHome / (word.cap < 6 ? 18 : 9));
     word.kres = ease(word.kres || 0, knock);      // the knock alone, so its tint fades with it
     target = Math.max(target, knock);
     if (onset > 0.02) target += (onset - 0.02) * 40 * word.seed * word.seed;
     if (now < word.hold) target = Math.max(target, word.res);
-    word.res = ease(word.res, Math.min(6, target));
+    word.res = ease(word.res, Math.min(word.cap, target));
     const lvl = Math.round(word.res);
     if (word.kres < 0.5) word.tint = null;
 
@@ -1040,10 +1052,10 @@ function updateMark(now){
 
 // ── RECORD LABELS ──
 // A record's label smears with how fast it's being thrown and comes into
-// focus as it nears the zone; the zone's own label does the same. Hovering a
-// record refreshes its label from coarse to clean.
+// focus as it nears the zone (medium text, so only a step or two). Hovering a
+// record refreshes its label from coarse to clean. The zone's own label is
+// small print and stays sharp.
 let dragSpeed = 0, lastDragX = 0, lastDragY = 0;
-const zoneLabel = document.getElementById('zone-label');
 function updateLabels(){
   if (dragging) {
     const lbl = dragging.querySelector('.icon-label'), ic = iconCenter(dragging), c = dzCenter();
@@ -1051,8 +1063,7 @@ function updateLabels(){
     dragSpeed *= 0.86;
     lbl._r = ease(lbl._r || 0, Math.min(5, dragSpeed / 4) * far);
     setRes(lbl, lbl._r);
-    setRes(zoneLabel, 4 * far);
-  } else if (!zoneLabel._dev) setRes(zoneLabel, 3);
+  }
 }
 document.querySelectorAll('.icon').forEach(icon => {
   const lbl = icon.querySelector('.icon-label');
@@ -1204,10 +1215,13 @@ document.addEventListener('touchmove',e=>{clearTimeout(longPressTimer);moveDrag(
 // /#contact. Opening one writes it to the URL; loading one drops its icon
 // into the zone and opens the sheet, as if it had been dragged there.
 const SHEET_HASH = { 'overlay-writing':'writing', 'overlay-doux':'doux', 'overlay-music':'eegee', 'overlay-built':'built', 'overlay-contact':'contact' };
-// Every sheet loads like a progressive JPEG: coarse first, sharpening top to bottom.
-const DEVELOP_SEL='.overlay-title,.overlay-close,.doux-lead,.doux-desc-text,.doux-link,.contact-intro,.contact-field label,.contact-submit,.contact-email,.built-divider span,.essay-title,.built-desc,.built-preview-toggle,.essay-date';
-// Unfinished work rests at a lower resolution than finished work.
-document.querySelectorAll('.essay-date').forEach(d=>{ if(/in progress/i.test(d.textContent)) d.dataset.rest='100'; });
+// Every sheet loads like a progressive JPEG: coarse first, sharpening top to
+// bottom. Only text big enough to break up takes part (see setRes); dates,
+// labels and buttons are small print and arrive sharp.
+const DEVELOP_SEL='.overlay-title,.doux-lead,.doux-desc-text,.contact-intro,.essay-title,.built-desc';
+// Unfinished work rests a step below finished work: its title, not its date,
+// since the date is too small to carry it.
+document.querySelectorAll('.essay-date').forEach(d=>{ if(/in progress/i.test(d.textContent)){ const ti=d.parentElement.querySelector(':scope > span > .essay-title'); if(ti) ti.dataset.rest='20'; } });
 document.querySelectorAll(DEVELOP_SEL).forEach(el=>setRes(el,resIdx(el.dataset.rest||0)));
 function openOverlay(id){const ov=document.getElementById(id);ov.classList.add('open');bindHover(ov);develop([...ov.querySelectorAll(DEVELOP_SEL)].filter(el=>el.offsetParent));if(SHEET_HASH[id])history.replaceState(null,'','#'+SHEET_HASH[id]);}
 function closeOverlay(id){const ov=document.getElementById(id);ov.classList.remove('open');ov.querySelectorAll('video').forEach(v=>v.pause());if(activeIcon&&activeIcon.dataset.target===id)releaseFromZone(activeIcon);history.replaceState(null,'',location.pathname+location.search);}
@@ -1250,7 +1264,7 @@ function togglePreview(item){
       box=document.createElement('div'); box.className='built-preview';
       const inner=document.createElement('div'); inner.className='built-preview-inner';
       const frame=document.createElement('div'); frame.className='device-frame '+(item.dataset.frame||'screen');
-      const note=document.createElement('div'); note.className='device-empty'; note.textContent='demo coming'; note.dataset.rest='70';
+      const note=document.createElement('div'); note.className='device-empty'; note.textContent='demo coming';
       const video=document.createElement('video');
       video.muted=true; video.loop=true; video.playsInline=true; video.controls=true; video.preload='metadata';
       video.addEventListener('loadeddata',()=>{frame.classList.add('loaded');video.play().catch(()=>{});});
@@ -1273,7 +1287,7 @@ function togglePreview(item){
   }
   item.classList.add('previewing');
   const b=item.querySelector(':scope > span > .built-preview-toggle'); b.textContent=isGroup?'collapse':'hide'; b.setAttribute('aria-expanded','true');
-  develop(item.querySelectorAll(':scope > .built-preview :is(.essay-title,.essay-date,.built-preview-toggle,.device-empty,.preview-sound)'),{stagger:40});
+  develop(item.querySelectorAll(':scope > .built-preview .essay-title'),{stagger:40});
 }
 document.querySelectorAll('.overlay').forEach(ov=>{ov.addEventListener('click',e=>{if(e.target===ov)closeOverlay(ov.id);});});
 // Clicking a built item's title opens/closes its preview drawer, same as
@@ -1282,7 +1296,7 @@ document.querySelectorAll('.overlay').forEach(ov=>{ov.addEventListener('click',e
 document.getElementById('overlay-built').addEventListener('click', e => {
   const title = e.target.closest('.essay-title');
   const item = title && title.closest('.built-item');
-  if (item) togglePreview(item);
+  if (item && item.querySelector(':scope > span > .built-preview-toggle')) togglePreview(item);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(o=>closeOverlay(o.id));});
 // ── RIGHT NOW ──
@@ -1474,7 +1488,6 @@ async function handleContact(btn){
     return;
   }
   btn.disabled=true; btn.textContent='sending…';
-  let k=0; const shimmer=reduceMotion.matches?0:setInterval(()=>setRes(btn,[0,1,2,4,6,4,2,1][k++%8]),70);
   try{
     const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message})});
     if(!r.ok) throw new Error('send failed');
@@ -1483,7 +1496,6 @@ async function handleContact(btn){
   }catch(e){
     btn.textContent="couldn't send, email me directly";
   }finally{
-    clearInterval(shimmer); develop([btn],{from:5,step:45});
     setTimeout(()=>{btn.disabled=false; btn.textContent='send';},3200);
   }
 }
