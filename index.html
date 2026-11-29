@@ -189,6 +189,13 @@
     .social-link[aria-label="Instagram"]:hover svg { fill:url(#ig-grad); }
     .social-link[aria-label="TikTok"]:hover svg    { fill:var(--ink); }
     .social-link[aria-label="Substack"]:hover svg  { fill:#ff6719; }
+    /* the icons have no letters to swap, so they break up through a mosaic filter, a coarser block per level */
+    .social-link[data-res="10"] svg { filter:url(#px1); }
+    .social-link[data-res="20"] svg { filter:url(#px2); }
+    .social-link[data-res="35"] svg { filter:url(#px3); }
+    .social-link[data-res="50"] svg { filter:url(#px4); }
+    .social-link[data-res="70"] svg { filter:url(#px5); }
+    .social-link[data-res="100"] svg { filter:url(#px6); }
 
     /* ── the ticker: everything live, one line snaking clockwise around the
        edge of the page, with a dot for a head ── */
@@ -321,7 +328,7 @@
   <div class="wordmark">Elias Goodman</div>
   <div id="place" class="mono">brooklyn</div>
   <div id="sound-slot" class="mono">
-    <span id="headphones">headphones on</span>
+    <span id="headphones">headphones recommended</span>
     <button id="mute-btn" class="hug" type="button" onclick="toggleAudio()">mute</button>
     <button id="theme-btn" class="hug" type="button" onclick="toggleTheme()">dark</button>
   </div>
@@ -354,6 +361,7 @@
 
 <div id="hero-below">
   <button id="listen-btn" class="listen" type="button" aria-pressed="false" onclick="toggleAudio()">listen</button>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="px1" x="0" y="0" width="1" height="1"><feFlood x="1" y="1" width="1" height="1"/><feComposite width="2" height="2"/><feTile result="t"/><feComposite in="SourceGraphic" in2="t" operator="in"/><feMorphology operator="dilate" radius="1"/></filter><filter id="px2" x="0" y="0" width="1" height="1"><feFlood x="1" y="1" width="1" height="1"/><feComposite width="2" height="2"/><feTile result="t"/><feComposite in="SourceGraphic" in2="t" operator="in"/><feMorphology operator="dilate" radius="1"/></filter><filter id="px3" x="0" y="0" width="1" height="1"><feFlood x="1.5" y="1.5" width="1" height="1"/><feComposite width="3" height="3"/><feTile result="t"/><feComposite in="SourceGraphic" in2="t" operator="in"/><feMorphology operator="dilate" radius="1.5"/></filter><filter id="px4" x="0" y="0" width="1" height="1"><feFlood x="2" y="2" width="1" height="1"/><feComposite width="4" height="4"/><feTile result="t"/><feComposite in="SourceGraphic" in2="t" operator="in"/><feMorphology operator="dilate" radius="2"/></filter><filter id="px5" x="0" y="0" width="1" height="1"><feFlood x="2.5" y="2.5" width="1" height="1"/><feComposite width="5" height="5"/><feTile result="t"/><feComposite in="SourceGraphic" in2="t" operator="in"/><feMorphology operator="dilate" radius="2.5"/></filter><filter id="px6" x="0" y="0" width="1" height="1"><feFlood x="3" y="3" width="1" height="1"/><feComposite width="6" height="6"/><feTile result="t"/><feComposite in="SourceGraphic" in2="t" operator="in"/><feMorphology operator="dilate" radius="3"/></filter></svg>
   <nav id="social-links" aria-label="elsewhere">
       <a class="social-link" href="https://www.linkedin.com/in/eliasgoodman/" target="_blank" aria-label="LinkedIn">
         <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
@@ -548,10 +556,20 @@ function checkSunTheme() {
   const tb = document.getElementById('theme-btn');
   if (tb) { tb.textContent = sun === 'night' ? 'dark' : 'light'; tb.setAttribute('aria-label', 'switch to ' + (sun === 'night' ? 'light' : 'dark') + ' mode'); }
   inkColor = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || inkColor;
-  const place = document.getElementById('place');
-  if (place) place.textContent = 'brooklyn, ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).toLowerCase();
 }
 checkSunTheme(); setInterval(checkSunTheme,30000);
+// The clock. When the minute turns, the time takes a hit as if a record had
+// passed it: the one time the records' effect happens with no record near.
+let placeText = '';
+function updatePlace(){
+  const place = document.getElementById('place'); if (!place) return;
+  const s = 'brooklyn, ' + new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).toLowerCase();
+  if (s === placeText) return;
+  const changed = placeText !== '';
+  placeText = s; place.textContent = s;
+  if (changed && typeof knockPlace === 'function') knockPlace();
+}
+updatePlace(); setInterval(updatePlace, 1000);
 
 // ── AUDIO ──
 // One AudioContext, two independent chains into the output:
@@ -1029,25 +1047,65 @@ wordmark.textContent = ''; markLetters.forEach(s => wordmark.append(s));
 const markState = markLetters.map(() => ({ res: 0, seed: Math.random(), hold: 0 }));
 let markGeo = [];
 function measureMark(){ markGeo = markLetters.map(s => { const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); }
-// A record carried near the name breaks its letters up and stains them its
-// colour, same as the headline, but the name holds its place.
-function updateMark(now){
-  const R = 240 + magnetPower * 60;
-  markLetters.forEach((s, i) => {
-    const m = markState[i], g = markGeo[i]; if (!g) return;
-    let knock = 0;
-    if (magnetPos && magnetStrength > 0.01) {
+// ── THE EDGE ──
+// Everything round the edge (the name, the time, headphones, the switches,
+// listen, the social icons, and each word of the ticker) reacts to a carried record the way
+// the headline does: it breaks up and takes the record's colour, but holds
+// its place. Small print joins in here even though it's otherwise kept sharp.
+const edgeEls = [...['#place','#headphones','#mute-btn','#theme-btn','#listen-btn'].map(q => document.querySelector(q)), ...document.querySelectorAll('.social-link')].filter(Boolean);
+const edgeState = new Map();
+function edgeOf(el){
+  let m = edgeState.get(el);
+  if (!m) { m = { res: 0, kres: 0, seed: Math.random(), hold: 0, tint: null, pulse: 0 }; el._cap = 6; edgeState.set(el, m); }
+  return m;
+}
+markLetters.forEach((s, i) => edgeState.set(s, Object.assign(markState[i], { kres: 0, tint: null, pulse: 0, drifts: true })));
+const RECORD_HUES = ['--writing-stroke','--doux-stroke','--music-stroke','--built-stroke','--contact-stroke'];
+// the minute turned: the time is hit at full strength, in a record's colour
+function knockPlace(){
+  const el = document.getElementById('place'); if (!el || reduceMotion.matches) return;
+  const m = edgeOf(el);
+  m.pulse = performance.now() + 380;
+  m.tint = getComputedStyle(document.documentElement).getPropertyValue(RECORD_HUES[Math.floor(Math.random() * 5)]).trim();
+}
+function centreOf(el){
+  if (el.ownerSVGElement) {             // a ticker word: the middle letter, wherever the tape has carried it
+    const n = el.getNumberOfChars(); if (!n) return null;
+    try { const p = el.getStartPositionOfChar(n >> 1); return { x: p.x, y: p.y }; } catch (e) { return null; }
+  }
+  const r = el.getBoundingClientRect();
+  return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
+}
+function updateEdge(now){
+  const R = 240 + magnetPower * 60, near = magnetPos && magnetStrength > 0.01;
+  const els = [...markLetters, ...edgeEls, ...snake.words];
+  for (const el of els) {
+    const m = edgeOf(el);
+    let knock = 0, g = null;
+    if (near && (g = centreOf(el))) {
       const d = Math.hypot(magnetPos.x - g.x, magnetPos.y - g.y);
       if (d < R) { const inf = 1 - d / R; knock = 6 * inf * inf * magnetStrength; if (inf > 0.3 && dragTint) m.tint = dragTint; }
     }
-    m.kres = ease(m.kres || 0, knock);
+    if (now < m.pulse) knock = 6;
+    m.kres = ease(m.kres, knock);
     if (m.kres < 0.5) m.tint = null;
-    let t = Math.max(knock, idleLevel(m.seed, 3, now) * (1 - attention(g.x, g.y, ATTN_R)));
-    if (now < m.hold) t = Math.max(t, m.res);
-    m.res = ease(m.res, t); setRes(s, m.res);
+    let t = knock;
+    if (m.drifts) {                     // the name also drifts when left alone
+      const gm = g || centreOf(el);
+      if (gm) t = Math.max(t, idleLevel(m.seed, 3, now) * (1 - attention(gm.x, gm.y, ATTN_R)));
+      if (now < m.hold) t = Math.max(t, m.res);
+    }
+    if (el === listenBtn) t = Math.max(t, Math.min(4, listenFlash));
+    m.res = ease(m.res, t); setRes(el, m.res);
     const col = m.tint && m.kres >= 1.5 ? m.tint : '';
-    if (s.style.color !== col) s.style.color = col;
-  });
+    if (el.classList.contains('social-link')) {    // an icon: stain the glyph, and bring it up from its resting fade
+      const svg = el.firstElementChild;
+      if (svg.style.fill !== col) { svg.style.fill = col; el.style.opacity = col ? '1' : ''; }
+      continue;
+    }
+    const prop = el.ownerSVGElement ? 'fill' : 'color';
+    if (el.style[prop] !== col) el.style[prop] = col;
+  }
 }
 
 // ── RECORD LABELS ──
@@ -1076,7 +1134,6 @@ const listenBtn = document.getElementById('listen-btn');
 let listenFlash = 0;
 function updateListen(onset){
   listenFlash = audioPlaying ? Math.max(listenFlash * 0.88, (onset - 0.015) * 60) : 0;
-  setRes(listenBtn, Math.min(4, listenFlash));
 }
 
 // ── ANIMATION LOOP ──
@@ -1087,9 +1144,9 @@ function loop() {
   const onset = Math.max(0, raw - smoothAmp);   // energy above the running level: a hit
   smoothAmp = smoothAmp + (raw - smoothAmp) * 0.12;
   updateWords(onset, now);
-  updateMark(now);
   updateLabels();
   updateListen(onset);
+  updateEdge(now);
   moveVoices();
   updateCursor();
   moveSnake(now);
@@ -1433,7 +1490,7 @@ function runSegment(){ return ['last run '+LAST_RUN.miles+' miles in '+LAST_RUN.
 // the head's offset wraps at one lap, and the text trails behind it.
 const SNAKE_SPEED = 38;                     // px per second
 const snake = { path:document.getElementById('snake-path'), text:document.getElementById('snake-text'),
-                head:document.getElementById('snake-head'), lap:0, len:0, offset:0, last:0 };
+                head:document.getElementById('snake-head'), lap:0, len:0, offset:0, last:0, words:[] };
 function layoutSnake(){
   const w = innerWidth, h = innerHeight, compact = compactMQ.matches;
   const i = compact ? 11 : 18, r = compact ? 20 : 30;
@@ -1462,7 +1519,13 @@ function renderRightNow(){
   const parts = [...feed.weather, ...feed.subway, ...sportsSegment(), ...runSegment()].filter(Boolean);
   const line = 'right now in brooklyn: ' + parts.join('; ');
   document.getElementById('right-now').textContent = line;
-  snake.text.textContent = line;
+  // a tspan per word, so each can react on its own as a record passes
+  snake.text.textContent = '';
+  snake.words = line.split(' ').map((w, i, a) => {
+    const ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+    ts.textContent = i < a.length - 1 ? w + ' ' : w;
+    snake.text.append(ts); return ts;
+  });
   measureSnake();
 }
 let rnTick = 0;
