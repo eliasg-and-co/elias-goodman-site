@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Elias Goodman</title>
-  <link rel="preload" href="fonts/kuronuri/kuronuri-0-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/kuronuri/kuronuri-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* Kuronuri (lihbr, OFL; built on MCKL's Redaction): one serif drawn at
        seven resolutions, 0 = clean, 100 = a low-res bitmap of itself. Every
@@ -49,9 +49,9 @@
       --built-stroke:#a6862a;  --built-bg:#f8f3e6;   --built-border:#e0cd94;
       /* the three type roles, as doux-v3/tokens/css/typography.css and DESIGN.md:
          display = headings only, text = everything you read or press, data = live numbers only */
-      --font-display:'Kuronuri 0',Georgia,serif;
-      --font-text:'Kuronuri 0',Georgia,serif;
-      --font-data:'Kuronuri 0',Georgia,serif;
+      --font-display:'Kuronuri 10',Georgia,serif;
+      --font-text:'Kuronuri 10',Georgia,serif;
+      --font-data:'Kuronuri 10',Georgia,serif;
       --rule:1.5px;
       --gutter:56px; --top:40px;
       --headline-top:140px;
@@ -190,11 +190,11 @@
     .social-link[aria-label="TikTok"]:hover svg    { fill:var(--ink); }
     .social-link[aria-label="Substack"]:hover svg  { fill:#ff6719; }
     /* the icons have no letters to swap, so they break up through a mosaic filter, a coarser block per level */
-    .social-link[data-res="10"] svg { filter:url(#px1); }
-    .social-link[data-res="20"] svg { filter:url(#px2); }
-    .social-link[data-res="35"] svg { filter:url(#px3); }
-    .social-link[data-res="50"] svg { filter:url(#px4); }
-    .social-link[data-res="70"] svg { filter:url(#px5); }
+    /* icons stay crisp at the floor (10) and start breaking up from the next step */
+    .social-link[data-res="20"] svg { filter:url(#px1); }
+    .social-link[data-res="35"] svg { filter:url(#px2); }
+    .social-link[data-res="50"] svg { filter:url(#px3); }
+    .social-link[data-res="70"] svg { filter:url(#px4); }
     .social-link[data-res="100"] svg { filter:url(#px6); }
 
     /* ── the ticker: everything live, one line snaking clockwise around the
@@ -771,7 +771,8 @@ function getAmplitude() {
 
 // ── RESOLUTION ──
 // Kuronuri's seven levels, read as one dial: index 0 is the clean serif, 6
-// the coarsest bitmap. The page spends it on a single idea, everywhere:
+// the coarsest bitmap. Nothing rests at 0: the floor is level 10, a faint
+// stair-step on the edges, so the page never reads as a plain book serif. The page spends it on a single idea, everywhere:
 // fidelity follows attention. What the pointer is near comes into focus.
 // What a record knocks breaks up and heals back a step at a time. What
 // nobody has looked at in a while drifts toward low-res, and comes back in a
@@ -779,17 +780,18 @@ function getAmplitude() {
 // resolution than finished work, and the words the bio argues against are set
 // as a copy of a copy.
 const RES = [0,10,20,35,50,70,100];
-const resIdx = v => Math.max(0, RES.indexOf(+v));
+const RES_FLOOR = 1;
+const resIdx = v => Math.max(RES_FLOOR, RES.indexOf(+v));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
 // How far a piece of text may break up depends on its size: small print
-// (labels, dates, the numbers) is never pixelated, so it always reads; medium
+// (labels, dates, the numbers) stays at the floor, so it always reads; medium
 // text (titles, descriptions, the second beat) only ever goes a step or two;
 // large display type gets the whole range.
-const RES_SMALL = 14, RES_MEDIUM = 23, MEDIUM_CAP = 2;
-const capForSize = px => px <= RES_SMALL ? 0 : px <= RES_MEDIUM ? MEDIUM_CAP : 6;
+const RES_SMALL = 14, RES_MEDIUM = 23, MEDIUM_CAP = 3;
+const capForSize = px => px <= RES_SMALL ? RES_FLOOR : px <= RES_MEDIUM ? MEDIUM_CAP : 6;
 function setRes(el, i){
   if (el._cap == null) el._cap = capForSize(parseFloat(getComputedStyle(el).fontSize) || 17);
-  i = Math.max(0, Math.min(el._cap, Math.round(i)));
+  i = Math.max(RES_FLOOR, Math.min(el._cap, Math.round(i)));
   if (el._res === i) return;
   el._res = i; el.dataset.res = RES[i];
 }
@@ -1049,7 +1051,7 @@ let markGeo = [];
 function measureMark(){ markGeo = markLetters.map(s => { const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }); }
 // ── THE EDGE ──
 // Everything round the edge (the name, the time, headphones, the switches,
-// listen, the social icons, and each word of the ticker) reacts to a carried record the way
+// listen, the social icons, each word of the ticker and the dot leading it) reacts to a carried record the way
 // the headline does: it breaks up and takes the record's colour, but holds
 // its place. Small print joins in here even though it's otherwise kept sharp.
 const edgeEls = [...['#place','#headphones','#mute-btn','#theme-btn','#listen-btn'].map(q => document.querySelector(q)), ...document.querySelectorAll('.social-link')].filter(Boolean);
@@ -1069,6 +1071,7 @@ function knockPlace(){
   m.tint = getComputedStyle(document.documentElement).getPropertyValue(RECORD_HUES[Math.floor(Math.random() * 5)]).trim();
 }
 function centreOf(el){
+  if (el === snake.head) return { x: +el.getAttribute('cx'), y: +el.getAttribute('cy') };
   if (el.ownerSVGElement) {             // a ticker word: the middle letter, wherever the tape has carried it
     const n = el.getNumberOfChars(); if (!n) return null;
     try { const p = el.getStartPositionOfChar(n >> 1); return { x: p.x, y: p.y }; } catch (e) { return null; }
@@ -1078,7 +1081,7 @@ function centreOf(el){
 }
 function updateEdge(now){
   const R = 240 + magnetPower * 60, near = magnetPos && magnetStrength > 0.01;
-  const els = [...markLetters, ...edgeEls, ...snake.words];
+  const els = [...markLetters, ...edgeEls, ...snake.words, snake.head];   // the head is a dot: it only takes the colour
   for (const el of els) {
     const m = edgeOf(el);
     let knock = 0, g = null;
