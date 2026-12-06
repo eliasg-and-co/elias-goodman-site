@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Elias Goodman</title>
-  <link rel="preload" href="fonts/kuronuri/kuronuri-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/kuronuri/kuronuri-35-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* Kuronuri (lihbr, OFL; built on MCKL's Redaction): one serif drawn at
        seven resolutions, 0 = clean, 100 = a low-res bitmap of itself. Every
@@ -49,9 +49,10 @@
       --built-stroke:#a6862a;  --built-bg:#f8f3e6;   --built-border:#e0cd94;
       /* the three type roles, as doux-v3/tokens/css/typography.css and DESIGN.md:
          display = headings only, text = everything you read or press, data = live numbers only */
+      /* resting levels: display type at 10, reading sizes at 35 (see RESOLUTION) */
       --font-display:'Kuronuri 10',Georgia,serif;
-      --font-text:'Kuronuri 10',Georgia,serif;
-      --font-data:'Kuronuri 10',Georgia,serif;
+      --font-text:'Kuronuri 35',Georgia,serif;
+      --font-data:'Kuronuri 35',Georgia,serif;
       --rule:1.5px;
       --gutter:56px; --top:40px;
       --headline-top:140px;
@@ -190,11 +191,11 @@
     .social-link[aria-label="TikTok"]:hover svg    { fill:var(--ink); }
     .social-link[aria-label="Substack"]:hover svg  { fill:#ff6719; }
     /* the icons have no letters to swap, so they break up through a mosaic filter, a coarser block per level */
-    /* icons stay crisp at the floor (10) and start breaking up from the next step */
-    .social-link[data-res="20"] svg { filter:url(#px1); }
-    .social-link[data-res="35"] svg { filter:url(#px2); }
-    .social-link[data-res="50"] svg { filter:url(#px3); }
-    .social-link[data-res="70"] svg { filter:url(#px4); }
+    .social-link[data-res="10"] svg { filter:url(#px1); }
+    .social-link[data-res="20"] svg { filter:url(#px2); }
+    .social-link[data-res="35"] svg { filter:url(#px3); }
+    .social-link[data-res="50"] svg { filter:url(#px4); }
+    .social-link[data-res="70"] svg { filter:url(#px5); }
     .social-link[data-res="100"] svg { filter:url(#px6); }
 
     /* ── the ticker: everything live, one line snaking clockwise around the
@@ -771,8 +772,11 @@ function getAmplitude() {
 
 // ── RESOLUTION ──
 // Kuronuri's seven levels, read as one dial: index 0 is the clean serif, 6
-// the coarsest bitmap. Nothing rests at 0: the floor is level 10, a faint
-// stair-step on the edges, so the page never reads as a plain book serif. The page spends it on a single idea, everywhere:
+// the coarsest bitmap. Nothing rests at 0, so the page never reads as a
+// plain book serif. Kuronuri's pixel grid scales with the em, so one level
+// looks coarser on big type than small: display type rests at 10, and
+// everything 23px and under rests at 35, where the stair-step first shows
+// at reading sizes. The page spends it on a single idea, everywhere:
 // fidelity follows attention. What the pointer is near comes into focus.
 // What a record knocks breaks up and heals back a step at a time. What
 // nobody has looked at in a while drifts toward low-res, and comes back in a
@@ -780,18 +784,19 @@ function getAmplitude() {
 // resolution than finished work, and the words the bio argues against are set
 // as a copy of a copy.
 const RES = [0,10,20,35,50,70,100];
-const RES_FLOOR = 1;
-const resIdx = v => Math.max(RES_FLOOR, RES.indexOf(+v));
+const resIdx = v => Math.max(0, RES.indexOf(+v));
 const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)');
 // How far a piece of text may break up depends on its size: small print
-// (labels, dates, the numbers) stays at the floor, so it always reads; medium
-// text (titles, descriptions, the second beat) only ever goes a step or two;
+// (labels, dates, the numbers) stays at its floor, so it always reads; medium
+// text (titles, descriptions, the second beat) only ever goes a step past it;
 // large display type gets the whole range.
-const RES_SMALL = 14, RES_MEDIUM = 23, MEDIUM_CAP = 3;
-const capForSize = px => px <= RES_SMALL ? RES_FLOOR : px <= RES_MEDIUM ? MEDIUM_CAP : 6;
+const RES_SMALL = 14, RES_MEDIUM = 23, TEXT_FLOOR = 3, DISPLAY_FLOOR = 1, MEDIUM_CAP = 4;
+const floorForSize = px => px <= RES_MEDIUM ? TEXT_FLOOR : DISPLAY_FLOOR;
+const capForSize = px => px <= RES_SMALL ? TEXT_FLOOR : px <= RES_MEDIUM ? MEDIUM_CAP : 6;
 function setRes(el, i){
   if (el._cap == null) el._cap = capForSize(parseFloat(getComputedStyle(el).fontSize) || 17);
-  i = Math.max(RES_FLOOR, Math.min(el._cap, Math.round(i)));
+  if (el._floor == null) el._floor = floorForSize(parseFloat(getComputedStyle(el).fontSize) || 17);
+  i = Math.max(el._floor, Math.min(el._cap, Math.round(i)));
   if (el._res === i) return;
   el._res = i; el.dataset.res = RES[i];
 }
@@ -915,7 +920,7 @@ function buildWords(head, margin, maxW, homeTop) {
       const gen = GENERATIONS[word] || 0;   // scaled into the cap, so the generations still step
       const base = gen && Math.max(1, Math.round(gen * cap / 6));
       out.push({ text: word, homeX: x, homeY: y, x: x, y: y, vx: 0, vy: 0, hot: false, st: st,
-                 w: bctx.measureText(word).width, base, res: base, cap, seed: Math.random(), hold: 0, tint: null, keep: KEEP.has(word) });
+                 w: bctx.measureText(word).width, base, res: base, cap, floor: floorForSize(st.size), seed: Math.random(), hold: 0, tint: null, keep: KEEP.has(word) });
       x += ww;
     }
     y += st.lh * 0.25;            // descenders of the last line
@@ -1024,7 +1029,7 @@ function updateWords(onset, now) {
     if (onset > 0.02) target += (onset - 0.02) * 40 * word.seed * word.seed;
     if (now < word.hold) target = Math.max(target, word.res);
     word.res = ease(word.res, Math.min(word.cap, target));
-    const lvl = Math.round(word.res);
+    const lvl = Math.max(word.floor, Math.round(word.res));
     if (word.kres < 0.5) word.tint = null;
 
     const f = word.st.fonts[lvl];
@@ -1058,7 +1063,7 @@ const edgeEls = [...['#place','#headphones','#mute-btn','#theme-btn','#listen-bt
 const edgeState = new Map();
 function edgeOf(el){
   let m = edgeState.get(el);
-  if (!m) { m = { res: 0, kres: 0, seed: Math.random(), hold: 0, tint: null, pulse: 0 }; el._cap = 6; edgeState.set(el, m); }
+  if (!m) { m = { res: 0, kres: 0, seed: Math.random(), hold: 0, tint: null, pulse: 0 }; el._cap = 6; if (el.classList.contains('social-link')) el._floor = 0; edgeState.set(el, m); }
   return m;
 }
 markLetters.forEach((s, i) => edgeState.set(s, Object.assign(markState[i], { kres: 0, tint: null, pulse: 0, drifts: true })));
