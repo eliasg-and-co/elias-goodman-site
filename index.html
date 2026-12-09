@@ -139,10 +139,11 @@
     #drop-zone.ready  { border-color:var(--ink); background:var(--hl); transform:translate(-50%,-50%) scale(1.04); }
     #drop-zone.locked { border-color:var(--ink); }
     /* the zone's two steps: the first sits top centre, the second bottom centre */
-    .zone-label { position:absolute; inset:0; font-size:11px; color:var(--ink-muted); text-align:center; line-height:1.35; user-select:none; transition:opacity .2s; }
-    .zone-top, .zone-bottom { position:absolute; left:50%; transform:translateX(-50%); width:72%; }
-    .zone-top { top:17%; }
-    .zone-bottom { bottom:17%; }
+    .zone-label { position:absolute; inset:0; user-select:none; transition:opacity .2s; }
+    /* the words run along the ring: the first step over the top, the second
+       under the bottom, both upright. Sizes are in the 210-unit viewBox. */
+    .zone-label svg { display:block; width:100%; height:100%; overflow:visible; }
+    .zone-label text { font-family:var(--font-text); font-size:11px; fill:var(--ink-muted); }
 
     .icon { position:absolute; width:92px; display:flex; flex-direction:column; align-items:center; gap:10px; user-select:none; z-index:5; opacity:0; animation:fi .65s var(--ease-glide) .35s forwards; -webkit-tap-highlight-color:transparent; }
     @media (hover:none) { .icon { cursor:pointer; } }
@@ -195,6 +196,9 @@
     .social-link[aria-label="TikTok"]:hover svg    { fill:var(--ink); }
     .social-link[aria-label="Substack"]:hover svg  { fill:#ff6719; }
     /* the icons have no letters to swap, so they break up through a mosaic filter, a coarser block per level */
+    .icon-circle svg[data-res="10"] { filter:url(#px1); } .icon-circle svg[data-res="20"] { filter:url(#px2); }
+    .icon-circle svg[data-res="35"] { filter:url(#px3); } .icon-circle svg[data-res="50"] { filter:url(#px4); }
+    .icon-circle svg[data-res="70"] { filter:url(#px5); } .icon-circle svg[data-res="100"] { filter:url(#px6); }
     .social-link[data-res="10"] svg { filter:url(#px1); }
     .social-link[data-res="20"] svg { filter:url(#px2); }
     .social-link[data-res="35"] svg { filter:url(#px3); }
@@ -310,8 +314,7 @@
       #top { grid-template-columns:1fr auto; }
       #stage { --cx:50%; --cy:calc(50% + 24px); --ring-r:min(33vw,19svh); }
       #drop-zone { width:104px; height:104px; }
-      .zone-label { font-size:10px; }
-      .zone-top { top:14%; } .zone-bottom { bottom:14%; }
+      .zone-label text { font-size:17px; }   /* ~8.5px on the 104px ring */
       .icon-label { font-size:17px; }
       #hero-below { bottom:34px; gap:24px; }
       .listen { font-size:19px; }
@@ -340,7 +343,7 @@
   </div>
 </header>
 <div id="stage">
-  <div id="drop-zone"><div class="zone-label mono" id="zone-label"><span class="zone-top">drag icons around the page</span><span class="zone-bottom">then drag here to open</span></div></div>
+  <div id="drop-zone"><div class="zone-label" id="zone-label"><svg viewBox="0 0 210 210" aria-hidden="true"><path id="zone-arc-top" d="M22 105A83 83 0 0 1 188 105" fill="none"/><path id="zone-arc-bottom" d="M13 105A92 92 0 0 0 197 105" fill="none"/><text><textPath href="#zone-arc-top" startOffset="50%" text-anchor="middle"><tspan>drag</tspan> <tspan>icons</tspan> <tspan>around</tspan> <tspan>the</tspan> <tspan>page</tspan></textPath></text><text><textPath href="#zone-arc-bottom" startOffset="50%" text-anchor="middle"><tspan>then</tspan> <tspan>drag</tspan> <tspan>here</tspan> <tspan>to</tspan> <tspan>open</tspan></textPath></text></svg><span class="sr-only">drag icons around the page, then drag here to open</span></div></div>
   <div class="icon" id="icon-writing" data-target="overlay-writing" role="button" tabindex="0" aria-label="writing">
     <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
     <div class="icon-label">writing</div>
@@ -1064,11 +1067,15 @@ function measureMark(){ markGeo = markLetters.map(s => { const r = s.getBounding
 // listen, the social icons, each word of the ticker and the dot leading it) reacts to a carried record the way
 // the headline does: it breaks up and takes the record's colour, but holds
 // its place. Small print joins in here even though it's otherwise kept sharp.
+// So do the records left lying about (label, glyph and ring) and each word
+// running round the drop zone: everything but the record in your hand.
 const edgeEls = [...['#place','#headphones','#mute-btn','#theme-btn','#listen-btn'].map(q => document.querySelector(q)), ...document.querySelectorAll('.social-link')].filter(Boolean);
+const zoneWords = [...document.querySelectorAll('#zone-label tspan')];
+const recordParts = [...document.querySelectorAll('.icon')].flatMap(icon => [icon.querySelector('.icon-label'), icon.querySelector('.icon-circle svg')]);
 const edgeState = new Map();
 function edgeOf(el){
   let m = edgeState.get(el);
-  if (!m) { m = { res: 0, kres: 0, seed: Math.random(), hold: 0, tint: null, pulse: 0 }; el._cap = 6; if (el.classList.contains('social-link')) el._floor = 0; edgeState.set(el, m); }
+  if (!m) { m = { res: 0, kres: 0, seed: Math.random(), hold: 0, tint: null, pulse: 0 }; el._cap = 6; if (el.classList.contains('social-link') || el.closest('.icon-circle')) el._floor = 0; edgeState.set(el, m); }
   return m;
 }
 markLetters.forEach((s, i) => edgeState.set(s, Object.assign(markState[i], { kres: 0, tint: null, pulse: 0, drifts: true })));
@@ -1084,15 +1091,20 @@ function centreOf(el){
   if (el === snake.head) return { x: +el.getAttribute('cx'), y: +el.getAttribute('cy') };
   if (el.ownerSVGElement) {             // a ticker word: the middle letter, wherever the tape has carried it
     const n = el.getNumberOfChars(); if (!n) return null;
-    try { const p = el.getStartPositionOfChar(n >> 1); return { x: p.x, y: p.y }; } catch (e) { return null; }
+    try {                                // in screen space, so a word on the scaled drop-zone ring measures right too
+      const p = el.getStartPositionOfChar(n >> 1), ctm = el.ownerSVGElement.getScreenCTM();
+      if (!ctm) return { x: p.x, y: p.y };
+      return { x: ctm.a * p.x + ctm.c * p.y + ctm.e, y: ctm.b * p.x + ctm.d * p.y + ctm.f };
+    } catch (e) { return null; }
   }
   const r = el.getBoundingClientRect();
   return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
 }
 function updateEdge(now){
   const R = 240 + magnetPower * 60, near = magnetPos && magnetStrength > 0.01;
-  const els = [...markLetters, ...edgeEls, ...snake.words, snake.head];   // the head is a dot: it only takes the colour
+  const els = [...markLetters, ...edgeEls, ...snake.words, snake.head, ...zoneWords, ...recordParts];   // the head is a dot: it only takes the colour
   for (const el of els) {
+    if (dragging && dragging.contains(el)) continue;   // the carried record runs its own label (updateLabels)
     const m = edgeOf(el);
     let knock = 0, g = null;
     if (near && (g = centreOf(el))) {
@@ -1109,8 +1121,13 @@ function updateEdge(now){
       if (now < m.hold) t = Math.max(t, m.res);
     }
     if (el === listenBtn) t = Math.max(t, Math.min(4, listenFlash));
+    if (el._hoverRes) t = Math.max(t, el._hoverRes);   // a hovered record's label, held at 50
     m.res = ease(m.res, t); setRes(el, m.res);
     const col = m.tint && m.kres >= 1.5 ? m.tint : '';
+    if (el.closest('.icon-circle')) {              // a record's glyph: stain the stroke and its ring
+      if (el.style.stroke !== col) { el.style.stroke = col; el.parentElement.style.borderColor = col; }
+      continue;
+    }
     if (el.classList.contains('social-link')) {    // an icon: stain the glyph, and bring it up from its resting fade
       const svg = el.firstElementChild;
       if (svg.style.fill !== col) { svg.style.fill = col; el.style.opacity = col ? '1' : ''; }
@@ -1140,8 +1157,9 @@ document.querySelectorAll('.icon').forEach(icon => {
   const lbl = icon.querySelector('.icon-label');
   // hovering a record breaks its label up to level 50 and holds it there;
   // leaving lets it heal back down a step at a time
-  icon.addEventListener('mouseenter', () => { if (!dragging) { clearTimeout(lbl._dev); setRes(lbl, resIdx(50)); } });
-  icon.addEventListener('mouseleave', () => { if (!dragging) develop([lbl], { from: resIdx(50), step: 45 }); });
+  // (the edge loop applies it, and eases it back down once the pointer leaves)
+  icon.addEventListener('mouseenter', () => { if (!dragging) lbl._hoverRes = resIdx(50); });
+  icon.addEventListener('mouseleave', () => { lbl._hoverRes = 0; });
 });
 
 // ── LISTEN ──
