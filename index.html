@@ -1133,9 +1133,29 @@ function updateEdge(now){
       if (svg.style.fill !== col) { svg.style.fill = col; el.style.opacity = col ? '1' : ''; }
       continue;
     }
-    const prop = el.ownerSVGElement ? 'fill' : 'color';
+    // listen is a filled disc: the colour goes on the disc, its word keeps the ground
+    const prop = el === listenBtn ? 'backgroundColor' : el.ownerSVGElement ? 'fill' : 'color';
     if (el.style[prop] !== col) el.style[prop] = col;
   }
+  updateZoneRing();
+}
+
+// The drop zone's ring takes a carried record's colour as it comes close,
+// measured from the ring itself rather than its centre, so picking a record
+// up from its home doesn't light it; only heading for it does.
+const dropZoneEl = document.getElementById('drop-zone');
+const zoneRing = { kres: 0 };
+function updateZoneRing(){
+  let knock = 0;
+  if (magnetPos && magnetStrength > 0.01 && dragTint) {
+    const r = dropZoneEl.getBoundingClientRect(), c = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    const gap = Math.max(0, Math.hypot(magnetPos.x - c.x, magnetPos.y - c.y) - r.width / 2);
+    const inf = Math.max(0, 1 - gap / 160);
+    knock = 6 * inf * inf * magnetStrength;
+  }
+  zoneRing.kres = ease(zoneRing.kres, knock);
+  const col = zoneRing.kres >= 1.5 && dragTint ? dragTint : '';
+  if (dropZoneEl.style.borderColor !== col) dropZoneEl.style.borderColor = col;
 }
 
 // ── RECORD LABELS ──
