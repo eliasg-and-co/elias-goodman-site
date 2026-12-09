@@ -138,7 +138,11 @@
     #drop-zone.active { border-color:color-mix(in srgb,var(--ink) 40%,transparent); }
     #drop-zone.ready  { border-color:var(--ink); background:var(--hl); transform:translate(-50%,-50%) scale(1.04); }
     #drop-zone.locked { border-color:var(--ink); }
-    .zone-label { font-size:11px; color:var(--ink-muted); text-align:center; line-height:1.6; user-select:none; transition:opacity .2s; }
+    /* the zone's two steps: the first sits top centre, the second bottom centre */
+    .zone-label { position:absolute; inset:0; font-size:11px; color:var(--ink-muted); text-align:center; line-height:1.35; user-select:none; transition:opacity .2s; }
+    .zone-top, .zone-bottom { position:absolute; left:50%; transform:translateX(-50%); width:72%; }
+    .zone-top { top:17%; }
+    .zone-bottom { bottom:17%; }
 
     .icon { position:absolute; width:92px; display:flex; flex-direction:column; align-items:center; gap:10px; user-select:none; z-index:5; opacity:0; animation:fi .65s var(--ease-glide) .35s forwards; -webkit-tap-highlight-color:transparent; }
     @media (hover:none) { .icon { cursor:pointer; } }
@@ -307,6 +311,7 @@
       #stage { --cx:50%; --cy:calc(50% + 24px); --ring-r:min(33vw,19svh); }
       #drop-zone { width:104px; height:104px; }
       .zone-label { font-size:10px; }
+      .zone-top { top:14%; } .zone-bottom { bottom:14%; }
       .icon-label { font-size:17px; }
       #hero-below { bottom:34px; gap:24px; }
       .listen { font-size:19px; }
@@ -335,7 +340,7 @@
   </div>
 </header>
 <div id="stage">
-  <div id="drop-zone"><div class="zone-label mono" id="zone-label">drag here<br>to open</div></div>
+  <div id="drop-zone"><div class="zone-label mono" id="zone-label"><span class="zone-top">drag icons around the page</span><span class="zone-bottom">then drag here to open</span></div></div>
   <div class="icon" id="icon-writing" data-target="overlay-writing" role="button" tabindex="0" aria-label="writing">
     <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
     <div class="icon-label">writing</div>
@@ -1119,8 +1124,8 @@ function updateEdge(now){
 // ── RECORD LABELS ──
 // A record's label smears with how fast it's being thrown and comes into
 // focus as it nears the zone (medium text, so only a step or two). Hovering a
-// record refreshes its label from coarse to clean. The zone's own label is
-// small print and stays sharp.
+// record holds its label at level 50. The zone's own label is small print
+// and stays at its floor.
 let dragSpeed = 0, lastDragX = 0, lastDragY = 0;
 function updateLabels(){
   if (dragging) {
@@ -1133,7 +1138,10 @@ function updateLabels(){
 }
 document.querySelectorAll('.icon').forEach(icon => {
   const lbl = icon.querySelector('.icon-label');
-  icon.addEventListener('mouseenter', () => { if (!dragging) develop([lbl], { from: 4, step: 45 }); });
+  // hovering a record breaks its label up to level 50 and holds it there;
+  // leaving lets it heal back down a step at a time
+  icon.addEventListener('mouseenter', () => { if (!dragging) { clearTimeout(lbl._dev); setRes(lbl, resIdx(50)); } });
+  icon.addEventListener('mouseleave', () => { if (!dragging) develop([lbl], { from: resIdx(50), step: 45 }); });
 });
 
 // ── LISTEN ──
