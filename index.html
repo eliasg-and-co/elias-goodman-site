@@ -738,8 +738,18 @@ function draw(ms) {
     Jit:quiet_ ? 0 : live * lead_ * .2, Tick:Math.floor(beat) % 97, Turn:over(beat), Tear:quiet_ ? 0 : live * ease('tear', levels.kick, dt, levels.kick > (eased.tear || 0) ? .1 : .26) * K.kick.pull, Kick:Math.floor(beat) % 97,
     Wet:wet_ ? slide(reading.amount, NIGHT[wet_].from, K[wet_].density) : 0, Fall:wet_ === 'snow' ? 2 : 1, WetOn:ease('wet', wet_ && shaping('rain') ? 1 : 0, dt)
   }, cell = phone.matches ? 8 : 9;
-  if (near) Glyphs.draw(w, h, look, cell, phone.matches ? 18 : 26);
+  if (near) { Glyphs.draw(w, h, look, cell, phone.matches ? 18 : 26); matchBar(ms); }
   if (sideOn && side) side.draw(sideEl.clientWidth, sideEl.clientHeight, { ...look, ...NIGHT.side }, cell, 1);
+}
+// Where Safari paints its own strip behind the clock (iOS 18 and before) the photo can't show through, so the strip takes the colour of
+// the photo's top edge. Read just after a draw, while the canvas still holds it
+const bar = document.querySelector('meta[name=theme-color]'), ground = bar.content, dab = Object.assign(document.createElement('canvas'), { width:16, height:4 }).getContext('2d', { willReadFrequently:true });
+let barAt = 0;
+function matchBar(ms) {
+  if (!phone.matches || !canvas.clientHeight || (!still.matches && ms - barAt < 500)) return; barAt = ms;
+  const k = canvas.height / canvas.clientHeight; dab.drawImage(canvas, 0, $('over').offsetTop * k, canvas.width, 16 * k, 0, 0, 16, 4);
+  const d = dab.getImageData(0, 0, 16, 4).data, sum = [0, 0, 0]; for (let i = 0; i < d.length; i++) if (i % 4 < 3) sum[i % 4] += d[i];
+  bar.content = 'rgb(' + sum.map(v => Math.round(v / 64)).join() + ')';
 }
 todaysPhoto(); requestAnimationFrame(draw);
 new IntersectionObserver(([e]) => { near = e.isIntersecting; }).observe($('night'));
@@ -832,6 +842,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWork();
 function route(first) {
   const el = location.hash.length > 1 && document.querySelector('main section' + CSS.escape(location.hash).replace(/^\\#/, '#')), root = document.documentElement, was = root.classList.contains('about');
   root.classList.toggle('about', !!el); document.title = el ? 'about, Elias Goodman' : 'Elias Goodman';
+  if (el) bar.content = ground; else { barAt = -1e4; stillKey = ''; }     // back on the night: draw and match again at once
   if (!el) {
     closeWork(); document.querySelectorAll('.built-item.previewing').forEach(closePreview);
     if (location.href.includes('#')) history.replaceState(null, '', location.pathname + location.search);
