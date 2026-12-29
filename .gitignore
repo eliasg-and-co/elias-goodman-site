@@ -7,3 +7,6 @@
 # raw camera/screen captures before trim+loudnorm+transcode; only the
 # processed previews/*.mp4 output needs to reach the deploy
 visual-assets/
+
+# licensed typeface, unused by the site: local only, never public
+fonts/ABCAreal-*
