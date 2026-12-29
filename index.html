@@ -2,211 +2,292 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f0e10">
   <title>Elias Goodman</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/kuronuri/kuronuri-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/kuronuri/kuronuri-35-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family:'Kuronuri 10'; src:url('fonts/kuronuri/kuronuri-10-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 10'; src:url('fonts/kuronuri/kuronuri-10-latin-700-normal.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 20'; src:url('fonts/kuronuri/kuronuri-20-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 50'; src:url('fonts/kuronuri/kuronuri-50-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 70'; src:url('fonts/kuronuri/kuronuri-70-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 100'; src:url('fonts/kuronuri/kuronuri-100-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 35'; src:url('fonts/kuronuri/kuronuri-35-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Kuronuri 35'; src:url('fonts/kuronuri/kuronuri-35-latin-700-normal.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     :root {
-      --bg:#f4f1ec; --bg2:#ece8e1;
-      --ink:#1c1917; --ink-mid:#6b6560;
-      --ink-light:#b5afa8; --ink-faint:#ddd8d0;
-      --writing-stroke:#4a6fa5; --writing-bg:#edf1f8; --writing-border:#c2d0e8;
-      --doux-stroke:#3d7a5a;   --doux-bg:#edf5f0;    --doux-border:#b8d9c8;
-      --music-stroke:#c4612a;  --music-bg:#f8f0ea;   --music-border:#e8c4a8;
-      --contact-stroke:#7c5ca8;--contact-bg:#f3eff8; --contact-border:#d4c4e8;
-      --built-stroke:#5c6670;  --built-bg:#eef0f2;   --built-border:#ccd3d9;
-      --serif:'Fraunces',Georgia,serif;
-      --mono:'Syne','Arial',sans-serif;
+      color-scheme:dark;
+      --ground:#1f0e10; --ink:#f4f0e8; --ink-muted:#c9b9ae; --groove:#4a3032; --night:#150809; --listen-hover:#e0d6c9;
+      --paper:#F5F2EF; --ink-maroon:#4A1013;
+      --air:#f4f0e8; --wind:#96aac8; --trains:#e0a050; --sun:#ffd76a; --rain:#8fc0b4;
+      --font-display:'Kuronuri 10',Georgia,serif; --font-text:'Kuronuri 35',Georgia,serif;
+      --rule:1.5px; --radius-control:6px; --dur-press:.09s; --ease-glide:cubic-bezier(.22,1,.36,1);
+      --pad:max(clamp(32px,3.2vw,72px), env(safe-area-inset-left));
     }
-    html.dark {
-      --bg:#14120f; --bg2:#1e1c18;
-      --ink:#e8e4dc; --ink-mid:#9b9590;
-      --ink-light:#4a4742; --ink-faint:#2a2825;
-      --writing-bg:#1a2030; --writing-border:#2a3a55;
-      --doux-bg:#182820;    --doux-border:#2a4a38;
-      --music-bg:#2a1810;   --music-border:#4a2a18;
-      --contact-bg:#201828; --contact-border:#3a2848;
-      --built-bg:#1a1d20;    --built-border:#31383f;
-    }
-    html,body { width:100%; height:100%; overflow:hidden; background:var(--bg); font-family:var(--serif); color:var(--ink); transition:background .6s ease,color .6s ease; }
-    body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); }
+    html { background:var(--ground); scroll-behavior:smooth; scroll-padding-top:72px; -webkit-text-size-adjust:100%; }
+    body { background:var(--ground); color:var(--ink); font:17px/1.45 var(--font-text); -webkit-font-smoothing:antialiased; overflow-x:clip; }
+    a { color:inherit; text-underline-offset:3px; text-decoration-thickness:1px; }
+    button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+    .hug { display:inline-flex; align-items:center; min-height:44px; }
 
-    @media (hover:hover) and (pointer:fine) {
-      body { cursor:none; }
-      #cursor { position:fixed; width:8px; height:8px; background:var(--ink); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:difference; }
-      #cursor.hovering { width:24px; height:24px; background:transparent; border:1.5px solid var(--ink-mid); }
-      #cursor.dragging { width:10px; height:10px; background:var(--ink-mid); }
-    }
-    @media (hover:none) { #cursor { display:none!important; } }
+    /* ── the night: one screen, press anywhere ── */
+    #night { position:relative; min-height:100vh; min-height:100svh; display:flex; overflow:hidden; }
+    #glyphs { position:absolute; inset:0; width:100%; height:100%; }
+    #press { position:absolute; inset:0; width:100%; }
+    #press:focus-visible { outline-offset:-8px; }
+    #over { position:relative; flex:1; min-width:0; padding:max(28px, env(safe-area-inset-top)) var(--pad) max(20px, env(safe-area-inset-bottom)); display:flex; flex-direction:column; justify-content:space-between; gap:20px; pointer-events:none; }
+    #over button, #over a { pointer-events:auto; }
+    #top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 16px; }
+    #where { display:flex; flex-direction:column; align-items:flex-end; }
+    #locate { min-height:44px; margin:-6px 0 -10px; opacity:0; visibility:hidden; transition:opacity .8s, visibility .8s; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+    #locate.here { opacity:1; visibility:visible; }
+    #note { text-align:right; font-size:15px; margin-top:6px; }
+    #note:empty { display:none; }
+    #place, #note, #score, #quiet { font-variant-numeric:tabular-nums; }
+    h1 { font-family:var(--font-display); font-weight:400; font-size:clamp(40px,min(6.6vw,13.5vh),168px); line-height:1; letter-spacing:-.02em; overflow-wrap:break-word; max-width:10.5em; transition:color .9s; }
+    /* the lines never rebreak: when the song starts the top row makes room, and "ing" comes up out of the picture along a
+       wide soft edge, i first. The padding only gives the g space, so nothing trims it */
+    #head > span { display:block; } #when { white-space:nowrap; }
+    #ing { display:inline-block; width:0; visibility:hidden; transition:width .6s cubic-bezier(.45,0,.2,1) .2s, visibility 0s .8s; }
+    #ing i { font-style:normal; display:inline-block; padding:.35em .4em .35em .1em; margin:-.35em -.4em -.35em -.1em; -webkit-mask:linear-gradient(to right,#000 34%,transparent 58%) 100% 0/300% 100% no-repeat; mask:linear-gradient(to right,#000 34%,transparent 58%) 100% 0/300% 100% no-repeat; transition:-webkit-mask-position .55s cubic-bezier(.3,0,.6,1), mask-position .55s cubic-bezier(.3,0,.6,1); }
+    #head.playing #ing { width:var(--ing,1.4em); visibility:visible; transition:width .7s cubic-bezier(.35,0,.15,1), visibility 0s; }
+    #head.playing #ing i { -webkit-mask-position:0 0; mask-position:0 0; transition:-webkit-mask-position .95s cubic-bezier(.3,.25,.45,1), mask-position .95s cubic-bezier(.3,.25,.45,1); }
+    #sub { font-size:clamp(20px,min(1.5vw,3vh),30px); line-height:1.35; margin-top:20px; max-width:26em; min-height:2.7em; white-space:pre-line; }
+    #layers { display:flex; flex-direction:column; align-items:flex-start; }
+    /* the conditions are lines of type, no boxes. The mark in front is the glyphs, moving with that part of the song */
+    .layer { min-height:44px; display:flex; align-items:center; gap:.45em; font-size:clamp(19px,min(1.4vw,2.7vh),28px); line-height:1.2; text-align:left; }
+    .layer[hidden] { display:none; }
+    .layer i { font:700 .8em/1 ui-monospace,Menlo,Consolas,monospace; width:4ch; white-space:pre; color:var(--hue); }
+    .layer .is-plain, .layer .is-off { display:none; }
+    .layer[data-state="plain"] .is-plain, .layer[data-state="off"] .is-off { display:inline; font-size:15px; }
+    .layer .is-on { text-decoration:underline 1px; text-underline-offset:.26em; } .layer[data-state="off"] .is-on { text-decoration:underline line-through 1px; }     /* underlined: these can be pressed */
+    @media (hover:hover) { .layer:hover .is-on { text-decoration-thickness:2px; } }
+    #score, #quiet { font-size:15px; }
+    #quiet { margin-top:12px; }
+    #quiet:empty, #score:empty { display:none; }
+    #foot { display:flex; justify-content:space-between; align-items:flex-end; gap:0 24px; }
+    #links { display:flex; flex:none; margin:0 -12px 0 0; font-size:clamp(17px,min(1.25vw,2.4vh),24px); }     /* the same space either side of every word */
+    #links a { min-height:44px; padding:0 12px; display:flex; align-items:center; text-decoration:none; }
+    @media (hover:hover) { #links a:hover { text-decoration:underline; } }
 
-    #stage { position:fixed; inset:0; z-index:1; }
-    .corners { position:absolute; inset:0; pointer-events:none; opacity:0.1; }
+    /* two views in one page, so the song carries on between them: the night, and about */
+    html:not(.about) main, html:not(.about) #sound, html:not(.about) #work-tab, .about #night { display:none; }
+    main :is(section):focus { outline:none; }
+    #home { margin:max(14px, env(safe-area-inset-top)) var(--pad) 0; min-height:44px; } #home, #name { font-family:var(--font-display); font-size:clamp(27px,min(2.3vw,4.8vh),44px); line-height:1.1; letter-spacing:-.01em; }
 
-    #name-block { position:absolute; top:36px; left:48px; z-index:2; opacity:0; animation:fi .5s ease .05s forwards; }
-    .site-name { font-family:var(--serif); font-weight:300; font-style:italic; font-size:clamp(38px,5.5vw,72px); line-height:1; letter-spacing:-.02em; color:var(--ink); user-select:none; }
-    .site-tagline { font-family:var(--mono); font-size:8px; font-weight:400; letter-spacing:.2em; color:var(--ink-light); text-transform:uppercase; margin-top:9px; }
+    /* sound control on the about page */
+    #sound { position:fixed; z-index:100; top:max(12px, env(safe-area-inset-top)); right:var(--pad); width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:var(--ink); color:var(--ground); }
+    #sound svg { width:20px; height:20px; fill:currentColor; }
+    #sound:focus-visible { outline-color:var(--ink); }
 
-    #mute-btn { position:fixed; top:50px; right:48px; z-index:20; font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.2em; color:var(--ink-light); background:none; border:none; padding:4px 0; text-transform:uppercase; transition:color .2s; white-space:nowrap; opacity:0; animation:fi .5s ease .05s forwards; }
-    @media (hover:hover) and (pointer:fine) { #mute-btn { cursor:none; } }
-    @media (hover:none) { #mute-btn { cursor:pointer; right:24px; } }
-    #mute-btn:hover { color:var(--ink); }
-    #mute-btn.playing { color:var(--ink-mid); }
-    #mute-btn.playing::before { content:''; position:absolute; top:50%; left:-14px; transform:translateY(-50%); width:6px; height:6px; border-radius:50%; background:var(--music-stroke); animation:pulse 1.8s ease-in-out infinite; }
-    @keyframes pulse { 0%,100%{opacity:.3;transform:translateY(-50%) scale(0.8)} 50%{opacity:1;transform:translateY(-50%) scale(1.2)} }
-
-    #drop-zone { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:210px; height:210px; border:1.5px dashed var(--ink-light); border-radius:50%; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:3; transition:border-color .25s,background .25s,transform .25s; opacity:0; animation:fi .5s ease .2s forwards; }
-    #drop-zone.active { border-color:var(--ink-mid); background:color-mix(in srgb,var(--ink-faint) 40%,transparent); }
-    #drop-zone.ready  { border-color:var(--ink); border-style:solid; background:color-mix(in srgb,var(--ink-faint) 60%,transparent); transform:translate(-50%,-50%) scale(1.04); }
-    #drop-zone.locked { border-color:var(--ink); border-style:solid; background:color-mix(in srgb,var(--ink-faint) 40%,transparent); transform:translate(-50%,-50%); }
-    .zone-label { font-family:var(--mono); font-size:9px; font-weight:400; letter-spacing:.18em; color:var(--ink-light); text-transform:uppercase; text-align:center; line-height:1.8; user-select:none; transition:opacity .2s; }
-
-    .icon { position:absolute; width:92px; display:flex; flex-direction:column; align-items:center; gap:9px; user-select:none; z-index:5; opacity:0; animation:fi .5s ease .35s forwards; }
-    @media (hover:hover) and (pointer:fine) { .icon { cursor:none; } }
-    @media (hover:none) { .icon { cursor:pointer; } }
-    #icon-built    { top:11%; left:calc(50% - 46px); }
-    #icon-writing  { top:31%; left:11%; }
-    #icon-doux     { top:31%; right:11%; }
-    #icon-music    { top:57%; left:19%; }
-    #icon-contact  { top:57%; right:19%; }
-    .icon.in-zone  { position:fixed!important; z-index:6!important; pointer-events:none; }
-    .icon-circle { width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--ink-faint); background:var(--bg2); transition:transform .2s cubic-bezier(0.34,1.56,0.64,1),background .2s,border-color .2s; }
-    .icon-circle svg { width:26px; height:26px; stroke:var(--ink-light); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s; }
-    .icon-label { font-family:var(--mono); font-size:9px; font-weight:400; letter-spacing:.18em; color:var(--ink-light); text-transform:uppercase; text-align:center; transition:color .2s; }
-    #icon-writing:hover .icon-circle,#icon-writing.dragging-now .icon-circle { background:var(--writing-bg);border-color:var(--writing-border);transform:scale(1.08) rotate(-2deg); }
-    #icon-writing:hover .icon-circle svg,#icon-writing.dragging-now .icon-circle svg { stroke:var(--writing-stroke); }
-    #icon-writing:hover .icon-label { color:var(--writing-stroke); }
-    #icon-doux:hover .icon-circle,#icon-doux.dragging-now .icon-circle { background:var(--doux-bg);border-color:var(--doux-border);transform:scale(1.08) rotate(2deg); }
-    #icon-doux:hover .icon-circle svg,#icon-doux.dragging-now .icon-circle svg { stroke:var(--doux-stroke); }
-    #icon-doux:hover .icon-label { color:var(--doux-stroke); }
-    #icon-music:hover .icon-circle,#icon-music.dragging-now .icon-circle { background:var(--music-bg);border-color:var(--music-border);transform:scale(1.08) rotate(-2deg); }
-    #icon-music:hover .icon-circle svg,#icon-music.dragging-now .icon-circle svg { stroke:var(--music-stroke); }
-    #icon-music:hover .icon-label { color:var(--music-stroke); }
-    #icon-contact:hover .icon-circle,#icon-contact.dragging-now .icon-circle { background:var(--contact-bg);border-color:var(--contact-border);transform:scale(1.08) rotate(2deg); }
-    #icon-contact:hover .icon-circle svg,#icon-contact.dragging-now .icon-circle svg { stroke:var(--contact-stroke); }
-    #icon-contact:hover .icon-label { color:var(--contact-stroke); }
-    #icon-built:hover .icon-circle,#icon-built.dragging-now .icon-circle { background:var(--built-bg);border-color:var(--built-border);transform:scale(1.08) rotate(-2deg); }
-    #icon-built:hover .icon-circle svg,#icon-built.dragging-now .icon-circle svg { stroke:var(--built-stroke); }
-    #icon-built:hover .icon-label { color:var(--built-stroke); }
-    .icon.dragging-now { z-index:8; }
-
-    #bio-canvas-wrap { position:fixed; inset:0; z-index:4; opacity:0; animation:fi .5s ease .5s forwards; pointer-events:none; overflow:visible; }
-    canvas#bio-canvas { display:block; }
-
-    .overlay { display:none; position:fixed; inset:0; z-index:200; align-items:center; justify-content:center; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(8px); }
-    .overlay.open { display:flex; animation:oIn .25s ease; }
-    @keyframes oIn { from{opacity:0} to{opacity:1} }
-    .overlay-card { background:var(--bg); border:1px solid var(--ink-faint); width:min(500px,92vw); max-height:88vh; overflow-y:auto; box-shadow:3px 4px 0 var(--ink-faint); animation:cIn .25s ease; }
-    @keyframes cIn { from{transform:translateY(10px);opacity:0} to{transform:translateY(0);opacity:1} }
-    #overlay-doux .overlay-card { width:min(960px,96vw); max-height:94vh; }
-    .doux-embed { width:100%; height:70vh; min-height:400px; border:none; display:block; background:var(--ink); }
-    .overlay-header { display:flex; align-items:center; justify-content:space-between; padding:18px 22px 14px; border-bottom:1px solid var(--ink-faint); position:sticky; top:0; background:var(--bg); z-index:1; }
-    .overlay-title { font-family:var(--serif); font-style:italic; font-weight:300; font-size:22px; letter-spacing:-.01em; }
-    .overlay-close { font-family:var(--mono); font-size:8px; font-weight:400; color:var(--ink-light); background:none; border:none; letter-spacing:.12em; transition:color .15s; padding:4px 6px; cursor:pointer; }
-    .overlay-close:hover { color:var(--ink); }
-    .overlay-body { padding:22px; }
-    .essay-item { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:16px; padding:13px 0; border-bottom:1px solid var(--ink-faint); text-decoration:none; color:inherit; transition:all .15s; }
-    .essay-item:first-child { border-top:1px solid var(--ink-faint); }
-    .essay-title { font-family:var(--serif); font-size:16px; font-style:italic; font-weight:300; color:var(--ink-mid); transition:color .15s; letter-spacing:-.01em; }
-    .essay-item:hover .essay-title { color:var(--writing-stroke); }
-    .essay-date { font-family:var(--mono); font-size:8px; font-weight:400; color:var(--ink-light); letter-spacing:.1em; }
-    .built-item:hover .essay-title { color:var(--built-stroke); }
-    .built-desc { display:block; font-family:var(--mono); font-size:9px; font-weight:400; line-height:1.7; color:var(--ink-light); margin-top:4px; }
-    .doux-link { font-family:var(--mono); font-size:9px; font-weight:400; color:var(--doux-stroke); text-decoration:none; display:block; margin-top:14px; }
-    .doux-desc-text { font-family:var(--mono); font-size:9px; font-weight:400; line-height:1.9; color:var(--ink-mid); margin-top:8px; }
-    .music-track-item { display:grid; grid-template-columns:18px 1fr auto; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--ink-faint); }
-    .music-track-item:first-of-type { border-top:1px solid var(--ink-faint); margin-top:16px; }
-    .music-num { font-family:var(--mono); font-size:8px; font-weight:400; color:var(--ink-light); }
-    .music-name { font-family:var(--serif); font-style:italic; font-weight:300; font-size:16px; letter-spacing:-.01em; }
-    .music-status { font-family:var(--mono); font-size:8px; font-weight:400; color:var(--ink-light); letter-spacing:.1em; }
-    .contact-intro { font-family:var(--mono); font-size:9px; font-weight:400; line-height:1.9; color:var(--ink-mid); margin-bottom:16px; }
-    .contact-field { display:flex; flex-direction:column; gap:5px; margin-bottom:14px; }
-    .contact-field label { font-family:var(--mono); font-size:7px; font-weight:400; letter-spacing:.2em; color:var(--ink-light); text-transform:uppercase; }
-    .contact-field input,.contact-field textarea { background:var(--bg2); border:1px solid var(--ink-faint); padding:9px 11px; font-family:var(--serif); font-size:15px; font-weight:300; color:var(--ink); outline:none; resize:none; transition:border-color .15s; cursor:auto; }
-    .contact-field input:focus,.contact-field textarea:focus { border-color:var(--contact-stroke); }
-    .contact-submit { font-family:var(--mono); font-size:8px; font-weight:400; letter-spacing:.2em; text-transform:uppercase; background:var(--ink); color:var(--bg); border:none; padding:11px 22px; cursor:pointer; width:100%; margin-top:6px; transition:background .15s; }
-    .contact-submit:hover { background:var(--contact-stroke); }
-    .contact-email { font-family:var(--mono); font-size:8px; font-weight:400; color:var(--ink-light); margin-top:10px; letter-spacing:.08em; }
-    .contact-email a { color:var(--contact-stroke); text-decoration:none; }
-
-    #hero-below { position:fixed; left:48px; right:48px; bottom:26px; z-index:5; display:flex; flex-direction:column; gap:10px; opacity:0; animation:fi .5s ease .65s forwards; pointer-events:none; }
-    #hero-below > * { pointer-events:auto; }
-    #right-now { font-family:var(--mono); font-size:9px; font-weight:400; letter-spacing:.1em; color:var(--ink-light); min-height:12px; }
-    #two-takes { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-    .take { display:flex; flex-direction:column; gap:3px; }
-    .take-head { display:flex; align-items:baseline; gap:10px; }
-    .take-label { font-family:var(--mono); font-size:8px; font-weight:400; letter-spacing:.2em; color:var(--ink-light); text-transform:uppercase; }
-    .take-play { font-family:var(--mono); font-size:9px; font-weight:600; letter-spacing:.16em; color:var(--ink-light); background:none; border:none; padding:0; text-transform:uppercase; transition:color .2s; }
-    .take-play:hover { color:var(--ink); }
-    .take-readout { font-family:var(--mono); font-size:8px; font-weight:400; letter-spacing:.06em; color:var(--ink-light); }
-    @media (hover:hover) and (pointer:fine) { .take-play { cursor:none; } }
-    @media (hover:none) { .take-play { cursor:pointer; } }
-
-    @keyframes fi { to{opacity:1} }
-
-    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-
-    #social-links { display:flex; align-items:center; gap:16px; margin-top:15px; opacity:0; animation:fi .5s ease .55s forwards; }
-    .social-link { display:flex; align-items:center; justify-content:center; opacity:0.35; transition:opacity .2s; }
+    /* ── about ── */
+    main section { padding:clamp(72px,8vw,150px) max(var(--pad),72px) 0 var(--pad); }
+    main section:last-of-type { padding-bottom:96px; } main #about { padding-top:clamp(40px,5vw,96px); }
+    h2 { font-family:var(--font-display); font-weight:400; font-size:clamp(36px,3.4vw,68px); line-height:1.08; letter-spacing:-.01em; margin-bottom:18px; }
+    h2 b, .doux-lead b { font-weight:inherit; }     /* words: each breaks into pixels with the song */
+    main #about { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(180px,1fr); gap:0 clamp(24px,6vw,130px); align-items:center; }
+    #about h2 { font-size:clamp(36px,4.6vw,96px); margin-bottom:.45em; text-wrap:balance; }
+    #about p { font-size:clamp(19px,1.75vw,36px); line-height:1.42; color:var(--ink-muted); }
+    #about p + p { margin-top:.9em; }
+    #me { position:relative; width:100%; aspect-ratio:1; border-radius:50%; overflow:hidden; }
+    /* a picture disc: the photo turns, the light on the grooves stays where it is */
+    #me::before, #me::after { content:''; position:absolute; inset:0; z-index:1; border-radius:50%; }
+    #me::before { background:repeating-radial-gradient(circle closest-side, rgb(10 4 5 / .2) 0 .35%, transparent .7% 1.7%); }
+    #me::after { background:radial-gradient(circle closest-side, var(--ground) 0 2.6%, rgb(244 240 232 / .55) 2.9% 3.3%, transparent 3.7%), radial-gradient(circle closest-side, transparent 96%, rgb(10 4 5 / .5) 100%), conic-gradient(from 18deg, transparent 0deg, rgb(255 255 255 / .17) 22deg, transparent 48deg 180deg, rgb(255 255 255 / .13) 204deg, transparent 230deg); }
+    #me img, #me canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+    .essay-item { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:16px; padding:14px 0; border-bottom:1px solid var(--groove); text-decoration:none; color:inherit; }
+    .essay-item:first-child { border-top:1px solid var(--groove); }
+    .essay-title { font-family:var(--font-text); font-size:clamp(21px,1.9vw,38px); line-height:1.25; letter-spacing:-.01em; text-decoration:underline; text-decoration-color:transparent; text-underline-offset:4px; text-decoration-thickness:1px; transition:text-decoration-color .15s; }
+    a.essay-item:hover .essay-title { text-decoration-color:currentColor; }
+    .essay-date { font-family:var(--font-text); font-variant-numeric:tabular-nums; font-size:12px; color:var(--ink-muted); white-space:nowrap; }
+    /* built is a plain table: name, what it does, who it's for, when. On a phone the middle two drop under the name */
+    .built-desc, .built-for { font-family:var(--font-text); font-size:clamp(16px,1.3vw,25px); line-height:1.4; }
+    .built-for { color:var(--ink-muted); }
+    #built > .built-item > :is(.built-desc,.built-for) { grid-column:1 / -1; } #built > .built-item > .essay-date { grid-column:2; grid-row:1; }
+    #built > .built-item { row-gap:4px; } #built > .built-item > span:first-child { grid-column:1; grid-row:1; white-space:nowrap; } .built-item .essay-title { display:block; }
+    .built-group { font-family:var(--font-text); font-weight:400; font-size:clamp(16px,1.15vw,22px); color:var(--ink-muted); padding-bottom:12px; border-bottom:1px solid var(--groove); }
+    .built-item + .built-group { margin-top:clamp(44px,4vw,80px); }
+    /* Built previews: a bezel per item that a short demo clip plays inside.
+       phone = 9:19.5 portrait for a phone screen recording, screen = 16:10
+       for a desktop/Ableton capture. The frame stays empty with a note until
+       the file exists in /previews/. */
+    .built-preview-toggle, .preview-sound { margin-top:10px; font-family:var(--font-text); font-size:12px; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+    .built-preview-toggle { display:inline-block; } .built-preview-toggle + .built-preview-toggle { margin-left:18px; }
+    .preview-sound[aria-pressed="true"] { text-decoration:none; }
+    /* Kitchen-drawer open/close: max-height 0->cap animates height both ways
+       with the same timing. Overflow:hidden here (not just on the inner) is
+       load-bearing: Safari's grid-template-rows 0fr->1fr trick fails to fully
+       clip a video element's native controls UI while collapsed, leaving a
+       sliver of the scrub bar visible as stray hairlines even after close --
+       max-height + overflow:hidden on the same box clips reliably everywhere. */
+    .built-preview { grid-column:1 / -1; overflow:hidden; max-height:0; transition:max-height .65s var(--ease-glide); }
+    /* Direct-child combinator, not descendant: a nested sub-item's own
+       .built-preview must expand only when THAT item is previewing, not
+       whenever some ancestor (e.g. the sports-sonified group) is open --
+       a descendant selector here would cascade through every nesting level
+       and force-expand every built preview box inside an open group. */
+    .built-item.previewing > .built-preview { max-height:1300px; }
+    .built-preview-inner { display:flex; flex-wrap:wrap; justify-content:center; gap:20px clamp(20px,3vw,48px); padding:4px 0 6px; }
+    .clip { display:flex; flex-direction:column; align-items:center; width:100%; } .clip:not(:only-child) { width:min(300px,76%); } .clip:not(:only-child) .device-frame { width:100%; }
+    .device-frame:not(.loaded) + .preview-sound { display:none; }
+    .built-sub-list { width:100%; padding-left:18px; border-left:var(--rule) solid var(--groove); }
+    .built-sub-list .built-item { padding:10px 0; border-bottom:0; }
+    .built-sub-list .built-item:first-child { border-top:none; }
+    .built-sub-list .essay-title { font-size:clamp(18px,1.5vw,28px); }
+    .built-sub-list .built-preview-toggle { display:block; margin-top:6px; }
+    /* aspect-ratio here silently collapses to ~0 height in Safari -- the box
+       has no in-flow content (video/note are both position:absolute), and
+       Safari (unlike Chrome/Firefox) won't size a flex item's aspect-ratio
+       from width alone when it has nothing in normal flow to size against.
+       The ::before padding-top hack sizes the box the old-fashioned way: a
+       real in-flow block whose height is a percentage of its own width. */
+    .device-frame { position:relative; overflow:hidden; background:var(--ground); }
+    .device-frame::before { content:''; display:block; }
+    .device-frame.phone { width:min(196px,58%); border-radius:22px; }
+    .device-frame.phone::before { padding-top:216.67%; }  /* 19.5 / 9 */
+    .device-frame.reel { width:min(300px,76%); border-radius:var(--radius-control); }
+    .device-frame.reel::before { padding-top:177.78%; }   /* 16 / 9, a clip shown whole */
+    .device-frame.screen { width:min(100%,840px); border-radius:var(--radius-control); }
+    .device-frame.screen::before { padding-top:62.5%; }   /* 10 / 16 */
+    .device-frame video { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:center; background:var(--night); }
+    /* Knicks capture is square, cropped into a wider 16:10 frame -- shift the
+       crop window down so the Ableton data rows near the bottom stay visible
+       instead of getting cut off in favor of empty space up top. */
+    .built-item[data-preview="previews/nba.mp4"] video { object-position:center 100%; }
+    .device-frame:not(.loaded) video { visibility:hidden; }
+    .device-empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:20px; text-align:center; font-family:var(--font-text); font-size:12px; color:var(--ink-muted); }
+    .device-frame.loaded .device-empty { display:none; }
+    .doux-lead { font-family:var(--font-display); font-weight:400; font-size:clamp(32px,3.9vw,80px); letter-spacing:-.01em; line-height:1.08; }
+    .doux-desc-text { font-size:clamp(17px,1.55vw,31px); line-height:1.45; margin-top:14px; max-width:34em; }
+    .doux-link { font-family:var(--font-text); font-size:13px; display:inline-block; margin-top:22px; }
+    .doux-link + .doux-link { margin-left:18px; }
+    .eegee-intro { margin:0 0 18px; }
+    .contact-email { font-size:15px; color:var(--ink-muted); margin-top:14px; }
+    .essay-date { font-size:14px !important; }
+    .built-preview-toggle, .preview-sound, .doux-link { font-size:15px !important; min-height:44px; }
+    .built-preview-toggle, .doux-link { display:inline-flex !important; align-items:center; margin-top:4px; }
+    .essay-item { min-height:44px; }
+    .contact-email .hug { display:inline-flex; align-items:center; min-height:44px; }
+    #social-links { display:flex; margin:10px 0 0 -13px; }
+    .social-link { width:44px; height:44px; display:flex; align-items:center; justify-content:center; opacity:.7; }
     .social-link:hover { opacity:1; }
-    .social-link svg { width:15px; height:15px; fill:var(--ink); transition:fill .2s; }
-    .social-link[aria-label="LinkedIn"]:hover svg  { fill:#0a66c2; }
-    .social-link[aria-label="Instagram"]:hover svg  { fill:url(#ig-grad); }
-    .social-link[aria-label="TikTok"]:hover svg     { fill:#161823; }
-    .social-link[aria-label="Substack"]:hover svg   { fill:#ff6719; }
-    @media (hover:hover) and (pointer:fine) { .social-link { cursor:none; } }
-    @media (hover:none) {
-      #social-links { gap:18px; margin-top:14px; }
-      .social-link { opacity:0.45; }
-      .social-link svg { width:17px; height:17px; }
+    .social-link svg { width:18px; height:18px; fill:var(--ink); }
+    #contact { display:flex; flex-wrap:wrap; align-items:center; gap:4px 32px; } #contact .contact-email { margin:0; } #contact #social-links { margin:0 -13px; }
+    /* room to spare: the name of each part on the left, the part itself across the rest */
+    @media (min-width:1000px) {
+      #doux, #built, #eegee, #writing { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.8fr); column-gap:clamp(24px,6vw,130px); align-items:start; }
+      :is(#doux,#built,#eegee,#writing) > * { grid-column:2; } :is(#doux,#built,#eegee,#writing) > h2 { grid-column:1; grid-row:1 / span 12; }
+      :is(#built,#writing) > .essay-item { padding:clamp(18px,1.6vw,32px) 0; } #writing > h2 + .essay-item { border-top:1px solid var(--groove); }
+      #built > .built-item { grid-template-columns:minmax(0,1.1fr) minmax(0,1.9fr) minmax(0,1.3fr) 5.5em; column-gap:clamp(16px,2vw,40px); } #built > .built-item > :is(.built-desc,.built-for,.essay-date) { grid-row:1; } #built > .built-item > .built-desc { grid-column:2; } #built > .built-item > .built-for { grid-column:3; } #built > .built-item > .essay-date { grid-column:4; text-align:right; }
+      .essay-date, .contact-email { font-size:clamp(15px,1.05vw,20px) !important; } .built-preview-toggle, .preview-sound, .doux-link { font-size:clamp(16px,1.15vw,22px) !important; }
     }
+    #sc { display:block; background:var(--night); }
 
-    @media (hover:none) {
-      #name-block { left:24px; top:28px; }
-      #mute-btn { top:28px; }
-      #icon-built    { top:19%; left:calc(50% - 46px); }
-      #icon-writing  { top:30%; left:3%; }
-      #icon-doux     { top:30%; right:3%; }
-      #icon-music    { top:54%; left:8%; }
-      #icon-contact  { top:54%; right:8%; }
-      #drop-zone { width:130px; height:130px; top:41%; }
-      #hero-below { left:24px; right:24px; bottom:9px; gap:5px; }
+    /* ── what else I do: a slim tab at the edge pulls in /work ── */
+    #work-tab { position:fixed; z-index:150; right:0; top:50%; transform:translateY(-50%); width:44px; padding:16px 0; writing-mode:vertical-rl; display:flex; align-items:center; justify-content:center; background:var(--paper); color:var(--ink-maroon); border-radius:var(--radius-control) 0 0 var(--radius-control); font-size:15px; }
+    #work-tab:focus-visible { outline-color:var(--ink); }
+    #work-sheet { position:fixed; z-index:160; right:0; top:0; bottom:0; width:min(760px,calc(100vw - 56px)); display:flex; flex-direction:column; background:var(--night); color:var(--ink); -webkit-mask-image:linear-gradient(to right,transparent,#000 88px); mask-image:linear-gradient(to right,transparent,#000 88px); transform:translateX(102%); visibility:hidden; transition:transform .55s var(--ease-glide), visibility 0s .55s; }
+    #work-sheet.open { transform:none; visibility:visible; transition:transform .55s var(--ease-glide); }
+    #work-sheet div { display:flex; justify-content:flex-end; align-items:center; padding:10px 28px 0 100px; font-size:16px; }
+    #work-sheet canvas { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+    #work-sheet div > * { min-height:44px; display:flex; align-items:center; }
+    #work-sheet iframe { flex:1; width:100%; border:0; color-scheme:dark; -webkit-mask-image:linear-gradient(transparent,#000 36px); mask-image:linear-gradient(transparent,#000 36px); }
+
+    @media (max-width:760px) {
+      :root { --pad:20px; }
+      h1 { font-size:min(40px, calc((100vw - 40px) / 9.6)); }     /* the longest top row, "Hearing this afternoon", on one line */
+      #sub { font-size:18px; margin-top:16px; }
+      #where { flex-basis:100%; align-items:flex-start; } #note { text-align:left; }
+      main #about { display:block; } #me { width:280px; margin-top:32px; }
+      .layer { font-size:17px; } .layer i { font-size:14px; }
+      #foot { flex-direction:column; align-items:stretch; } #links { align-self:flex-end; margin-top:4px; }
+      #work-tab { width:40px; }
+      #work-tab::after { content:''; position:absolute; inset:0 0 0 -6px; }
+      #work-sheet { left:0; width:auto; top:58px; -webkit-mask-image:linear-gradient(transparent,#000 44px); mask-image:linear-gradient(transparent,#000 44px); } #work-sheet div { padding:28px 22px 0; }
+      main section { padding-right:56px; }
     }
-    /* Short phones: the ring is positioned in %, but each icon block is a
-       fixed 92px tall, so the two stop scaling together and BUILT lands on
-       the drop zone. Tighten the ring and shrink the zone to match. */
-    @media (hover:none) and (max-height:720px) {
-      #icon-built    { top:19%; }
-      #icon-writing  { top:34%; }
-      #icon-doux     { top:34%; }
-      #icon-music    { top:55%; }
-      #icon-contact  { top:55%; }
-      #drop-zone { width:104px; height:104px; top:45.5%; }
-      #two-takes { gap:14px; }
-    }
+    /* low windows: the conditions run in lines, so the one screen still holds everything */
+    @media (max-height:600px) and (min-width:560px) { #over { padding-top:14px; padding-bottom:6px; gap:6px; } h1 { font-size:clamp(30px,11vh,60px); max-width:none; } #sub { font-size:17px; margin-top:8px; } #layers { flex-flow:row wrap; gap:0 26px; } .layer { font-size:17px; } #links { margin-top:0; } }
+    @media (max-width:760px) and (max-height:720px) { #over { padding-top:18px; padding-bottom:6px; gap:8px; } #sub { margin-top:10px; } #links { margin-top:0; } }
+    @media (max-width:559px) and (max-height:740px) { #over { padding-top:12px; gap:4px; } #layers { flex-flow:row wrap; gap:0 18px; } .layer { font-size:16px; } h1 { font-size:min(clamp(34px,6.6vh,40px), calc((100vw - 40px) / 9.6)); } #sub { font-size:17px; } }
+    /* iPhone: Safari starts a page under the status bar and ends 100svh above its toolbar. So the photo runs past both, and the page
+       rests scrolled down by --lift, with the words on the same one screen as before */
+    @supports (-webkit-touch-callout:none) { @media (max-width:760px) and (orientation:portrait) {
+      html:not(.about) { --lift:64px; scroll-snap-type:y mandatory; scroll-padding-top:0; overscroll-behavior:none; }
+      html:not(.about), html:not(.about) #night, html:not(.about) #night * { touch-action:pinch-zoom; }     /* nothing to scroll to: taps and zoom only */
+      #night { min-height:calc(var(--lift, 0px) + 100lvh + 120px); padding-top:var(--lift, 0px); align-items:flex-start; overflow:clip; }     /* clip, not hidden: hidden would keep the snap to itself */
+      #over { min-height:100svh; scroll-snap-align:start; }
+    } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { transition:none !important; } }
   </style>
+  <script>if (location.hash.length > 1) document.documentElement.classList.add('about');</script>
 </head>
 <body>
-<div class="sr-only">
-  <h1>Elias Goodman — Brooklyn, NY</h1>
-  <p>doux is a music format that can't be played twice.</p>
-  <p>Finished stems, modulated live by whatever's actually happening around you. A blizzard over Brooklyn, the delayed L Train making you late for work, a match in progress. There's no canonical version. No master to license, nothing for a catalog fund to price as yield, nothing for a model to train on. What you just heard is gone.</p>
-  <p>I'm Elias Goodman. I produce as eegee and spent five years in financial communications watching songs get repriced as assets. doux is the counterargument.</p>
-</div>
-<div id="cursor"></div>
-<div id="stage">
-  <svg class="corners" xmlns="http://www.w3.org/2000/svg">
-    <path d="M44 18 L20 18 L20 44" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round"/>
-    <path d="M44 18 L20 18 L20 44" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" transform="translate(100%,0) scale(-1,1)"/>
-    <path d="M44 18 L20 18 L20 44" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" transform="translate(0,100%) scale(1,-1)"/>
-    <path d="M44 18 L20 18 L20 44" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" transform="translate(100%,100%) scale(-1,-1)"/>
-  </svg>
-  <div id="name-block">
-    <div class="site-name">Elias Goodman</div>
-    <div class="site-tagline">Brooklyn, NY</div>
-    <div id="social-links">
+<header id="night" aria-label="right now, playing">
+  <canvas id="glyphs" aria-hidden="true"></canvas>
+  <button id="press" type="button" aria-label="Play"></button>
+  <div id="over">
+    <div id="top"><div id="name">Elias Goodman</div><div id="where"><span id="place">Brooklyn</span><button id="locate" type="button">locate me</button><div id="note" role="status"></div></div></div>
+    <div><h1 id="head"><span id="when">Hear<span id="ing"><i>ing</i></span><span id="part"> right now</span></span><span id="in"></span></h1><div id="sub" role="status">Press anywhere</div></div>
+    <div id="foot"><div>
+      <div id="layers">
+        <button class="layer" type="button" data-layer="sun" data-state="on" style="--hue:var(--sun)"><i aria-hidden="true"></i><span class="is-on">sun</span><span class="is-plain">condition off</span><span class="is-off">sound off</span></button>
+        <button class="layer" type="button" data-layer="air" data-state="on" style="--hue:var(--air)"><i aria-hidden="true"></i><span class="is-on">temperature</span><span class="is-plain">condition off</span><span class="is-off">sound off</span></button>
+        <button class="layer" type="button" data-layer="wind" data-state="on" style="--hue:var(--wind)"><i aria-hidden="true"></i><span class="is-on">wind</span><span class="is-plain">condition off</span><span class="is-off">sound off</span></button>
+        <button class="layer" type="button" data-layer="rain" data-state="on" style="--hue:var(--rain)" hidden><i aria-hidden="true"></i><span class="is-on">rain</span><span class="is-plain">condition off</span><span class="is-off">sound off</span></button>
+        <button class="layer" type="button" data-layer="trains" data-state="on" style="--hue:var(--trains)"><i aria-hidden="true"></i><span class="is-on">trains</span><span class="is-plain">condition off</span><span class="is-off">sound off</span></button>
+        <span id="score"></span>
+      </div>
+      <div id="quiet"></div>
+      </div>
+      <nav id="links" aria-label="Elias Goodman">
+        <a href="https://doux.studio" target="_blank">doux</a><a href="https://doux.studio/gait" target="_blank">gait</a><a href="#writing">writing</a><a href="#about">about</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<button id="sound" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14l11-7z"/></svg></button>
+<main>
+  <a id="home" class="hug" href="#">Elias Goodman</a>
+  <section id="about"><div><h2>I make music that requires real life</h2>
+    <p>Software can now make a song in seconds without anyone in the room. I’m building for the opposite: songs written by people and finished by the life happening around you.</p>
+    <p>This year, I co-produced alongside a blizzard, the MTA subway system, the Knicks championship run, the World Cup final, the U.S. Open, my running training, and the flock of birds that lives in the park near me in Brooklyn. I’ve tied my music to the life around me, and you, so that each time you listen, the same song will never sound exactly the same, because no day in our lives ever is.</p>
+    <p>I believe in a more human-driven creative practice for artists that also invites collaboration with their fans, and I’ve built the tools to do so.</p></div><div id="me"><img src="photos/me.jpg" alt="Elias Goodman on a rooftop, leaning over in sunglasses, on a spinning picture record" width="1000" height="1000"><canvas aria-hidden="true"></canvas></div></section>
+  <section id="doux" aria-label="doux"><h2>doux</h2>
+      <div><p class="doux-lead">An early platform for adaptive music, driven by real life</p>
+      <p class="doux-desc-text">A place for music to continue writing itself, where every piece of a song is tied to something in the world. The artist chooses what affects their music, and in what way, taking a once-static finished song and inviting infinite variation tied to the world around the artist or the life of their listener. Everything below is built on that idea.</p>
+      <a class="doux-link hug" href="https://doux.studio" target="_blank">hear it at doux.studio</a></div></section>
+  <section id="built" aria-label="built"><h2>built</h2>
+      <h3 class="built-group">To listen to</h3>
+      <div class="essay-item built-item" id="built-gait" data-preview="previews/gait-map.mp4 previews/gait-sky.mp4" data-frame="reel"><span><span class="essay-title">gait</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button><a class="built-preview-toggle" href="https://doux.studio/gait" target="_blank">try it</a></span><span class="built-desc">Turns your run, ride or walk into a track</span><span class="built-for">for anyone who moves</span><span class="essay-date">nov 2026</span></div>
+      <div class="essay-item built-item" id="built-sports"><span><span class="essay-title">sonified sports</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">expand</button></span><span class="built-desc">Plays the Knicks, World Cup and US Open as music</span><span class="built-for">for fans</span><span class="essay-date">2026</span>
+        <div class="built-preview"><div class="built-preview-inner">
+          <div class="built-sub-list">
+            <div class="essay-item built-item" data-preview="previews/nba.mp4" data-frame="screen"><span><span class="essay-title">Knicks Championship</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">jun 2026</span></div>
+            <div class="essay-item built-item" data-preview="previews/world-cup.mp4" data-frame="phone"><span><span class="essay-title">World Cup</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">jul 2026</span></div>
+            <div class="essay-item built-item" data-preview="previews/us-open.mp4" data-frame="phone"><span><span class="essay-title">U.S. Open</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="essay-date">sep 2026</span></div>
+          </div>
+        </div></div>
+      </div>
+      <h3 class="built-group">To play with, inside Ableton</h3>
+      <div class="essay-item built-item" id="built-follow" data-preview="previews/follow.mp4" data-frame="reel"><span><span class="essay-title">follow</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="built-desc">Lets anything moving in a video play your synth</span><span class="built-for">for producers and video makers</span><span class="essay-date">dec 2026</span></div>
+      <div class="essay-item built-item" id="built-live" data-preview="previews/doux-live.mp4" data-frame="phone"><span><span class="essay-title">doux | live</span><button class="built-preview-toggle" type="button" aria-expanded="false" onclick="togglePreview(this.closest('.built-item'))">preview</button></span><span class="built-desc">Lets weather, trains or markets turn your knobs</span><span class="built-for">for producers and live sets</span><span class="essay-date">aug 2026</span></div>
+  </section>
+  <section id="eegee" aria-label="eegee"><h2>eegee</h2>
+      <p class="doux-desc-text eegee-intro">Garage, house and jungle, made in Brooklyn.</p>
+      <iframe id="sc" title="eegee on SoundCloud" loading="lazy" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/eliasgoodman/rod-hype-vip-137bpm&color=%23501115&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe></section>
+  <section id="writing" aria-label="writing"><h2>writing</h2>
+      <a class="essay-item" href="https://substack.com/home/post/p-213617458" target="_blank"><span class="essay-title">Sonifying Soccer</span><span class="essay-date">2026</span></a>
+      <a class="essay-item" href="https://eegee.substack.com/p/songs-are-a-prison" target="_blank"><span class="essay-title">Songs Are a Prison</span><span class="essay-date">2026</span></a>
+      <a class="essay-item" href="https://eegee.substack.com/p/02-what-the-blizzard-composed" target="_blank"><span class="essay-title">What the Blizzard Composed</span><span class="essay-date">2026</span></a>
+      <a class="essay-item" href="https://eegee.substack.com/p/post-experiment-01-say-when-for-ai" target="_blank"><span class="essay-title">Say When for AI in Music</span><span class="essay-date">2025</span></a>
+      <a class="essay-item" href="https://eegee.substack.com" target="_blank"><span class="essay-title">all essays</span><span class="essay-date">substack</span></a></section>
+  <section id="contact" aria-label="elsewhere">
+      <p class="contact-email"><a class="hug" href="mailto:esg444@gmail.com">esg444@gmail.com</a></p>
+      <nav id="social-links" aria-label="elsewhere">
       <a class="social-link" href="https://www.linkedin.com/in/eliasgoodman/" target="_blank" aria-label="LinkedIn">
         <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
       </a>
@@ -222,504 +303,558 @@
       <a class="social-link" href="https://eegee.substack.com" target="_blank" aria-label="Substack">
         <svg viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
       </a>
-    </div>
-  </div>
-  <button id="mute-btn" onclick="toggleAudio()">[ play ]</button>
-  <div id="drop-zone"><div class="zone-label" id="zone-label">drag here<br>to open</div></div>
-  <div class="icon" id="icon-writing" data-target="overlay-writing">
-    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
-    <div class="icon-label">writing</div>
-  </div>
-  <div class="icon" id="icon-doux" data-target="overlay-doux">
-    <div class="icon-circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
-    <div class="icon-label">doux</div>
-  </div>
-  <div class="icon" id="icon-music" data-target="overlay-music">
-    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-    <div class="icon-label">eegee</div>
-  </div>
-  <div class="icon" id="icon-built" data-target="overlay-built">
-    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-    <div class="icon-label">built</div>
-  </div>
-  <div class="icon" id="icon-contact" data-target="overlay-contact">
-    <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-    <div class="icon-label">contact</div>
-  </div>
-</div>
+  </nav></section>
+</main>
+<button id="work-tab" type="button" aria-expanded="false" aria-controls="work-sheet">what else I do</button>
+<aside id="work-sheet" aria-label="what else I do"><canvas aria-hidden="true"></canvas><div><button type="button">close</button></div></aside>
 
-<div id="bio-canvas-wrap"><canvas id="bio-canvas"></canvas></div>
-
-<!-- TODO(two-takes): STUB. Same track rendered minutes apart. Both <audio>
-     elements point at loop.mp3 and both .take-readout lines are hardcoded
-     placeholders. Swap in the real rendered files and the data snapshot
-     that produced each one. -->
-<div id="hero-below">
-  <div id="right-now"></div>
-  <div id="two-takes">
-    <div class="take">
-      <div class="take-head"><span class="take-label">take 01</span><button class="take-play" onclick="playTake(this)">[ play ]</button></div>
-      <div class="take-readout">TODO · 41°F · wind 12mph NE · BTC −2.0%</div>
-      <audio class="take-audio" preload="none" src="./loop.mp3"></audio>
-    </div>
-    <div class="take">
-      <div class="take-head"><span class="take-label">take 02</span><button class="take-play" onclick="playTake(this)">[ play ]</button></div>
-      <div class="take-readout">TODO · 38°F · wind 19mph NE · BTC −1.6%</div>
-      <audio class="take-audio" preload="none" src="./loop.mp3"></audio>
-    </div>
-  </div>
-</div>
-
-<div class="overlay" id="overlay-writing">
-  <div class="overlay-card">
-    <div class="overlay-header"><div class="overlay-title">writing</div><button class="overlay-close" onclick="closeOverlay('overlay-writing')">close ×</button></div>
-    <div class="overlay-body">
-      <a class="essay-item" href="https://eegee.substack.com/p/songs-are-a-prison" target="_blank"><span class="essay-title">Songs Are a Prison</span><span class="essay-date">2026</span></a>
-      <a class="essay-item" href="https://eegee.substack.com/p/02-what-the-blizzard-composed" target="_blank"><span class="essay-title">What the Blizzard Composed</span><span class="essay-date">2026</span></a>
-      <a class="essay-item" href="https://eegee.substack.com/p/post-experiment-01-say-when-for-ai" target="_blank"><span class="essay-title">Say When for AI in Music</span><span class="essay-date">2025</span></a>
-      <a class="essay-item" href="https://eegee.substack.com" target="_blank"><span class="essay-title">Music Used to Be Tribal</span><span class="essay-date">forthcoming</span></a>
-      <a class="essay-item" href="https://eegee.substack.com" target="_blank"><span class="essay-title">All essays →</span><span class="essay-date">Substack</span></a>
-    </div>
-  </div>
-</div>
-<div class="overlay" id="overlay-doux">
-  <div class="overlay-card">
-    <div class="overlay-header"><div class="overlay-title">doux</div><button class="overlay-close" onclick="closeOverlay('overlay-doux')">close ×</button></div>
-    <div class="overlay-body" style="padding:0;">
-      <iframe class="doux-embed" src="https://doux.studio" title="doux" allow="autoplay"></iframe>
-      <div style="padding:16px 22px;">
-        <p class="doux-desc-text">Live environmental, financial, and sports data mapped onto a finished session in real time — through a Max for Live device that routes any stream to any parameter. Continuous data moves continuous parameters. Thresholds flip states. Events fire one-shots.</p>
-        <a class="doux-link" href="https://doux.studio" target="_blank">Running now at doux.studio ↗</a>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="overlay" id="overlay-music">
-  <div class="overlay-card">
-    <div class="overlay-header"><div class="overlay-title">eegee</div><button class="overlay-close" onclick="closeOverlay('overlay-music')">close ×</button></div>
-    <div class="overlay-body">
-      <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/eliasgoodman/rod-hype-vip-137bpm&color=%23c4612a&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"></iframe>
-    </div>
-  </div>
-</div>
-<div class="overlay" id="overlay-built">
-  <div class="overlay-card">
-    <div class="overlay-header"><div class="overlay-title">built</div><button class="overlay-close" onclick="closeOverlay('overlay-built')">close ×</button></div>
-    <div class="overlay-body">
-      <div class="essay-item built-item"><span><span class="essay-title">doux Live</span><span class="built-desc">Max for Live device mapping arbitrary data streams to session parameters</span></span><span class="essay-date">2026</span></div>
-      <div class="essay-item built-item"><span><span class="essay-title">doux · field</span><span class="built-desc">phone-native capture; ambient audio routed through live local conditions</span></span><span class="essay-date">2026</span></div>
-      <div class="essay-item built-item"><span><span class="essay-title">World Cup engine</span><span class="built-desc">ESPN API to serverless proxy to Tone.js, running live during matches</span></span><span class="essay-date">2026</span></div>
-      <div class="essay-item built-item"><span><span class="essay-title">NBA pipeline</span><span class="built-desc">Python to OSC to Ableton, ran through the Knicks playoff run</span></span><span class="essay-date">2025</span></div>
-      <div class="essay-item built-item"><span><span class="essay-title">Scout</span><span class="built-desc">desktop companion capturing Ableton session state, converting patches to Tone.js</span></span><span class="essay-date">—</span></div>
-    </div>
-  </div>
-</div>
-<div class="overlay" id="overlay-contact">
-  <div class="overlay-card">
-    <div class="overlay-header"><div class="overlay-title">get in touch</div><button class="overlay-close" onclick="closeOverlay('overlay-contact')">close ×</button></div>
-    <div class="overlay-body">
-      <p class="contact-intro">Artists who want a piece built from a source. Venues and commissioners. Anyone who wants to license the system rather than buy the file.</p>
-      <div class="contact-field"><label>name</label><input type="text" placeholder="—"></div>
-      <div class="contact-field"><label>email</label><input type="email" placeholder="—"></div>
-      <div class="contact-field"><label>message</label><textarea rows="5" placeholder="—"></textarea></div>
-      <button class="contact-submit" onclick="handleContact(this)">send →</button>
-      <p class="contact-email">or: <a href="mailto:esg444@gmail.com">esg444@gmail.com</a></p>
-    </div>
-  </div>
-</div>
-
+<script src="night.js"></script>
+<script src="glyphs.js"></script>
 <script>
-const isMobile = window.matchMedia('(hover:none)').matches;
-const cursor = document.getElementById('cursor');
-if (!isMobile && cursor) {
-  document.addEventListener('mousemove', e => { cursor.style.left=e.clientX+'px'; cursor.style.top=e.clientY+'px'; }, {passive:true});
-}
-function bindHover(scope) {
-  if (isMobile) return;
-  (scope.querySelectorAll ? scope.querySelectorAll('a,button,.icon,.social-link') : []).forEach(el => {
-    el.addEventListener('mouseenter', () => cursor && cursor.classList.add('hovering'));
-    el.addEventListener('mouseleave', () => cursor && cursor.classList.remove('hovering'));
-  });
-}
-bindHover(document);
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const slide = (v, [a, b], [x, y]) => x + (y - x) * Math.min(1, Math.max(0, (v - a) / (b - a)));
 
-// ── THEME ──
-function getSunTimes() {
-  const rad=Math.PI/180, lat=40.6782, lon=-73.9442, d=new Date();
-  const day=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
-  const B=(360/365)*(day-81)*rad;
-  const EoT=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
-  const noon=720-4*lon-EoT;
-  const decl=23.45*Math.sin(rad*(360/365)*(day-81));
-  const HA=Math.acos(-Math.tan(lat*rad)*Math.tan(decl*rad))/rad;
-  return {sunrise:(noon-4*HA)/60,sunset:(noon+4*HA)/60};
-}
-function checkSunTheme() {
-  const now=new Date(), h=now.getHours()+now.getMinutes()/60;
-  const {sunrise,sunset}=getSunTimes();
-  document.documentElement.classList.toggle('dark',h<sunrise||h>=sunset);
-}
-checkSunTheme(); setInterval(checkSunTheme,300000);
+// ── THE SOUND ──
+// blizzard, sixteen bars at 127 cut into six parts. They start together and
+// never restart: stopping freezes the clock, pressing again carries on.
+const LOOP = 64 * 60 / 127, PAD = .25;      // each file wraps a quarter second either side of the loop
+const FILE_GAIN = {"kick": 1, "hats": 0.945, "lead": 0.97, "bass": 0.987, "drone": 0.969, "keys": 0.971};                // files quieter than the stems, so nothing clips
+const LAYER_OF = {}; for (const [l, ids] of Object.entries(NIGHT.layers)) for (const id of ids) LAYER_OF[id] = l;
+const STATES = ['on', 'plain', 'off'];     // the condition shapes the sound, the sound plays plain, the sound is off
+const NAMES = { air:'temperature', trains:'trains', sun:'sun' };      // said before the reading, where the reading alone isn't clear
+const state = { sun:'on', air:'on', wind:'on', rain:'on', trains:'on' };
+const ownerOf = id => id === 'drone' && reading.wet ? 'rain' : LAYER_OF[id];     // while it rains or snows, the drone is the rain's
+const heard = id => { const l = ownerOf(id); return (l === 'trains' && !where.nyc) || state[l] !== 'off'; };
+const shaping = l => state[l] === 'on';
+let ctx = null, out = null, bus = null, band = null, shelf = null, comp = null, hush = null, night = null, breath = null, sweep = null, ear;
+let playing = false, ducked = false, started = 0, running = false;
+const part = {}, bytes = {};
+const getPart = id => fetch('stems/' + id + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status));
+const fetchPart = id => bytes[id] ||= getPart(id).catch(() => new Promise(r => setTimeout(r, 400)).then(() => getPart(id))).catch(e => { delete bytes[id]; throw e; });
 
-// ── AUDIO ──
-let audioCtx=null,analyser=null,source=null,audioBuffer=null,audioPlaying=false,gainNode=null,smoothAmp=0;
-async function initAudio() {
-  if(audioCtx) return;
-  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-  analyser=audioCtx.createAnalyser(); analyser.fftSize=256; analyser.smoothingTimeConstant=0.85;
-  gainNode=audioCtx.createGain(); gainNode.gain.value=0.7;
-  analyser.connect(gainNode); gainNode.connect(audioCtx.destination);
-  try { const r=await fetch('./loop.mp3'); audioBuffer=await audioCtx.decodeAudioData(await r.arrayBuffer()); } catch(e){}
+function hall() {                          // three seconds of fading noise, darker as it goes
+  const n = ctx.sampleRate * 3, b = ctx.createBuffer(2, n, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const k = i / n; y += ((Math.random() * 2 - 1) - y) * (.6 - .5 * k); d[i] = y * Math.pow(1 - k, 3); } }
+  return b;
 }
-function playAudio() {
-  if(!audioBuffer||!audioCtx) return;
-  source=audioCtx.createBufferSource(); source.buffer=audioBuffer; source.loop=true;
-  source.connect(analyser); source.start(0); audioPlaying=true;
+let roofOut = null;
+const curve = f => { const n = 2049, c = new Float32Array(n); for (let i = 0; i < n; i++) c[i] = f(i / (n - 1) * 2 - 1); return c; };
+const steps = k => curve(x => Math.round(x * k) / k), push = a => curve(x => (3 + a * 100) * x * 20 * Math.PI / 180 / (Math.PI + a * 100 * Math.abs(x)));     // crushed, and driven
+const shape = (node, key, make) => { if (node.key !== key) { node.key = key; node.curve = make(); } };
+// ── THE SUN AND THE MELODY ── low sun halves the lead's speed, dark halves the keys'. Half and full are the two speeds
+// that stay in time with the kick and in key with the bass
+const speedOf = id => shaping('sun') && NIGHT.sun.halfSpeed[id] != null && sunAt(where, Date.now()).alt < NIGHT.sun.halfSpeed[id] ? .5 : 1;
+function play(id, at, fade) {               // start a part at its speed, where the song is; whatever it was playing fades under it
+  const p = part[id], src = ctx.createBufferSource(), g = ctx.createGain(), rate = speedOf(id);
+  src.buffer = p.buffer; src.loop = true; src.loopStart = PAD; src.loopEnd = PAD + LOOP; src.playbackRate.value = rate;
+  if (fade) { g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + fade); p.fade.gain.cancelScheduledValues(at); p.fade.gain.setValueAtTime(1, at); p.fade.gain.linearRampToValueAtTime(0, at + fade); p.src.stop(at + fade + .05); }
+  src.connect(g).connect(p.tone); src.start(at, PAD + ((at - started) * rate) % LOOP); p.src = src; p.fade = g; p.rate = rate; p.free = at + fade;
 }
-async function toggleAudio() {
-  await initAudio(); if(!audioCtx) return;
-  const btn=document.getElementById('mute-btn');
-  if(!audioPlaying) {
-    if(source){await audioCtx.resume();audioPlaying=true;}
-    else{if(audioCtx.state==='suspended')await audioCtx.resume();playAudio();}
-    btn.textContent='[ mute ]'; btn.classList.add('playing');
-  } else {
-    await audioCtx.suspend(); audioPlaying=false;
-    btn.textContent='[ play ]'; btn.classList.remove('playing');
+function build() {
+  if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iPhones: play with the side switch on silent
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+  // blizzard's own chain from doux: each part has its effects, then a slow breath and a dark hall that belong to the night,
+  // a shelf for the light, and the same tight compressor. The kick goes round the breath and the hall, so it never goes away
+  const gain = (v = 1) => { const g = ctx.createGain(); g.gain.value = v; return g; }, EIGHTH = 30 / 127;
+  const blend = (from, into, back) => {     // some of the sound through an effect, the rest untouched, always as loud
+    const o = gain(), dry = gain(), wet = gain(0); from.connect(dry).connect(o); from.connect(into); back.connect(wet).connect(o);
+    return { out:o, set:(set, w) => { set(dry.gain, Math.cos(w * Math.PI / 2)); set(wet.gain, Math.sin(w * Math.PI / 2)); } };
+  };
+  const wave = (hz, to, depth) => { const o = ctx.createOscillator(), d = gain(depth); o.frequency.value = hz; o.connect(d); d.connect(to); o.start(); return d.gain; };
+  const wide = (hz, ms, deep) => {          // chorus: the two ears drift apart and back
+    const i = ctx.createChannelSplitter(2), o = ctx.createChannelMerger(2), st = gain(); st.channelCount = 2; st.channelCountMode = 'explicit'; st.connect(i);
+    [1, -1].forEach((way, c) => { const d = ctx.createDelay(.05); d.delayTime.value = ms / 1000; wave(hz, d.delayTime, way * ms / 1000 * deep); i.connect(d, c); d.connect(o, 0, c); });
+    return [st, o];
+  };
+  const drive = () => ctx.createWaveShaper();
+  bus = gain(NIGHT.volume); band = gain();
+  shelf = ctx.createBiquadFilter(); shelf.type = 'highshelf'; shelf.frequency.value = 8000;
+  comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.knee.value = 8; comp.ratio.value = 4; comp.attack.value = .003; comp.release.value = .25;
+  out = ctx.createGain(); out.gain.value = 0;
+  hush = ctx.createBiquadFilter(); hush.type = 'lowpass'; hush.frequency.value = 20000; hush.Q.value = .5;     // snow
+  bus.connect(shelf).connect(hush).connect(comp).connect(out);
+  const roof = ctx.createDynamicsCompressor(); roof.threshold.value = -4; roof.knee.value = 0; roof.ratio.value = 20; roof.attack.value = .002; roof.release.value = .1; roofOut = roof; out.connect(roof).connect(ctx.destination);     // a windy night never distorts
+  const lid = ctx.createBiquadFilter(); lid.type = 'lowpass'; lid.frequency.value = 632; lid.Q.value = .5; sweep = wave(.018, lid.detune, 0); breath = blend(band, lid, lid);
+  const verb = ctx.createConvolver(), dark = ctx.createBiquadFilter(); verb.buffer = hall(); dark.type = 'lowpass'; dark.frequency.value = 1800; verb.connect(dark);
+  night = blend(breath.out, verb, dark); night.out.connect(bus);
+  ear = ctx.createAnalyser(); ear.fftSize = 256; ear.smoothingTimeConstant = .85; bus.connect(ear);     // only listens, for the headers
+  for (const id in NIGHT.mix) {
+    const p = part[id] = { tone: ctx.createBiquadFilter(), gate: ctx.createGain(), tap: ctx.createAnalyser(), pan: ctx.createStereoPanner(), wave: new Uint8Array(512) };
+    p.tone.type = 'lowpass'; p.tone.frequency.value = 20000; p.tone.Q.value = .5; p.tap.fftSize = 512;
+    p.gate.gain.value = 0; p.tone.connect(p.gate); p.gate.connect(p.tap); let end = p.gate;
+    if (id === 'lead') {                    // eighth-note echoes, left then right
+      const l = ctx.createDelay(1), r = ctx.createDelay(1), ears = ctx.createChannelMerger(2), first = gain(); p.again = gain(0); l.delayTime.value = r.delayTime.value = EIGHTH;
+      first.channelCount = 1; first.channelCountMode = 'explicit'; first.connect(l); l.connect(r); r.connect(p.again).connect(l); l.connect(ears, 0, 0); r.connect(ears, 0, 1);
+      p.echo = blend(end, first, ears); end = p.echo.out; p.sway = wave(.3, p.pan.pan, 0);
+    }
+    if (id === 'hats') { p.bits = drive(); end.connect(p.bits); const d = ctx.createDelay(1); p.again = gain(0); d.delayTime.value = EIGHTH; d.connect(p.again).connect(d); p.echo = blend(p.bits, d, d); end = p.echo.out; }
+    if (id === 'lead' || id === 'bass') { p.hot = drive(); p.driven = blend(end, p.hot, p.hot); end = p.driven.out; }
+    if (id === 'lead' || id === 'bass' || id === 'drone') { p.wide = blend(end, ...(id === 'lead' ? wide(1.5, 3, .5) : id === 'bass' ? wide(.8, 5, .4) : wide(.4, 4, .5))); end = p.wide.out; }
+    if (id === 'drone') {
+      p.sway = wave(.25, p.pan.pan, 0);
+      // rain chops the drone into drops: four choppers at speeds that never line up, each wandering in time, loudness and place
+      const drop = curve(x => { const t = (x + 1) / 2; return t < .05 ? t / .05 : ((1 - t) / .95) ** 4; }), room = ctx.createConvolver();
+      p.held = gain(); p.rain = gain(0); p.room = gain(0); room.buffer = hall();
+      p.drops = [[1, -1], [1.31, 1], [.77, .45], [1.67, -.5]].map(([speed, side], i) => {
+        const lfo = ctx.createOscillator(), env = ctx.createWaveShaper(), chop = gain(0), accent = gain(.65), pan = ctx.createStereoPanner(), amt = gain(0);
+        lfo.type = 'sawtooth'; env.curve = drop; lfo.connect(env).connect(chop.gain); lfo.start();
+        wave(.37 + i * .13, lfo.detune, 500); wave(.9 + i * .37, accent.gain, .35);
+        const move = wave(.11 + i * .05, pan.pan, 0);
+        end.connect(chop).connect(accent).connect(pan).connect(amt).connect(p.rain);
+        return { lfo, speed, side, pan, move, amt };
+      });
+      p.rain.connect(band); p.rain.connect(room).connect(p.room).connect(band);
+      end.connect(p.held); end = p.held;
+    }
+    end.connect(p.pan).connect(id === 'kick' ? bus : band);
+  }
+  tune(0, 0);
+}
+async function load() {
+  await Promise.all(Object.keys(NIGHT.mix).map(async id => {
+    if (part[id].buffer) return;
+    try { part[id].buffer = await ctx.decodeAudioData((await fetchPart(id)).slice(0)); } catch (e) { /* the others still play */ }
+  }));
+  const ready = Object.values(part).filter(p => p.buffer);
+  if (!ready.length) throw new Error('no sound');
+  if (!running) started = ctx.currentTime + .05;
+  for (const p of ready) if (!p.src) {      // a part that arrives late joins in time with the rest
+    play(Object.keys(part).find(id => part[id] === p), Math.max(started, ctx.currentTime + .05), 0);
+  }
+  running = true;
+}
+const level = () => out.gain.setTargetAtTime(playing ? (ducked ? .3 : 1) : 0, ctx.currentTime, playing ? .15 : .06);
+let turn = 0;
+async function press() {
+  const mine = ++turn; let slow = 0; playing = !playing; say();
+  if (!playing) { level(); setTimeout(() => { if (mine === turn) ctx.suspend(); }, 500); return; }
+  try {
+    if (!ctx) build();
+    const woke = ctx.resume();               // inside the tap, or phones refuse
+    slow = running ? 0 : setTimeout(() => { if (mine === turn) $('sub').textContent = 'One second'; }, 350);
+    await woke; await load(); clearTimeout(slow);
+    if (mine !== turn) return;
+    level(); say();
+  } catch (e) {
+    clearTimeout(slow); if (mine !== turn) return;
+    playing = false; say(); $('sub').textContent = 'The sound didn\u2019t load, press to try again';
   }
 }
-const freqData=new Uint8Array(128);
-function getAmplitude() {
-  if(!analyser||!audioPlaying) return 0;
-  analyser.getByteFrequencyData(freqData);
-  let b=0; for(let i=2;i<12;i++) b+=freqData[i];
-  return b/(10*255);
+// the hour where you're listening: what to call it before you press, and after
+let landed = -1e4;                           // when "ing" last came or went
+function partOfDay() {
+  const h = +new Date().toLocaleString('en-US', { hour:'numeric', hourCycle:'h23', timeZone:where.tz });
+  return h < 5 || h >= 21 ? ['tonight', 'night'] : h < 12 ? ['this morning', 'morning'] : h < 17 ? ['this afternoon', 'afternoon'] : ['this evening', 'evening'];
+}
+const title = () => {
+  const [when] = partOfDay(), place = where.name ? 'in ' + where.name : 'where you are', put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  put($('part'), ' ' + when); put($('in'), place); if ($('head').classList.contains('playing') !== playing) { $('head').classList.toggle('playing', playing); landed = performance.now(); }
+  const said = (playing ? 'Hearing ' : 'Hear ') + when + ' ' + place; if ($('head').getAttribute('aria-label') !== said) $('head').setAttribute('aria-label', said);
+};
+document.fonts.ready.then(() => { const i = $('ing').firstElementChild; $('head').style.setProperty('--ing', i.getBoundingClientRect().width / parseFloat(getComputedStyle(i).fontSize) - .5 + 'em'); });
+function say() {
+  title();
+  $('sub').textContent = playing ? 'It won\u2019t sound like this again\nTake something away' : 'Press anywhere';
+  $('press').setAttribute('aria-label', playing ? 'Stop the music' : 'Play');
+  $('sound').setAttribute('aria-label', playing ? 'Pause' : 'Play'); $('sound').querySelector('path').setAttribute('d', playing ? 'M4 3h4v14H4zM12 3h4v14h-4z' : 'M6 3v14l11-7z');
+}
+$('press').addEventListener('click', press); $('sound').addEventListener('click', press);
+$('layers').addEventListener('click', e => {
+  const b = e.target.closest('.layer'); if (!b) return;
+  const l = b.dataset.layer; state[l] = STATES[(STATES.indexOf(state[l]) + 1) % 3]; label(l); tune(.1, .15);
+});
+// a call or another app can take the sound away on a phone; take it back when you return
+document.addEventListener('visibilitychange', () => { if (!document.hidden && playing && ctx && ctx.state !== 'running') ctx.resume(); });
+// the SoundCloud player and the night don't play over each other
+addEventListener('blur', () => setTimeout(() => { if (document.activeElement === $('sc') && playing) press(); }, 0));
+
+// ── WHAT THE NIGHT DOES TO IT ── (the numbers live in night.js)
+const BLANK = { temp:null, wind:null, from:null, wet:null, amount:0, lines:null, delays:null }, reading = { ...BLANK };
+// where the sun is, from the place and the time alone: degrees above the horizon, and how far east (1) or west (-1)
+function sunAt(at, ms) {
+  const r = Math.PI / 180, d = ms / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * r, e = 23.439 * r, lat = at.lat * r;
+  const L = (280.459 + .98564736 * d + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * r, dec = Math.asin(Math.sin(e) * Math.sin(L));
+  const ha = (18.697374558 + 24.06570982441908 * d) * 15 * r + at.lon * r - Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));
+  const alt = Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(ha));
+  return { alt:alt / r, east:Math.sin(Math.atan2(-Math.cos(dec) * Math.sin(ha), Math.sin(dec) * Math.cos(lat) - Math.cos(dec) * Math.cos(ha) * Math.sin(lat))) };
+}
+// how high the sun is for today: 0 whenever it's down, 1 at its highest
+let peakFor = '', peak = 1;
+function sunHeight() {
+  const now = Date.now(), sin = t => Math.sin(sunAt(where, t).alt * Math.PI / 180), key = where.lat + ',' + where.lon + Math.floor(now / 36e5);
+  if (key !== peakFor) { peakFor = key; peak = Math.max(...Array.from({ length:145 }, (_, i) => sin(now + (i - 72) * 6e5))); }
+  return peak <= 0 ? 0 : Math.min(1, Math.max(0, sin(now) / peak));
+}
+function sunWords() {
+  const now = Math.floor(Date.now() / 6e4) * 6e4, up = t => sunAt(where, t).alt > -.833, day = up(now), late = !day && !/morning/.test(partOfDay()[1]) && +new Date(now).toLocaleString('en-US', { hour:'numeric', hourCycle:'h23', timeZone:where.tz }) >= 12;
+  for (let m = 1; m < 1440; m++) { const t = now + (late ? -m : m) * 6e4; if (up(t) !== day) return (day ? 'sunset at ' : late ? 'sun set at ' : 'sunrise at ') + clock(late ? t : t - 6e4); }
+  return day ? 'sun up all day' : 'no sun today';
+}
+function tune(t = NIGHT.glide / 3, G = NIGHT.glide / 3) {
+  if (!ctx) return;
+  const now = ctx.currentTime, set = (p, v, k = G) => t ? p.setTargetAtTime(v, now, k) : (p.value = v), N = NIGHT;
+  const wet_ = reading.wet && shaping('rain') ? reading.wet : null, up = shaping('sun') ? sunHeight() : null;
+  const step = up == null || up >= .25 ? 1 : N.sun.nightRhythm + (1 - N.sun.nightRhythm) * (up / .25) ** .6;
+  for (const id in part) set(part[id].gate.gain, heard(id) ? N.mix[id] * (id === 'bass' || id === 'hats' ? step : id === 'drone' && wet_ ? slide(reading.amount, N[wet_].from, N[wet_].drone) : 1) / FILE_GAIN[id] : 0, t);
+  // the sun: light, room, breath, and the melody's speed
+  const light = up == null ? null : up ** .4;
+  set(shelf.gain, light == null ? 0 : slide(light, [0, 1], N.sun.topEnd)); night.set(set, light == null ? 0 : N.sun.hall * Math.max(0, 1 - up / .25) ** .8);
+  breath.set(set, light == null ? 0 : N.sun.breath * (1 - light)); set(sweep, light == null ? 0 : 2100 * (1 - light));
+  if (running) for (const id of ['lead', 'keys']) { const p = part[id]; if (!p.src || speedOf(id) === p.rate) continue; if (now > p.free) play(id, now + .03, .6); else setTimeout(() => tune(), 700); }
+  // temperature on the lead
+  const L = part.lead, T = N.temperature, warm = reading.temp != null && shaping('air') ? slide(reading.temp, T.from, [0, 1]) ** T.curve : 0;
+  L.echo.set(set, warm * T.echo); set(L.again.gain, warm * T.repeats); shape(L.hot, Math.round(warm * T.drive * 20) / 20, () => push(L.hot.key)); L.driven.set(set, warm * T.driven); L.wide.set(set, warm * T.wide); set(L.sway, Math.min(1, warm * 1.4) * T.sway * .5);
+  // wind on the bass
+  const B = part.bass, W = N.wind, w = reading.wind && shaping('wind') ? slide(reading.wind, W.from, [0, 1]) : 0;
+  shape(B.hot, Math.round(w * W.drive * 20) / 20, () => push(B.hot.key)); B.driven.set(set, w * W.driven); B.wide.set(set, w * W.wide); set(B.pan.pan, Math.sin((reading.from || 0) * Math.PI / 180) * W.lean * w);   // east is right
+  // delays on the hats
+  const H = part.hats, late = where.nyc && reading.delays && shaping('trains') ? slide(reading.delays, N.trains.from, [0, 1]) ** .7 : 0;
+  shape(H.bits, Math.round(slide(late, [0, 1], N.trains.bits)), () => steps(2 ** (H.bits.key - 1))); H.echo.set(set, late * N.trains.echo); set(H.again.gain, late * N.trains.repeats); set(comp.ratio, slide(late, [0, 1], N.trains.squeeze));
+  // rain and snow on the drone: it stops swaying, and snow drifts it left
+  const D = part.drone, fall = wet_ ? slide(reading.amount, N[wet_].from, [0, 1]) : 0; D.wide.set(set, .3); set(D.sway, wet_ ? .3 * Math.max(0, 1 - 2 * Math.sqrt(fall)) : .3); set(D.pan.pan, wet_ === 'snow' ? -.7 * fall ** .7 : 0);
+  // rain breaks it into drops: harder rain is faster, wider, further into the room, with less of the drone held underneath
+  const R = N.rain, wetter = wet_ === 'rain' ? fall ** R.curve : null, at = r => slide(wetter, [0, 1], r);
+  set(D.held.gain, wetter == null ? 1 : at(R.held)); set(D.rain.gain, wetter == null ? 0 : 1); set(D.room.gain, wetter == null ? 0 : at(R.room));
+  if (wetter != null) D.drops.forEach((d, i) => {
+    set(d.lfo.frequency, at(R.patter) * d.speed); set(d.pan.pan, d.side * at(R.spread) * .75); set(d.move, at(R.spread) * .25);
+    set(d.amt.gain, i < 2 ? 1 : wetter);     // two choppers in a drizzle, all four in a downpour
+  });
+  set(hush.frequency, wet_ === 'snow' ? slide(reading.amount, N.snow.from, N.snow.softness) : 20000);
 }
 
-// ── MAGNETIC BIO ──
-// The hero as sentences. The two marked optional restate the thesis in the
-// first paragraph, so shedding them on a cramped viewport costs no claim --
-// they are the last thing given up before the type would go below FONT_MIN.
-const BIO_PARAGRAPHS = [
-  [ {t:"doux is a music format that can't be played twice."} ],
-  [ {t:"Finished stems, modulated live by whatever's actually happening around you."},
-    {t:"A blizzard over Brooklyn, the delayed L Train making you late for work, a match in progress."},
-    {t:"There's no canonical version.", optional:true},
-    {t:"No master to license, nothing for a catalog fund to price as yield, nothing for a model to train on."},
-    {t:"What you just heard is gone.", optional:true} ],
-  [ {t:"I'm Elias Goodman. I produce as eegee and spent five years in financial communications watching songs get repriced as assets."},
-    {t:"doux is the counterargument."} ]
+// ── LIVE READINGS ──
+const BROOKLYN = { name:'Brooklyn', lat:40.68, lon:-73.94, tz:'America/New_York', nyc:true, us:true, home:true };
+let where = BROOKLYN, homeKept = null;
+const COMPASS = ['north','northeast','east','southeast','south','southwest','west','northwest'];
+// Every NYC team, by ESPN league path and abbreviation. ESPN files the
+// Knicks under NY, the Liberty under NY, and Red Bulls under RBNY.
+const NYC_LEAGUES = [
+  ['basketball/nba',   ['NY','BKN']],
+  ['hockey/nhl',       ['NYR','NYI']],
+  ['football/nfl',     ['NYG','NYJ']],
+  ['baseball/mlb',     ['NYM','NYY']],
+  ['basketball/wnba',  ['NY']],
+  ['soccer/usa.1',     ['NYC','RBNY']],
+  ['soccer/usa.nwsl',  ['GFC']]
 ];
 
-const bioCanvas = document.getElementById('bio-canvas');
-const bctx = bioCanvas.getContext('2d');
-
-// The hero is set as large as fits between its top anchor and whatever sits
-// below it, down to a readability floor. A short viewport gets smaller type
-// instead of a clipped last line.
-const FONT_MAX = 14.5, FONT_MIN = 11;
-let FONT_SIZE = FONT_MAX;
-let LINE_H = FONT_SIZE * 1.72;
-let FONT = `italic 300 ${FONT_SIZE}px "Fraunces", Georgia, serif`;
-
-let canvasW = 0, canvasH = 0;
-let words = [];
-
-function setupBioCanvas() {
-  const dpr = window.devicePixelRatio || 1;
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  canvasW = w; canvasH = h;
-  bioCanvas.width = w * dpr;
-  bioCanvas.height = h * dpr;
-  bioCanvas.style.width = w + 'px';
-  bioCanvas.style.height = h + 'px';
-  bctx.setTransform(1,0,0,1,0,0);
-  bctx.scale(dpr, dpr);
-  layoutWords();
-}
-
-// Lay the paragraphs out at one candidate size. Returns the words and the
-// baseline of the last line so the caller can test the fit.
-function buildWords(size, margin, maxW, homeTop, withOptional) {
-  FONT_SIZE = size;
-  LINE_H = size * 1.72;
-  FONT = `italic 300 ${size}px "Fraunces", Georgia, serif`;
-  bctx.font = FONT;
-  const out = [];
-  let y = homeTop + size;
-  for (let p = 0; p < BIO_PARAGRAPHS.length; p++) {
-    if (p > 0) y += LINE_H * 1.4;   // next line, plus a gap between beats
-    let x = margin;
-    const para = BIO_PARAGRAPHS[p].filter(sn => withOptional || !sn.optional).map(sn => sn.t).join(' ');
-    for (const word of para.split(' ')) {
-      const ww = bctx.measureText(word + ' ').width;
-      if (x + ww > margin + maxW && x > margin) { x = margin; y += LINE_H; }
-      out.push({ text: word, homeX: x, homeY: y, x: x, y: y, vx: 0, vy: 0 });
-      x += ww;
-    }
-  }
-  return { out: out, bottom: y };
-}
-
-// Largest size at or below FONT_MAX whose last baseline clears whatever is
-// pinned below the hero. Reports fits:false if it bottoms out at FONT_MIN.
-function fitHero(margin, maxW, homeTop, withOptional) {
-  const below = document.getElementById('hero-below');
-  const reserve = below ? canvasH - below.getBoundingClientRect().top + 12 : 40;
-  const limit = canvasH - reserve;
-  for (let size = FONT_MAX; ; size -= 0.25) {
-    const built = buildWords(size, margin, maxW, homeTop, withOptional);
-    if (built.bottom <= limit) { built.fits = true; return built; }
-    if (size <= FONT_MIN) { built.fits = false; return built; }
-  }
-}
-
-function layoutWords() {
-  const margin = isMobile ? 24 : 48;
-  const maxW = canvasW - margin * 2;
-  // Anchor the hero below whatever the icon ring actually occupies, rather
-  // than at a fixed fraction -- the ring is positioned in % but each icon is
-  // a fixed 92px, so on short viewports a fraction alone lands on the labels.
-  const lower = document.getElementById('icon-music');
-  const iconsBottom = lower ? lower.getBoundingClientRect().bottom : 0;
-  const homeTop = Math.max(canvasH * (isMobile ? 0.67 : 0.73), iconsBottom + (isMobile ? 16 : 24));
-  const takes = document.getElementById('two-takes');
-
-  // Try the whole composition first. The placeholder takes module is the
-  // lowest-value thing on the page, so it is what yields when the hero
-  // cannot reach its readability floor with it present.
-  // Degradation ladder, least-valuable thing first. The two optional
-  // sentences only restate the thesis, so they go before the takes module,
-  // which is the page's one demonstration of the claim the hero makes.
-  if (takes) takes.style.display = '';
-  let built = fitHero(margin, maxW, homeTop, true);
-  if (!built.fits) built = fitHero(margin, maxW, homeTop, false);
-  if (!built.fits && takes) {
-    takes.style.display = 'none';
-    built = fitHero(margin, maxW, homeTop, false);
-  }
-  // Last resort -- a landscape phone has no room for a hero at any legible
-  // size. Draw none rather than spill it off the bottom; the same copy is
-  // still in the .sr-only block for screen readers and crawlers.
-  words = built.fits ? built.out : [];
-}
-
-let magnetPos = null;
-let magnetStrength = 0;
-let magnetPower = 1.0;
-
-function updateWords(amp) {
-  const targetStrength = magnetPos ? 1 : 0;
-  magnetStrength += (targetStrength - magnetStrength) * 0.12;
-
-  const isDark = document.documentElement.classList.contains('dark');
-  bctx.clearRect(0, 0, canvasW + 4, canvasH * 3);
-  bctx.font = FONT;
-  bctx.fillStyle = isDark ? 'rgba(232,228,220,0.85)' : 'rgba(28,25,23,0.82)';
-
-  const PULL_RANGE = 220 + magnetPower * 60;
-  const PULL_STRENGTH = 0.18;
-  const SPRING = 0.08;
-  const DAMPING = 0.72;
-
-  for (const word of words) {
-    if (magnetPos && magnetStrength > 0.01) {
-      const dx = magnetPos.x - word.x;
-      const dy = magnetPos.y - word.y;
-      const dist = Math.sqrt(dx*dx + dy*dy);
-      if (dist < PULL_RANGE) {
-        const influence = Math.max(0, 1 - dist/PULL_RANGE);
-        const falloff = magnetPower > 1.2
-          ? influence * influence * influence
-          : influence * influence;
-        const pull = falloff * PULL_STRENGTH * magnetStrength * magnetPower;
-        word.vx += dx * pull;
-        word.vy += dy * pull;
-      } else if (magnetPower > 1.2 && dist < PULL_RANGE * 2) {
-        const outerInfluence = Math.max(0, 1 - dist/(PULL_RANGE*2)) * 0.015 * magnetStrength;
-        word.vx += (dx/dist) * outerInfluence;
-        word.vy += (dy/dist) * outerInfluence;
-      }
-    }
-
-    word.vx += (word.homeX - word.x) * SPRING;
-    word.vy += (word.homeY - word.y) * SPRING;
-
-    word.vx *= DAMPING;
-    word.vy *= DAMPING;
-    word.x += word.vx;
-    word.y += word.vy;
-
-    const distFromHome = Math.sqrt((word.x-word.homeX)**2 + (word.y-word.homeY)**2);
-    const displaced = Math.min(1, distFromHome / 40);
-    bctx.globalAlpha = isDark ? 0.6 + displaced * 0.4 : 0.75 + displaced * 0.2;
-    bctx.fillText(word.text, word.x, word.y);
-  }
-  bctx.globalAlpha = 1;
-}
-
-// ── ANIMATION LOOP ──
-function loop() {
-  requestAnimationFrame(loop);
-  const raw = getAmplitude();
-  smoothAmp = smoothAmp + (raw - smoothAmp) * 0.12;
-  updateWords(smoothAmp);
-}
-
-window.addEventListener('load', () => {
-  const ready = () => { setupBioCanvas(); loop(); };
-  document.fonts && document.fonts.ready ? document.fonts.ready.then(ready) : setTimeout(ready, 400);
-});
-window.addEventListener('resize', () => { setupBioCanvas(); });
-
-// ── DRAG ──
-const DROP_RADIUS=isMobile?70:86;
-let dragging=null,dragOffX=0,dragOffY=0,snapLeft=0,snapTop=0,activeIcon=null,longPressTimer=null;
-const iconHomes={};
-
-function dzCenter(){const r=document.getElementById('drop-zone').getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};}
-function dist(x1,y1,x2,y2){return Math.hypot(x2-x1,y2-y1);}
-function iconCenter(icon){const r=icon.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};}
-
-function startDrag(icon,cx,cy) {
-  if(icon.classList.contains('in-zone')) return;
-  clearTimeout(longPressTimer); icon.classList.remove('press-peek');
-  dragging=icon; if(!isMobile&&cursor) cursor.classList.add('dragging');
-  icon.classList.add('dragging-now');
-  const r=icon.getBoundingClientRect(); snapLeft=r.left; snapTop=r.top;
-  iconHomes[icon.id]={left:r.left,top:r.top};
-  dragOffX=cx-r.left; dragOffY=cy-r.top;
-  icon.style.cssText=`position:fixed!important;left:${r.left}px!important;top:${r.top}px!important;right:auto!important;bottom:auto!important;transition:none!important;z-index:100!important;`;
-}
-
-function moveDrag(cx,cy) {
-  if(!dragging) return;
-  dragging.style.left=(cx-dragOffX)+'px';
-  dragging.style.top=(cy-dragOffY)+'px';
-  const ic=iconCenter(dragging),c=dzCenter(),dz=document.getElementById('drop-zone');
-  if(dist(ic.x,ic.y,c.x,c.y)<DROP_RADIUS){dz.classList.add('ready');dz.classList.remove('active');}
-  else{dz.classList.remove('ready');dz.classList.add('active');}
-  const isTopIcon = dragging.id === 'icon-writing' || dragging.id === 'icon-doux';
-  magnetPower = isTopIcon ? 1.8 : 1.0;
-  magnetPos = { x: ic.x, y: ic.y };
-}
-
-function endDrag(cx,cy) {
-  if(!dragging) return;
-  if(!isMobile&&cursor) cursor.classList.remove('dragging');
-  dragging.classList.remove('dragging-now');
-  document.getElementById('drop-zone').classList.remove('active','ready');
-  const ic=iconCenter(dragging),c=dzCenter(),hit=dist(ic.x,ic.y,c.x,c.y)<DROP_RADIUS;
-  const icon=dragging; dragging=null;
-  magnetPos=null; magnetPower=1.0;
-  if(hit){lockInZone(icon);}else{snapBackIcon(icon,null);}
-}
-
-function lockInZone(icon) {
-  activeIcon=icon;
-  const c=dzCenter(),iw=icon.offsetWidth,ih=icon.offsetHeight;
-  icon.style.cssText=`position:fixed!important;left:${c.x-iw/2}px!important;top:${c.y-ih/2}px!important;right:auto!important;bottom:auto!important;z-index:6!important;transition:left .35s cubic-bezier(0.34,1.56,0.64,1),top .35s cubic-bezier(0.34,1.56,0.64,1)!important;pointer-events:none!important;`;
-  icon.classList.add('in-zone');
-  document.getElementById('zone-label').style.opacity='0';
-  document.getElementById('drop-zone').classList.add('locked');
-  if(navigator.vibrate) navigator.vibrate(12);
-  setTimeout(()=>openOverlay(icon.dataset.target),300);
-}
-function releaseFromZone(icon) {
-  if(!icon) return;
-  icon.classList.remove('in-zone');
-  document.getElementById('zone-label').style.opacity='1';
-  document.getElementById('drop-zone').classList.remove('locked');
-  const home=iconHomes[icon.id];
-  if(home){snapLeft=home.left;snapTop=home.top;}
-  snapBackIcon(icon,null); activeIcon=null;
-}
-function snapBackIcon(icon,cb) {
-  icon.style.cssText=`position:fixed!important;left:${snapLeft}px!important;top:${snapTop}px!important;right:auto!important;bottom:auto!important;transition:left .55s cubic-bezier(0.34,1.56,0.64,1),top .55s cubic-bezier(0.34,1.56,0.64,1)!important;z-index:5!important;`;
-  setTimeout(()=>{icon.style.cssText='';if(cb)cb();},580);
-}
-
-document.querySelectorAll('.icon').forEach(icon=>{
-  icon.addEventListener('mousedown',e=>{e.preventDefault();startDrag(icon,e.clientX,e.clientY);});
-  icon.addEventListener('touchstart',e=>{
-    const t=e.touches[0];
-    longPressTimer=setTimeout(()=>{icon.classList.add('press-peek');if(navigator.vibrate)navigator.vibrate([6,30,6]);setTimeout(()=>icon.classList.remove('press-peek'),600);},400);
-    startDrag(icon,t.clientX,t.clientY);
-  },{passive:true});
-  icon.addEventListener('touchend',e=>{
-    clearTimeout(longPressTimer);
-    const t=e.changedTouches[0];
-    const moved=Math.hypot(t.clientX-snapLeft-icon.offsetWidth/2,t.clientY-snapTop-icon.offsetHeight/2);
-    if(isMobile&&moved<10&&dragging){
-      dragging.classList.remove('dragging-now');dragging.style.cssText='';
-      document.getElementById('drop-zone').classList.remove('active','ready');
-      const ti=dragging;dragging=null;magnetPos=null;magnetPower=1.0;
-      if(navigator.vibrate)navigator.vibrate(8);
-      lockInZone(ti);return;
-    }
-    endDrag(t.clientX,t.clientY);
-  });
-});
-document.addEventListener('mousemove',e=>moveDrag(e.clientX,e.clientY),{passive:true});
-document.addEventListener('mouseup',e=>endDrag(e.clientX,e.clientY));
-document.addEventListener('touchmove',e=>{clearTimeout(longPressTimer);moveDrag(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
-
-function openOverlay(id){const ov=document.getElementById(id);ov.classList.add('open');bindHover(ov);}
-function closeOverlay(id){document.getElementById(id).classList.remove('open');if(activeIcon&&activeIcon.dataset.target===id)releaseFromZone(activeIcon);}
-document.querySelectorAll('.overlay').forEach(ov=>{ov.addEventListener('click',e=>{if(e.target===ov)closeOverlay(ov.id);});});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(o=>closeOverlay(o.id));});
-// ── RIGHT NOW ──
-// Everything on this line is live and keyless, so the page stays static.
-// Weather: Open-Meteo, same endpoint/units doux-v3's fetchWeather() uses,
-// plus wind_direction_10m for the compass point.
-// Market: Coinbase 24h open vs last. This replaced VIX, which cannot be had
-// from a static origin -- doux-v3 reads it via /api/fred?series=vix (FRED key
-// + CORS allowlisted to doux.studio), and Stooq refuses cross-origin. To put
-// VIX back, add an /api/vix route to THIS project with a FRED_API_KEY.
-// Either source failing drops its own segment; the line never shows an error.
-const COMPASS = ['N','NE','E','SE','S','SW','W','NW'];
-
-async function weatherSegment(){
-  const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=40.7128&longitude=-74.0060&current=temperature_2m,wind_speed_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph');
+async function readWeather(at){
+  const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude='+at.lat+'&longitude='+at.lon+'&current=temperature_2m,wind_speed_10m,wind_direction_10m,rain,showers,snowfall&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto');
   if(!r.ok) throw new Error('weather '+r.status);
-  const c = (await r.json()).current;
-  const dir = COMPASS[Math.round(c.wind_direction_10m/45)%8];
-  return [Math.round(c.temperature_2m)+'°F', 'wind '+Math.round(c.wind_speed_10m)+'mph '+dir];
+  const d = await r.json(), c = d.current, hourly = 3600 / (c.interval || 3600);
+  if (![c.temperature_2m, c.wind_speed_10m, c.wind_direction_10m].every(Number.isFinite)) throw new Error('weather');
+  const snow = (c.snowfall || 0) * hourly, rain = ((c.rain || 0) + (c.showers || 0)) * hourly;     // cm and mm an hour
+  return { tz:d.timezone, temp:Math.round(c.temperature_2m), wind:Math.round(c.wind_speed_10m), from:c.wind_direction_10m, wet:snow > 0 ? 'snow' : rain > 0 ? 'rain' : null, amount:snow || rain };
 }
-async function marketSegment(){
-  const r = await fetch('https://api.exchange.coinbase.com/products/BTC-USD/stats');
-  if(!r.ok) throw new Error('coinbase '+r.status);
-  const d = await r.json();
-  const open = parseFloat(d.open), last = parseFloat(d.last);
-  if(!open || !last) throw new Error('coinbase payload');
-  const pct = ((last-open)/open)*100;
-  return ['BTC '+(pct>=0?'+':'−')+Math.abs(pct).toFixed(1)+'%'];
+async function placeName(at){
+  const r = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+at.lat+'&longitude='+at.lon+'&localityLanguage=en');
+  if(!r.ok) throw new Error('place '+r.status);
+  return r.json();
 }
-async function fetchRightNow(){
-  const el = document.getElementById('right-now');
-  if(!el) return;
-  const parts = (await Promise.all([weatherSegment(),marketSegment()].map(p=>p.catch(()=>[]))))
-    .flat();
-  el.textContent = parts.length ? 'right now: '+parts.join(' · ') : '';
+async function readTrains(){
+  const r = await fetch('https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/camsys%2Fsubway-alerts.json');
+  if(!r.ok) throw new Error('mta '+r.status);
+  const now = Date.now()/1000, routes = new Set();
+  for(const e of (await r.json()).entity||[]){
+    const a = e.alert; if(!a) continue;
+    if((a['transit_realtime.mercury_alert']||{}).alert_type!=='Delays') continue;
+    // active_period is epoch seconds; an alert with none is always active
+    const periods = a.active_period||[];
+    if(periods.length && !periods.some(p=>(p.start==null||now>=p.start)&&(p.end==null||now<p.end))) continue;
+    for(const ie of a.informed_entity||[]) if(ie.route_id) routes.add(ie.route_id);
+  }
+  const lines = [...routes].sort();
+  return { lines, delays:lines.length };
 }
-fetchRightNow(); setInterval(fetchRightNow, 60000);
+// Today's games (New York date) for every NYC team, all leagues at once.
+// A league that fails or is out of season just contributes nothing.
+async function fetchNyc(){
+  const day = new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}).replace(/-/g,'');
+  let missed = 0;
+  const leagues = await Promise.all(NYC_LEAGUES.map(([path, abbrs]) =>
+    fetch('https://site.api.espn.com/apis/site/v2/sports/'+path+'/scoreboard?dates='+day)
+      .then(r=>r.ok?r.json():Promise.reject(r.status)).catch(()=>{ missed++; return {}; })
+      .then(d=>(d.events||[]).map(ev=>{
+        const c = ev.competitions[0], st = c.status.type;
+        const side = h => { const t = c.competitors.find(x=>x.homeAway===h); return {abbr:t.team.abbreviation, name:t.team.shortDisplayName, score:+t.score||0}; };
+        const home = side('home'), away = side('away');
+        return { state:st.state, detail:(st.shortDetail||'').toLowerCase(), when:new Date(ev.date), home, away,
+                 mine:abbrs.includes(home.abbr)||abbrs.includes(away.abbr) };
+      }).filter(g=>g.mine))));
+  if(missed===NYC_LEAGUES.length || (missed && !leagues.flat().length)) throw new Error('scores');   // can't say "no games" with leagues missing
+  // live first, then what's coming up, then what's finished
+  const rank = { in:0, pre:1, post:2 };
+  return leagues.flat().sort((x,y)=>(rank[x.state]-rank[y.state])||(x.when-y.when));
+}
 
-// ── TWO TAKES (stub) ──
-// TODO: placeholder transport for the stub players. Real takes get wired here.
-function playTake(btn){
-  const take=btn.closest('.take'), a=take.querySelector('.take-audio');
-  document.querySelectorAll('.take').forEach(t=>{
-    if(t!==take){const o=t.querySelector('.take-audio');o.pause();o.currentTime=0;t.querySelector('.take-play').textContent='[ play ]';}
+const clock = d => new Date(d).toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', timeZone:where.tz }).toLowerCase();
+const seen = {}, stale = {}; let games = [];
+const pill = l => document.querySelector('[data-layer="' + l + '"]');
+const TELL = { on:'the condition is shaping the sound', plain:'condition off, the sound plays plain', off:'sound off' };
+function label(l, text) {
+  const b = pill(l), now = b.querySelector('.is-on'); if (text != null) now.textContent = text;
+  b.dataset.state = state[l]; const said = (NAMES[l] && now.textContent !== NAMES[l] ? NAMES[l] + ', ' : '') + now.textContent + ': ' + TELL[state[l]];
+  if (b.getAttribute('aria-label') !== said) b.setAttribute('aria-label', said);
+}
+function show() {
+  $('place').textContent = (where.name || 'Where you are') + ', ' + clock(Date.now());
+  const L = where.nyc && reading.lines, n = L ? L.length : 0, wetWord = reading.wet === 'snow' ? (reading.amount < 1 ? 'light snow' : reading.amount > 3 ? 'heavy snow' : 'snow') : reading.amount < 2.5 ? 'light rain' : reading.amount > 7.6 ? 'heavy rain' : 'rain';
+  title(); label('sun', sunWords());
+  label('air', reading.temp == null ? 'temperature' : where.us ? reading.temp + '\u00b0' : Math.round((reading.temp - 32) / 1.8) + '\u00b0C');
+  label('wind', reading.wind == null ? 'wind' : reading.wind ? COMPASS[Math.round(reading.from / 45) % 8] + ' wind, ' + (where.us ? reading.wind + ' mph' : Math.round(reading.wind * 1.609) + ' km/h') : 'no wind');
+  label('rain', wetWord); pill('rain').hidden = !reading.wet;
+  label('trains', !L ? 'trains' : !n ? 'no train delays' : n > 4 ? n + ' train lines delayed' : (n < 2 ? L[0] : L.slice(0, -1).join(', ') + ' and ' + L[n - 1]) + ' delayed'); pill('trains').hidden = !where.nyc;
+  const g = !where.nyc ? null : games.find(g => g.state === 'in') || games.find(g => g.state === 'post');
+  const [a, b] = g ? [g.home, g.away].sort((x, y) => y.score - x.score) : [];
+  $('score').textContent = g ? a.name + ' ' + a.score + ', ' + b.name + ' ' + b.score + (g.state === 'in' ? ', live' : '') : '';
+  // a quiet feed keeps its last true reading, and says when that was
+  $('quiet').textContent = Object.entries({ weather:'weather', trains:'trains', scores:'score' }).filter(([k]) => stale[k] && (where.nyc || k === 'weather')).map(([k, n]) => seen[k] ? n + ' last read at ' + clock(seen[k]) : k === 'scores' ? '' : 'can\u2019t reach the ' + n + ' right now').filter(Boolean).join(', ');
+}
+let round = 0;
+function refresh() {
+  if (document.hidden) return;
+  const t = round++, at = where, pull = (k, job, take) => job().then(v => { if (where !== at) return; take(v); seen[k] = Date.now(); stale[k] = false; }).catch(() => { if (where === at) stale[k] = true; }).then(() => { if (where === at) { show(); tune(); } });
+  pull('weather', () => readWeather(at), v => Object.assign(reading, v));
+  if (!at.nyc) return;
+  if (t % 2 === 0) pull('trains', readTrains, v => Object.assign(reading, v));
+  if (t % 3 === 0 || games.some(g => g.state === 'in')) pull('scores', fetchNyc, v => { games = v; });
+}
+show(); refresh(); setInterval(refresh, 60000); setInterval(() => { show(); todaysPhoto(); if (playing) tune(3, 3); }, 10000);
+setTimeout(() => $('locate').classList.add('here'), 2500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+
+// ── LOCATE ME ── asked for only on a press; rounded, and never stored
+function moveTo(place, now) {
+  if (where.home) homeKept = { reading:{ ...reading }, seen:{ ...seen }, stale:{ ...stale } };
+  const keep = place.home ? homeKept : { reading:{ ...BLANK, ...now }, seen:{ weather:Date.now() }, stale:{} };
+  where = place; Object.assign(reading, BLANK, keep.reading);
+  for (const k of ['weather', 'trains', 'scores']) { seen[k] = keep.seen[k]; stale[k] = keep.stale[k]; }
+  round = 0; $('locate').textContent = place.home ? 'locate me' : 'back to Brooklyn'; $('note').textContent = '';
+  title(); show(); todaysPhoto(); tune(); if (place.home || place.nyc) refresh();
+}
+let looking = false;
+async function locate() {
+  if (looking) return;
+  if (!where.home) return moveTo(BROOKLYN);
+  looking = true; $('locate').textContent = 'looking'; $('note').textContent = '';
+  let why = 'Couldn\u2019t find you';
+  try {
+    const p = await new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(ok, no, { timeout:10000, maximumAge:600000 }) : no());
+    const at = { lat:+p.coords.latitude.toFixed(2), lon:+p.coords.longitude.toFixed(2) };
+    why = 'Couldn\u2019t reach the weather where you are';
+    const [now, named] = await Promise.all([readWeather(at), Promise.race([placeName(at), new Promise(r => setTimeout(r, 5000))]).catch(() => null)]);
+    const { tz, ...air } = now, inBox = at.lat > 40.49 && at.lat < 40.92 && at.lon > -74.27 && at.lon < -73.68;
+    moveTo({ ...at, tz, name:named && (named.city || named.locality) || '', us:named ? named.countryCode === 'US' : /^en-US/.test(navigator.language), nyc:inBox && (!named || named.principalSubdivisionCode === 'US-NY') }, air);
+  } catch (e) { $('locate').textContent = 'locate me'; $('note').textContent = why + ', so this is still Brooklyn'; }
+  looking = false;
+}
+$('locate').addEventListener('click', locate);
+
+// ── THE GLYPHS ── what each condition does to them; the ranges are in night.js, the drawing in glyphs.js
+const canvas = $('glyphs'), drawn = Glyphs.start(canvas), phone = matchMedia('(max-width:760px)'); let near = true;
+const eased = {}, ease = (k, v, dt, s = .35) => eased[k] = still.matches || !(k in eased) ? v : eased[k] + (v - eased[k]) * (1 - Math.exp(-dt / s));
+const levels = {}; function loud(id) { const p = part[id]; if (!p || !playing) return 0; p.tap.getByteTimeDomainData(p.wave); let m = 0; for (const v of p.wave) m = Math.max(m, Math.abs(v - 128)); return Math.min(1, m / 128 / (NIGHT.mix[id] || 1) * 1.3); }
+const hung = [];                           // where the net is dipping, eased so it gives as things arrive
+function hangCorners(dt) {                 // the name, and the place with whatever is under it
+  const b = canvas.getBoundingClientRect(), range = document.createRange();
+  const box = els => { let o = null; for (const el of els) { range.selectNodeContents(el); if (getComputedStyle(el).visibility === 'hidden') continue; for (const q of range.getClientRects()) if (q.width > 2) o = o ? { left:Math.min(o.left, q.left), right:Math.max(o.right, q.right), top:Math.min(o.top, q.top), bottom:Math.max(o.bottom, q.bottom) } : { left:q.left, right:q.right, top:q.top, bottom:q.bottom }; } return o; };
+  [box([$('name')]), box([$('place'), $('locate'), $('note')])].forEach((r, i) => {
+    if (!r) return; const k = still.matches || !hung[i] ? 1 : 1 - Math.exp(-dt / .4), h = hung[i] ||= {};
+    for (const e of ['left', 'right', 'top', 'bottom']) { const v = r[e] - b[e === 'left' || e === 'right' ? 'left' : 'top']; h[e] = h[e] == null ? v : h[e] + (v - h[e]) * k; }
   });
-  if(a.paused){a.play();btn.textContent='[ stop ]';}
-  else{a.pause();a.currentTime=0;btn.textContent='[ play ]';}
+  // the net gives as "ing" lands or lifts, then settles straight again
+  const t = (performance.now() - landed) / 1000, up = x => x * x * (3 - 2 * x), g = $('ing').getBoundingClientRect(), em = parseFloat(getComputedStyle($('head')).fontSize);
+  const give = still.matches || t > 2.4 ? 0 : t < .6 ? up(t / .6) : up((2.4 - t) / 1.8);
+  hung[2] = { left:g.left - b.left, right:g.left - b.left + Math.max(g.width, em * .5), top:g.top - b.top + em * .3, bottom:g.top - b.top + em, hold:give };
+  Glyphs.clear(hung);
 }
-document.querySelectorAll('.take-audio').forEach(a=>{
-  a.addEventListener('ended',()=>{a.closest('.take').querySelector('.take-play').textContent='[ play ]';});
-});
+// ── TODAY'S PHOTO ── one for each day, by the calendar of the place you're hearing; the list is in night.js
+let photo = '', photoIn = false, picture = null, side = null, sideOn = false;
+function todaysPhoto() {
+  const [y, m, d] = new Date().toLocaleDateString('en-CA', { timeZone:where.tz }).split('-').map(Number), list = NIGHT.photos;
+  const src = list[Math.round(Date.UTC(y, m - 1, d) / 864e5) % list.length]; if (!drawn || src === photo) return;
+  photo = src; photoIn = false; const i = new Image();
+  $('head').style.color = NIGHT.words[src.replace(/.*\/|\.\w+$/g, '')] || '';
+  i.onload = () => setTimeout(() => { if (photo === src) { Glyphs.picture(i); side?.picture(i); picture = i; photoIn = true; } }, eased.show > .05 ? 900 : 0);     // the old one fades first
+  i.onerror = () => { if (photo === src) photo = ''; };     // plain for now; tried again at the next reading
+  i.src = src;
+}
+// ── THE MARKS, THE HEADERS, THE PORTRAIT ── each follows its own part of the song
+const MARK = { sun:'keys', air:'lead', wind:'bass', rain:'drone', trains:'hats' }, marks = [...document.querySelectorAll('.layer')].map(b => ({ el:b.querySelector('i'), l:b.dataset.layer, was:'' })), RAMP = [':', '\u00a6', '!', '|', 'l', 'I'];
+const { heads:spelled, hear } = Pixels(document.querySelectorAll('main h2, .doux-lead')), base = {}, trail = {}, bins = new Uint8Array(128); let running_ = 0, marked = 0;
+const inView = new IntersectionObserver(([e]) => { faceOn = e.isIntersecting; });
+let spin = 0, spinning = 0;                // the record: a turn every six seconds with the song, slow enough that nothing flickers; a drift without it
+const faceEl = $('me').querySelector('canvas'), face = Glyphs.make(); let faceOn = false, faceIn = false, faceKey = '';
+inView.observe($('me'));
+if (face.start(faceEl)) { const i = $('me').querySelector('img'), ready = () => { face.picture(i); faceIn = true; }; i.complete && i.naturalWidth ? ready() : i.addEventListener('load', ready); } else faceEl.remove();
+function follow(dt) {
+  const tick = performance.now() - marked > 90; if (tick) marked = performance.now();
+  if (tick) for (const m of marks) {
+    const v = levels[MARK[m.l]] || 0, id = MARK[m.l], t = trail[id] || [];
+    const s = still.matches || !playing ? '!|!' : [0, 6, 12].map(k => RAMP[Math.min(5, Math.floor((t[k] ?? v) * 6))]).join('');
+    if (s !== m.was) m.el.textContent = m.was = s;
+  }
+  for (const id in NIGHT.mix) { const v = levels[id] || 0; base[id] = (base[id] || 0) + (v - (base[id] || 0)) * (1 - Math.exp(-dt / .5)); (trail[id] ||= []).unshift(v); trail[id].length = Math.min(trail[id].length, 60); }
+  let loudness = 0; if (playing && ear) { ear.getByteFrequencyData(bins); for (let i = 2; i < 12; i++) loudness += bins[i] / 2550; }
+  const rise = Math.max(0, loudness - running_), f = dt * 60; running_ += (loudness - running_) * (1 - Math.pow(.88, f));
+  hear(still.matches ? 0 : rise, f); if (side && sideOn) workSheet.querySelector('iframe').contentWindow.hear?.(still.matches ? 0 : rise, f);
+  if (faceOn && !still.matches) { spinning += ((playing ? 1.05 : .1) - spinning) * (1 - Math.exp(-dt / .9)); spin = (spin + spinning * dt) % (2 * Math.PI); if (!faceEl.isConnected) $('me').querySelector('img').style.rotate = spin + 'rad'; }
+  if (!faceIn || !faceOn) return;
+  const w = faceEl.clientWidth, key = w + ' ' + playing; if (still.matches && key === faceKey) return; faceKey = key;
+  const v = still.matches ? 0 : Math.max(base.lead || 0, base.keys || 0);
+  face.draw(w, w, { Spin:spin, dir:[1, .15], T:windT, Live:1, Show:1, Weight:1, Warm:.5, Air:1.3, Wind:.1 + v * .3, Gust:v * .25, Smear:0, Slip:0, Train:0, Jit:v * .2, Tick:Math.floor(beatNow()) % 97, Turn:over(beatNow()), Wet:0, Fall:1, WetOn:0, SunX:0, Day:.8, Base:.72, Ink:.75 }, w > 320 ? 5 : 4, 1);
+}
+const beatNow = () => running && playing ? Math.max(0, ctx.currentTime - started - .055) / (60 / 127) : 0;
+const over = b => Math.sin(Math.PI * (b % 1)) ** 2;
+let windT = 0, was = 0, skip = 0, hatWas = 0, thrown = 0, lastDraw = 0, stillKey = '';
+function draw(ms) {
+  requestAnimationFrame(draw); if (document.hidden) return;
+  if (phone.matches && ms - lastDraw < 30) return;                 // phones: 30 frames a second
+  const dt = Math.min(.1, (ms - lastDraw) / 1000); lastDraw = ms;
+  for (const id in NIGHT.mix) { const now = still.matches ? 0 : loud(id); levels[id] = Math.max(now, (levels[id] || 0) * Math.exp(-dt / .16)); }
+  follow(dt); if (!drawn || (!near && !sideOn)) { if (!still.matches) windT += dt * .5; return; }
+  const w = canvas.clientWidth, h = canvas.clientHeight, K = NIGHT.glyphs, quiet_ = still.matches;
+  if (quiet_) { const key = [w, h, playing, JSON.stringify(state), JSON.stringify(reading), where.name, photo, photoIn, sideOn, $('head').ariaLabel, $('sub').textContent].join(); if (key === stillKey) return; stillKey = key; }
+  if (near) hangCorners(dt);
+  const sky = shaping('sun') ? sunAt(where, Date.now()) : { alt:14, east:0 }, lead = ease('lead', Math.max(base.lead, base.keys), dt, 1.5), low = ease('low', Math.max(base.bass, base.drone), dt, 1.5),     // slow levels: the song moves the picture, it never flashes it
+    lead_ = Math.max(levels.lead, levels.keys),  there = l => ease('on ' + l, state[l] === 'off' || (l === 'trains' && !where.nyc) ? 0 : 1, dt);
+  const live = ease('live', playing ? 1 : 0, dt, .8), speed = quiet_ ? 0 : .35 + .65 * live;
+  const cold = reading.temp != null && shaping('air'), blow = reading.wind && shaping('wind') ? reading.wind : 0;
+  const wind = ease('wind', blow ? slide(blow, K.wind.from, K.wind.bend) : 0, dt) * there('wind');
+  // the way it's going, on a map with north at the top
+  const to = blow ? (reading.from + 180) * Math.PI / 180 : Math.PI / 2, dir = [ease('dx', Math.sin(to), dt, 1), ease('dy', -Math.cos(to), dt, 1)];
+  windT += dt * speed * ease('rate', blow ? slide(blow, K.wind.from, K.wind.speed) : .12, dt);
+  const late = where.nyc && reading.delays && shaping('trains') ? reading.delays : 0;
+  if (!quiet_ && playing && levels.hats > .5 && hatWas <= .5 && ms - thrown > 1800) { was = skip; skip = skip % 97 + 1; thrown = ms; } hatWas = levels.hats;
+  const beat = beatNow();
+  const wet_ = reading.wet && state.rain !== 'off' ? reading.wet : null;
+  const look = {
+    dir, T:windT, Live:live, Show:ease('show', photoIn ? 1 : 0, dt, .3),
+    Weight:ease('weight', cold ? slide(reading.temp, K.temperature.from, K.temperature.weight) : 1, dt), Warm:ease('warm', cold ? slide(reading.temp, K.temperature.from, K.temperature.light) : .5, dt), Air:(.4 + .3 * there('air') + .3 * there('sun')),
+    SunX:ease('sunx', sky.east * slide(sky.alt, [-12, 0], [0, 1]), dt), Day:ease('day', slide(sky.alt, NIGHT.sun.from, [0, 1]), dt), Base:.37, Ink:.56, Sag:.7 + .08 * Math.sin(windT * 1.4) + low * .12,
+    Wind:wind * (1 + low * .5), Gust:(wind * .55 + low * .15) * there('wind') + lead * .1, Smear:wind * .3,
+    Slip:late ? slide(late, NIGHT.trains.from, K.trains.slip) : K.trains.slip[0] * .6, Skip:skip, Was:was, Glide:quiet_ ? 1 : (x => x * x * (3 - 2 * x))(Math.min(1, (ms - thrown) / 1400)), Train:ease('hats', state.trains === 'off' ? 0 : 1, dt) * live,
+    Jit:quiet_ ? 0 : live * lead_ * .2, Tick:Math.floor(beat) % 97, Turn:over(beat), Tear:quiet_ ? 0 : live * ease('tear', levels.kick, dt, levels.kick > (eased.tear || 0) ? .1 : .26) * K.kick.pull, Kick:Math.floor(beat) % 97,
+    Wet:wet_ ? slide(reading.amount, NIGHT[wet_].from, K[wet_].density) : 0, Fall:wet_ === 'snow' ? 2 : 1, WetOn:ease('wet', wet_ && shaping('rain') ? 1 : 0, dt)
+  }, cell = phone.matches ? 8 : 9;
+  if (near) { Glyphs.draw(w, h, look, cell, phone.matches ? 18 : 26); matchBar(ms); }
+  if (sideOn && side) side.draw(sideEl.clientWidth, sideEl.clientHeight, { ...look, ...NIGHT.side }, cell, 1);
+}
+// Where Safari paints its own strip behind the clock (iOS 18 and before) the photo can't show through, so the strip takes the colour of
+// the photo's top edge. Read just after a draw, while the canvas still holds it
+const bar = document.querySelector('meta[name=theme-color]'), ground = bar.content, dab = Object.assign(document.createElement('canvas'), { width:16, height:4 }).getContext('2d', { willReadFrequently:true });
+let barAt = 0;
+function matchBar(ms) {
+  if (!phone.matches || !canvas.clientHeight || (!still.matches && ms - barAt < 500)) return; barAt = ms;
+  const k = canvas.height / canvas.clientHeight; dab.drawImage(canvas, 0, $('over').offsetTop * k, canvas.width, 16 * k, 0, 0, 16, 4);
+  const d = dab.getImageData(0, 0, 16, 4).data, sum = [0, 0, 0]; for (let i = 0; i < d.length; i++) if (i % 4 < 3) sum[i % 4] += d[i];
+  bar.content = 'rgb(' + sum.map(v => Math.round(v / 64)).join() + ')';
+}
+todaysPhoto(); requestAnimationFrame(draw);
+new IntersectionObserver(([e]) => { near = e.isIntersecting; }).observe($('night'));
+// fetch the parts once the page itself is done, so the first press is quick
+addEventListener('load', () => setTimeout(() => { if (!navigator.connection?.saveData) Object.keys(NIGHT.mix).forEach(id => fetchPart(id).catch(() => {})); }, 300));
 
-function handleContact(btn){btn.textContent='sent ✓';btn.style.background='var(--contact-stroke)';setTimeout(()=>{btn.textContent='send →';btn.style.background='';},3000);}
+// ── BUILT PREVIEWS ──
+// Each built item can carry a short demo. data-preview names one file in
+// /previews/, or several with spaces between, shown side by side; data-frame picks the bezel (phone | reel | screen). The frame is built
+// and the file requested only on the first click; a missing file leaves the
+// frame with its note instead of a broken player. One preview open at a time.
+// A "group" item (sonified sports) has no data-preview -- its drawer holds
+// static sub-items rather than a video, so it opens/closes but never builds
+// a device frame. Toggling only closes items that are neither an ancestor
+// nor a descendant of the one clicked, so opening a sub-preview doesn't
+// slam its own parent drawer shut, and opening the parent doesn't stop a
+// sibling group's open sub-preview.
+function closePreview(item){
+  item.classList.remove('previewing');
+  item.querySelectorAll(':scope > .built-preview video').forEach(v=>v.pause());
+  const b=item.querySelector(':scope > span > .built-preview-toggle');
+  const isGroup=!item.dataset.preview;
+  b.textContent=isGroup?'expand':'preview'; b.setAttribute('aria-expanded','false');
+}
+function clip(src,shape,inner){
+  const cell=document.createElement('div'); cell.className='clip';
+  const frame=document.createElement('div'); frame.className='device-frame '+shape;
+  const note=document.createElement('div'); note.className='device-empty'; note.textContent='demo coming';
+  const video=document.createElement('video');
+  video.muted=true; video.loop=true; video.playsInline=true; video.controls=true; video.preload='metadata';
+  video.addEventListener('loadeddata',()=>{frame.classList.add('loaded');video.play().catch(()=>{});});
+  video.addEventListener('error',()=>frame.classList.remove('loaded'));
+  // Sound toggle. Unmuting a clip pauses the site's own instrument and mutes
+  // the clip beside it, so nothing plays over anything else; volumechange
+  // keeps the label honest when the native controls are used instead.
+  const sound=document.createElement('button'); sound.type='button'; sound.className='preview-sound';
+  const syncSound=()=>{const on=!video.muted&&video.volume>0; sound.textContent=on?'sound on':'sound off'; sound.setAttribute('aria-pressed',on);};
+  sound.addEventListener('click',()=>{video.muted=!video.muted; if(!video.muted){video.volume=video.volume||1; video.play().catch(()=>{});}});
+  video.addEventListener('volumechange',()=>{syncSound(); if(video.muted) return; if(playing) press(); inner.querySelectorAll('video').forEach(v=>{if(v!==video) v.muted=true;});});
+  syncSound();
+  frame.append(video,note); cell.append(frame,sound);
+  video.src=src; video.load();   // Safari won't start fetching a src set on a detached-at-creation <video> without an explicit load()
+  return cell;
+}
+function togglePreview(item){
+  const wasOpen=item.classList.contains('previewing');
+  document.querySelectorAll('.built-item.previewing').forEach(other=>{
+    if(other!==item && !other.contains(item) && !item.contains(other)) closePreview(other);
+  });
+  if(wasOpen){ closePreview(item); return; }
+  const isGroup=!item.dataset.preview;
+  if(!isGroup){
+    let box=item.querySelector(':scope > .built-preview');
+    if(!box){
+      box=document.createElement('div'); box.className='built-preview';
+      const inner=document.createElement('div'); inner.className='built-preview-inner';
+      for(const src of item.dataset.preview.split(' ')) inner.append(clip(src,item.dataset.frame||'screen',inner));
+      box.append(inner); item.append(box);
+    } else box.querySelectorAll('.loaded video').forEach(v=>v.play().catch(()=>{}));
+  }
+  item.classList.add('previewing');
+  const b=item.querySelector(':scope > span > .built-preview-toggle'); b.textContent=isGroup?'collapse':'hide'; b.setAttribute('aria-expanded','true');
+}
+
+// ── WHAT ELSE I DO ──
+const workTab = $('work-tab'), workSheet = $('work-sheet'), sideEl = workSheet.querySelector('canvas');
+function openWork(){
+  let page = workSheet.querySelector('iframe');
+  if (!page) {                            // fetched on the first pull, never before
+    page = document.createElement('iframe'); page.title = 'what else I do'; page.src = '/work';
+    page.addEventListener('load', () => page.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') closeWork(); }));
+    workSheet.append(page);
+  }
+  if (!side) { side = Glyphs.make(); if (side.start(sideEl)) { if (picture) side.picture(picture); } else side = { picture(){}, draw(){} }; }
+  sideOn = true; workSheet.classList.add('open'); workTab.setAttribute('aria-expanded', 'true');
+  ducked = true; if (ctx) level();
+  workSheet.querySelector('button').focus({ preventScroll: true });
+}
+function closeWork(){
+  if (!workSheet.classList.contains('open')) return;
+  workSheet.classList.remove('open'); setTimeout(() => { sideOn = workSheet.classList.contains('open'); }, 650); workTab.setAttribute('aria-expanded', 'false');
+  ducked = false; if (ctx) level();
+  workTab.focus({ preventScroll: true });
+}
+workTab.addEventListener('click', openWork);
+workSheet.querySelector('button').addEventListener('click', closeWork);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWork(); });
+
+// ── TWO VIEWS ── nothing after the # is the night; #about, #writing and the rest open about at that part
+function route(first) {
+  const el = location.hash.length > 1 && document.querySelector('main section' + CSS.escape(location.hash).replace(/^\\#/, '#')), root = document.documentElement, was = root.classList.contains('about');
+  root.classList.toggle('about', !!el); document.title = el ? 'about, Elias Goodman' : 'Elias Goodman';
+  if (el) bar.content = ground; else { barAt = -1e4; stillKey = ''; }     // back on the night: draw and match again at once
+  if (!el) {
+    closeWork(); document.querySelectorAll('.built-item.previewing').forEach(closePreview);
+    if (location.href.includes('#')) history.replaceState(null, '', location.pathname + location.search);
+    scrollTo({ top:$('over').offsetTop, behavior:'instant' }); if (first !== true) $('press').focus({ preventScroll:true }); return;
+  }
+  if (was && first !== true) return;       // already here: the browser glides to it
+  if (el.id === 'about') scrollTo({ top:0, behavior:'instant' }); else el.scrollIntoView({ behavior:'instant' });
+  if (first !== true) { el.tabIndex = -1; el.focus({ preventScroll:true }); }
+}
+addEventListener('hashchange', route); route(true);
+let moved = false; for (const e of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(e, () => { moved = true; }, { passive:true, once:true });
+addEventListener('load', () => setTimeout(() => { if (!moved) route(true); }, 60));     // land again once everything above has its size
 </script>
 </body>
 </html>

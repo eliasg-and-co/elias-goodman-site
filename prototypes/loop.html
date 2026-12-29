@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>B. The loop</title><link rel="stylesheet" href="shared.css">
+<style>
+.item{z-index:22;font:400 clamp(34px,4.4vw,64px)/1 'K10',Georgia,serif;min-height:44px;padding:4px 12px;left:0;top:0;transform-origin:100% 50%;white-space:nowrap}
+.item.on{color:var(--c)}.item.dragging{z-index:40;color:var(--c)}
+#hint{position:fixed;z-index:5;right:calc(var(--gutter) + 12px);font-size:14px;color:var(--muted)}body.open #hint{opacity:0}
+.room{inset:auto;padding:36px 64px 24px 48px}
+@media(max-width:760px){.item{font-size:28px}.room{padding:14px 26px}.foot{bottom:42px}#hint{font-size:12px}}
+</style></head><body><canvas></canvas><p id="hint">drag one to the edge, or just click</p>
+<script src="stems.js"></script><script src="shared.js"></script><script>
+const ids=['built','writing','doux','eegee','contact'];
+const items=ids.map(id=>{const b=document.createElement('button');b.type='button';b.className='thing item';b.textContent=id;b.style.setProperty('--c',`var(--${ROOMS[id].voice})`);document.body.append(b);return Object.assign(b,{key:id,x:innerWidth,y:innerHeight/2,s:1});});
+let ctx=fit($('canvas')),B={x:0,y:0,w:innerWidth,h:innerHeight},held=null,ready=false;
+addEventListener('resize',()=>ctx=fit($('canvas')));
+const LAP=16;                                     // the edge is sixteen bars long
+// where each reading sits: side, start along that side (0 to 1), and the voice it plays
+const marks=[{v:'pad',s:'temp',side:0,at:.06},{v:'violin',s:'wind',side:0,at:.42},{v:'synths',s:'games',side:1,at:.33},{v:'keys',s:'delays',side:2,at:.08},{v:'lead',s:'run',side:3,at:.12}];
+function box(){const c=compact(),i=c?9:20,W=innerWidth,H=innerHeight;if(!Room.id)return{x:i,y:i,w:W-2*i,h:H-2*i};return c?{x:16,y:132,w:W-32,h:H-132-132}:{x:W*.34,y:100,w:W*.66-56,h:H-140};}
+window.openItem=key=>{const i=ids.indexOf(key);if(i<0)return;setOn(ROOMS[key].voice,true);Room.open(key,items[i]);};
+const edgeGap=(x,y)=>Math.min(x,y,innerWidth-x,innerHeight-y);
+items.forEach(b=>{const v=ROOMS[b.key].voice;let ox=0,oy=0;draggable(b,{
+  start(e){held=b;b.classList.add('dragging');ox=e.clientX-b.x;oy=e.clientY-b.y;E.hold(v,true);},
+  move(e){b.x=e.clientX-ox;b.y=e.clientY-oy;ready=edgeGap(e.clientX,e.clientY)<60;},
+  end(){held=null;b.classList.remove('dragging');E.hold(v,false);if(ready)openItem(b.key);ready=false;},
+  click(){openItem(b.key);}});});
+function pointAt(d){const{x,y,w,h}=B;if(d<w)return[x+d,y];d-=w;if(d<h)return[x+w,y+d];d-=h;if(d<w)return[x+w-d,y+h];return[x,y+h-(d-w)];}
+function place(i){const c=compact();
+  if(Room.id)return c?{x:innerWidth-26,y:140+i*0,s:.001}:{x:innerWidth*.34-36,y:innerHeight*.34+i*46,s:.45};
+  if(!c)return{x:innerWidth-innerWidth*.09,y:innerHeight*.24+i*innerHeight*.125,s:1};
+  const a=$('.hero').offsetTop+$('.hero').offsetHeight+24,b=innerHeight-$('.foot').offsetHeight-46;return{x:innerWidth-26,y:a+(i+.5)*Math.min(58,(b-a)/5),s:1};}
+function fitText(s,w){if(ctx.measureText(s).width<=w)return s;while(s&&ctx.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…';}
+function frame(now){
+  requestAnimationFrame(frame);
+  const k=calm.matches?1:.11,to=box();for(const p in B)B[p]+=(to[p]-B[p])*k;
+  if(Room.id){const r=$('.room').style,o=compact()?20:26;r.left=B.x+o+'px';r.top=B.y+o+'px';r.width=B.w-2*o+'px';r.height=B.h-2*o+'px';}   // the room is whatever the edge encloses
+  const total=2*(B.w+B.h),pos=E.playing?(E.bars()%LAP)/LAP*total:0,start=[0,B.w,B.w+B.h,2*B.w+B.h],len=[B.w,B.h,B.w,B.h];
+  ctx.clearRect(0,0,innerWidth,innerHeight);ctx.strokeStyle=css(ready?'--ink':'--faint');ctx.lineWidth=ready?4:1.5;ctx.strokeRect(B.x,B.y,B.w,B.h);
+  ctx.font=(compact()?11:13)+"px 'K35',Georgia,serif";ctx.textBaseline='middle';
+  let near=null;const want={violin:0,keys:0,pad:.9,synths:0,lead:0};   // the pad is the bed under the whole lap
+  for(const m of marks){
+    const L=len[m.side],next=marks.find(n=>n!==m&&n.side===m.side&&n.at>m.at),room=((next?next.at:.97)-m.at)*L-12,s=fitText(lineFor(m.s),room),w=ctx.measureText(s).width;
+    // on the bottom the words read left to right while the playhead travels right to left
+    const a=start[m.side]+(m.side===2?L-m.at*L-w:m.at*L),behind=((pos-a)%total+total)%total,bar=total/LAP,tail=w+bar*1.5;
+    if(E.playing&&behind<tail){const inside=behind<w+bar*.5;want[m.v]=Math.max(want[m.v],inside?1:1-(behind-w-bar*.5)/bar);if(inside)near=m.v;}
+    const lit=E.playing&&behind<w+bar*.5;
+    ctx.fillStyle=css(lit?'--'+m.v:'--muted');ctx.save();
+    const o=compact()?11:14,[tx,ty,r]=[[B.x+m.at*L,B.y+o,0],[B.x+B.w-o,B.y+m.at*L,Math.PI/2],[B.x+m.at*L,B.y+B.h-o,0],[B.x+o,B.y+B.h-m.at*L,-Math.PI/2]][m.side];
+    ctx.translate(tx,ty);ctx.rotate(r);ctx.fillText(s,0,0);ctx.restore();
+    if(lit||On.has(m.v)&&E.playing){ctx.strokeStyle=css('--'+m.v);ctx.lineWidth=lit?5:2.5;ctx.beginPath();ctx.moveTo(...pointAt(a));ctx.lineTo(...pointAt(a+w));ctx.stroke();}
+  }
+  for(const v in want)E.mix(v,Math.max(want[v],On.has(v)?.85:0),.15);setSpot(near);headline();
+  const[px,py]=pointAt(pos),br=E.playing||calm.matches?0:Math.sin(now/700)*2;ctx.fillStyle=css(near?'--'+near:'--ink');ctx.beginPath();ctx.arc(px,py,7+br,0,7);ctx.fill();
+  items.forEach((b,i)=>{const p=place(i),q=calm.matches?1:.14;if(held!==b){b.x+=(p.x-b.x)*q;b.y+=(p.y-b.y)*q;b.s+=(p.s-b.s)*q;}b.style.transform=`translate(${b.x}px,${b.y}px) translate(-100%,-50%) scale(${b.s})`;b.style.visibility=b.s<.05?'hidden':'';b.classList.toggle('on',E.playing&&(On.has(ROOMS[b.key].voice)||near===ROOMS[b.key].voice));});
+  $('#hint').style.top=(place(4).y+(compact()?22:56))+'px';
+}
+requestAnimationFrame(frame);
+</script></body></html>

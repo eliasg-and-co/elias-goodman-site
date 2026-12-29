@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Elias Goodman, what else I do</title>
+<link rel="preload" href="/fonts/kuronuri/kuronuri-35-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Kuronuri 10';src:url('/fonts/kuronuri/kuronuri-10-latin-400-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Kuronuri 20';src:url('/fonts/kuronuri/kuronuri-20-latin-400-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Kuronuri 35';src:url('/fonts/kuronuri/kuronuri-35-latin-400-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Kuronuri 50';src:url('/fonts/kuronuri/kuronuri-50-latin-400-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Kuronuri 70';src:url('/fonts/kuronuri/kuronuri-70-latin-400-normal.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Kuronuri 100';src:url('/fonts/kuronuri/kuronuri-100-latin-400-normal.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ground:#150809;--ink:#f4f0e8;--soft:#d9ccc2}
+html{color-scheme:dark;background:var(--ground);color:var(--ink);font:18px/1.5 'Kuronuri 35',Georgia,serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+html.inside{background:transparent}     /* on the front page the photo is drawn behind this one */
+#glyphs{position:fixed;inset:0;width:100%;height:100%;z-index:-1}.inside #glyphs{display:none}
+h1,h2,h3{font-family:'Kuronuri 10',Georgia,serif;font-weight:400;text-wrap:balance;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:.26em;text-decoration-thickness:1px}
+@media(hover:hover){a:hover{text-decoration-thickness:2px}}
+main{max-width:760px;margin:0 auto;padding:64px 28px 72px}.inside main{max-width:none;padding:56px 44px 72px 100px}
+h1{font-size:clamp(29px,8.2vw,54px);line-height:1.28}
+@media(min-width:521px){.inside h1{font-size:clamp(29px,6.3vw,54px)}}     /* the panel is narrower: keep each half on one line */
+/* the sentence is one button: press it and both blanks roll up to the next pair. Every option sits in the same spot, so nothing around it moves */
+#turn{all:unset;box-sizing:border-box;display:block;cursor:pointer}#turn:focus-visible{outline:2px solid var(--ink);outline-offset:8px}
+.row{display:block}.blank{display:inline-grid;vertical-align:bottom}.blank>span{grid-area:1/1;visibility:hidden}.blank>.on{visibility:visible}
+#turn .blank{overflow:hidden;white-space:nowrap}#turn .blank>span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+@media(hover:hover){#turn:hover .blank>span{text-decoration-thickness:2px}}
+#proof{display:grid;text-wrap:pretty;margin-top:26px;font-size:clamp(19px,2.6vw,22px);line-height:1.45;max-width:30em}
+#years,#next{color:var(--soft);max-width:34em}#years{margin-top:clamp(64px,11vh,110px)}#next{margin-top:1em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+footer{margin-top:72px}
+@media(max-width:520px){html{font-size:17px}main,.inside main{padding:44px 22px 56px}#turn .blank{display:grid}}
+@media print{@page{margin:16mm 20mm}:root{--ink:#4A1013;--soft:#4A1013}html{font-size:11pt;line-height:1.4;background:#fff}#glyphs{display:none}main{max-width:none;padding:0}h1{font-size:25pt}}
+</style>
+</head>
+<body>
+<canvas id="glyphs" aria-hidden="true"></canvas>
+<main>
+<h1><button id="turn" type="button"><span class="row"><span class="px">I’m a</span> <span class="blank" data-part="0"></span></span> <span class="row"><span class="px">who</span> <span class="blank" data-part="1"></span></span></button></h1>
+<p id="proof" class="blank" data-part="2" aria-live="polite"></p>
+<p id="years">I’ve spent the last five years working with some of the most interesting consumer companies on the public markets, from lettuce to leggings to gene editing. My 20s have been spent alongside the C-suite, crafting clean narratives from esoteric results and company missions.</p>
+<p id="next">And if you made it this far, you know I have a deep interest in creative tech and the future of music. I’d welcome the opportunity to combine my comms and creative abilities (technical and non-technical) to grow the next generation of course-altering companies in the spaces due for disruption.</p>
+
+<footer>Elias Goodman, Brooklyn. <a href="mailto:esg444@gmail.com">esg444@gmail.com</a></footer>
+</main>
+<script>
+// ── I'M A ___ WHO ___ ── add a line to add a pair: who I am, what I do, and the proof shown underneath. Pressing goes down the list
+const PAIRS = [
+  ['strategic communicator', 'ships product', 'I write the earnings narratives that move company perception, and I build AI tools to improve those processes.'],
+  ['musician', 'can read a P&L', 'I produce songs that change with the day you hear them, and I build the models executives lean on to make big decisions.'],
+  ['builder', 'composes with data', 'I build platforms that track a company’s peers and earnings, and I turn blizzards, subway delays and Knicks games into songs.'],
+];
+const blanks = [...document.querySelectorAll('.blank')], calm = matchMedia('(prefers-reduced-motion:reduce)'); let at = 0;
+for (const b of blanks) b.append(...PAIRS.map((p, i) => { const s = document.createElement('span'); s.textContent = p[b.dataset.part]; s.className = (b.dataset.part < 2 ? 'px' : '') + (i ? '' : ' on'); return s; }));
+document.getElementById('turn').addEventListener('click', () => {
+  const was = at; at = (at + 1) % PAIRS.length;
+  blanks.forEach((b, n) => {
+    const out = b.children[was], into = b.children[at]; for (const s of b.children) { s.getAnimations().forEach(a => a.cancel()); s.classList.toggle('on', s === into); }
+    if (calm.matches) return;
+    const how = { duration:n < 2 ? 520 : 400, delay:n * 90, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards' };
+    if (n < 2) { out.animate([{ transform:'none', visibility:'visible' }, { transform:'translateY(-105%)', visibility:'visible' }], how); into.animate([{ transform:'translateY(105%)' }, { transform:'none' }], how); }
+    else into.animate([{ opacity:0 }, { opacity:1 }], how);
+  });
+});
+</script>
+<script src="/night.js"></script>
+<script src="/glyphs.js"></script>
+<script>
+// Inside the front page, the front page plays the song, draws the photo and calls hear(). Opened on its own, this page
+// draws today's photo itself, mirrored and darker, with a slow wind and no sound
+if (window.Pixels) window.hear = Pixels(document.querySelectorAll('.px')).hear;
+if (parent !== window) document.documentElement.classList.add('inside');
+else if (window.Glyphs && window.NIGHT) {
+  const c = document.getElementById('glyphs'), still = matchMedia('(prefers-reduced-motion:reduce)'), img = new Image();
+  const [y, m, d] = new Date().toLocaleDateString('en-CA', { timeZone:'America/New_York' }).split('-').map(Number);
+  let last = 0, t = 0, key = '';
+  const draw = ms => {
+    requestAnimationFrame(draw); if (document.hidden || ms - last < 30) return;
+    const dt = Math.min(.1, (ms - last) / 1000), k = innerWidth + ' ' + innerHeight; last = ms; if (still.matches && k === key) return; key = k; t += still.matches ? 0 : dt * .4;
+    Glyphs.draw(c.clientWidth, c.clientHeight, { dir:[.9, -.4], T:t, Live:1, Show:1, Weight:1, Warm:.5, Air:1, Wind:.7, Gust:.4, Smear:.15, Slip:0, Skip:0, Train:0, Beat:0, Stride:0, Run:0, Wet:0, Fall:1, WetOn:0, SunX:0, Day:.6, ...NIGHT.side }, innerWidth < 760 ? 8 : 9, 1);
+  };
+  if (Glyphs.start(c)) { img.onload = () => { Glyphs.picture(img); requestAnimationFrame(draw); }; img.src = '/' + NIGHT.photos[Math.round(Date.UTC(y, m - 1, d) / 864e5) % NIGHT.photos.length]; }
+}
+</script>
+</body>
+</html>
